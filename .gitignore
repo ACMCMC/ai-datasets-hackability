@@ -1,0 +1,11 @@
+# big files
+*.zip
+*.tar.gz
+figures/
+results/
+*.csv
+
+# other unrelated stuff
+.*/
+app/
+*.md

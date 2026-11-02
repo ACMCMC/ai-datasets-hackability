@@ -1,0 +1,78 @@
+seed: 0
+work_dir: /scr/aldancreo/hackability_v2   # embeddings, SAE, judgments, scores; the raw datasets are shared with the earlier runs
+raw_dir: /scr/aldancreo/hackability/data
+cap_per_class_stratum: 4500
+min_chars: 20
+max_chars: 6000
+embedder: microsoft/deberta-v3-large
+focal_tokens: 16
+max_cells: 256
+split:
+  train: 0.5   # SAE and classifiers
+  val: 0.25     # all curation: concept statistics, judge evidence, thresholds
+  # the remaining 0.25 is test: every reported measurement
+sae:
+  m: 8192
+  n_val: 100000
+  batch_size: 4096
+  steps: 20000
+  lr: 0.0003
+  init_threshold: 0.0005
+  target_l0: 30  # 36 gave val L0 49.2 (> 48) on the corrected corpus
+  l0_coefficient: 1.0
+  warm_up_steps: 1000
+  l0_min: 24
+  l0_max: 48
+  min_ev: 0.70
+evidence:
+  per_group: 12  # top cells kept per concept, split (val or test) and label, inside the concept's dominant stratum
+dispersion:
+  pseudo_count: 20
+autointerp:
+  n_servers: 4
+  workers: 32
+  n_concepts: 300
+  n_examples: 25
+  n_counter: 10
+classify:
+  n_boot: 200
+  lr: 0.01
+  l1: 0.003
+  epochs: 15
+  batch: 4096
+  flag_frac: 0.05
+  n_own: 20
+contamination:
+  min_fire: 20        # firing val documents inside the dominant stratum
+  min_skew: 0.25      # (1) separates AI from human inside its stratum
+  max_out_ratio: 0.5  # (2) does not generalize: the same-direction skew in the other strata where it fires (one-sided 95% lower bound) is at most this fraction of the skew inside
+  min_cover: 0.01
+cleaning:
+  pad_cells: 1
+detector_analysis:
+  n_boot: 300
+  n_random: 10
+detective:
+  db_per_class: 50000
+  k: 5
+
+# Part A: which strata count as the same domain when asking whether an artifact "generalizes" (our grouping of the dataset/domain strata)
+domain_family:
+  arxiv: [coling_m4gt/arxiv, detectrl/arxiv, m4/arxiv, raid/abstracts, mage/sci_gen]
+  wikipedia: [coling_m4gt/wikipedia, m4/wikipedia, raid/wiki, hc3/wiki_csai]
+  wikihow: [coling_m4gt/wikihow, m4/wikihow]
+  forum: [coling_m4gt/reddit, m4/reddit, raid/reddit, hc3/reddit_eli5, mage/eli5, mage/cmv, mage/tldr]
+  stories: [detectrl/writing_prompt, ghostbuster/wp, mage/wp, mgtbench/wp, mage/roct, mage/hswag]
+  news: [detectrl/xsum, mage/xsum, ghostbuster/reuter, mgtbench/reuters, pan24/news, raid/news, turingbench/news]
+  essays: [coling_m4gt/outfox, outfox/essay, ghostbuster/essay, mgtbench/essay]
+  reviews: [detectrl/yelp_review, mage/yelp, raid/reviews]
+  qa: [hc3/finance, hc3/medicine, hc3/open_qa, mage/squad]
+
+finetune:                 # Part C: a RoBERTa fine-tuned on our train split, to see which shortcuts a detector learns naturally
+  model: roberta-base
+  max_len: 512            # head and tail of long documents
+  epochs: 2
+  lr: 2.0e-5
+  batch: 32               # per GPU
+  val_docs: 8000          # val documents used to pick the epoch
+  seed: 0                 # val subsample; training seeds are 0, 1, 2

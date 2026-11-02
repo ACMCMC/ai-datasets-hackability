@@ -1,0 +1,22 @@
+[project]
+name = "ai-datasets-hackability"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.1.0",
+    "gdown>=6.4.2",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "nvidia-ml-py>=13.615.71",
+    "openai>=3.35.1",
+    "pandas>=3.0.6",
+    "protobuf>=7.36.2",
+    "pyarrow>=26.0.0",
+    "pyyaml>=6.0.3",
+    "sae-lens>=6.54.6",
+    "scikit-learn>=1.9.1",
+    "sentencepiece>=0.2.2",
+    "torch>=2.14.1",
+    "tqdm>=4.70.1",
+    "transformers>=5.20.2",
+]
