@@ -1,11 +1,14 @@
-# big files
+# big or generated files
 *.zip
 *.tar.gz
-figures/
-results/
 *.csv
-
-# other unrelated stuff
+__pycache__/
 .*/
-app/
-*.md
+# the explorer: its source is versioned, its builds, dependencies and generated data are not
+app/node_modules/
+app/dist/
+app/dist-full/
+app/public/data/
+app/local/data/
+app/.vercel/
+app/.env.local

@@ -1,0 +1,4 @@
+local
+dist-full
+node_modules
+.env.local

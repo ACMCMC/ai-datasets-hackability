@@ -1,0 +1,910 @@
+{
+ "prompt": "# Task\nYou will be shown a description of a feature present on a dataset of texts that are either written by AI or a human.\nHowever, some of those features are not real authorship features, i.e., features present in the text because the writer is AI or human, but rather because the dataset has been generated following a specific procedure (which we call an artifact).\n\nYour job is to inspect the description of the feature and consider the 5 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, the span that you have to pay attention to is present in between double angle brackets '<<' and '>>'.\n\nDescription: [DESCRIPTION]\n\nHuman example 1:\n```\n[EXAMPLE 1]\n```\n\nHuman example 2:\n```\n[EXAMPLE 2]\n```\n\nHuman example 3:\n```\n[EXAMPLE 3]\n```\n\nHuman example 4:\n```\n[EXAMPLE 4]\n```\n\nHuman example 5:\n```\n[EXAMPLE 5]\n```\n\nAI example 1:\n```\n[EXAMPLE 1]\n```\n\nAI example 2:\n```\n[EXAMPLE 2]\n```\n\nAI example 3:\n```\n[EXAMPLE 3]\n```\n\nAI example 4:\n```\n[EXAMPLE 4]\n```\n\nAI example 5:\n```\n[EXAMPLE 5]\n```",
+ "labels": {
+  "artifact": "Artifact",
+  "not_artifact": "Not an artifact"
+ },
+ "items": [
+  {
+   "id": "i01",
+   "description": "paragraph breaks or newlines",
+   "human": [
+    ";\n, Make sure to consider and cover the following:<<\n\n\n\n>>Social Dynamic: Are there different races, clans or tribes within the region? How do the people treat each oth",
+    "n large-scale transaction data recorded by point-of-sale (POS) systems in supermarkets. For example, the rule <<\n\n\n\n>>{\n\no\nn\ni\no\nn\ns\n,\np\no\nt\na\nt\no\ne\ns\n\n}\n⇒\n{\n\nb\nu\nr\ng\ne\nr\n\n}\n\n\n{\\displaystyle \\{\\mathrm {onions,potatoes} \\}\\Righta",
+    "formula. For instance, the universal quantifier \n\n\n\n∀\n\n\n{\\displaystyle \\forall }\n\n in the first order formula <<\n\n\n\n>>∀\nx\nP\n(\nx\n)\n\n\n{\\displaystyle \\forall xP(x)}\n\n expresses that everything in the domain satisfies the property d",
+    "from me.\" \n\n\"Oh. Well let's agree to disagree then:)\" \n\nWhat a feeling of relief, having that out of the way. <<\n\n\n\n>>-- -- Alternate ending -- -- \n\n\nThen refreshed reddit.com every 5 seconds until I got a response. \n\n\"me too th",
+    "cy domain representation of a perfect frequency comb is a series of delta functions spaced according to\nwhere <<\n\n\n\n>>n\n\n\n{\\displaystyle n}\n\n is an integer, \n\n\n\n\nf\n\nr\n\n\n\n\n{\\displaystyle f_{r}}\n\n is the comb tooth spacing (equal "
+   ],
+   "ai": [
+    "n input belonging to each possible class. It then assigns the input to the class with the highest probability.<<\n\n\n\n>>In probabilistic classification, the model estimates the probability of an input belonging to each class using",
+    "tem, and the macroarchitecture, which is the overall design of the system and how the components fit together.<<\n\n\n\n>>Some key elements of computer architecture include:\n\n\n\nThe instruction set architecture (ISA), which defines t",
+    "ows through the network in only one direction, from the input layer to the output layer, without looping back.<<\n\n\n\n>>In a feedforward neural network, the input data is passed through a series of hidden layers, where it is trans",
+    "laying further games – they even get extra rewards to encourage them to keep playing\", said the BBC spokesman.<<\n\n\n\n>>The BBC has not yet said how long the programme will last, nor how much the children will be charged for this ",
+    "s\n\nfor facilitating wireless powering schemes\n\t\t\nwithin burgeoning\n\n\n\n\nInternet\n\n\n\tof\t\n\tThings configurations.<<\n\n\n\n>>Through an insightful exploration\n\n\n\n\n\n\ncombining theoretical insight\t\n\t\n\twith practical case studies,\n\nwe aim"
+   ]
+  },
+  {
+   "id": "i02",
+   "description": "stem of share",
+   "human": [
+    "ng happened to our economy. But if your Canadian equities only amount to 3.6% of your total (which is Canada's<< share>> of the world market), and you're holding stocks in many different countries then the diversification will red",
+    "id, arguing that time especially was a \"finite\" commodity and computers needed to compete with TV for consumer<< share>>.\nGrove said there are only about one-third as many personal computers as TVs installed worldwide, even though",
+    "he group held out hope of an improved performance despite a fall in half year profits and sluggish sales.\n\"The<< share>> price rise is a triumph of hope over statistics,\" said one sector analyst.\nSainsbury, which last year was ove",
+    "atellite is also configured to service planes and ships, and in particular it is looking to grab a significant<< share>> of business out over the Atlantic. The aviation sector currently is a key battleground for satellite operator",
+    "er manufacturers ... Apple has been struggling with extremely competitive industry conditions, slipping market<< share>>, and operating losses,\" the rating agency said.\nDespite the slowdown in Performa sales, Anderson said Apple's"
+   ],
+   "ai": [
+    "and New Zealand.\n\"We're very focused on delivering the strategy that we set out, which is about growing market<< share>>, growing our online business, and consolidating our competitive advantage,\" Murphy said. \"We think we're well",
+    "growth. They believe shareholders would be better served receiving higher dividend income now versus potential<< share>> price appreciation in the future. However, other analysts applauded the strategy, saying it signals managemen",
+    "he proper forms from Records Department 3B. After two days in line, I secured the documents and rushed back to<< share>> the news. However, the forms required a date stamp from Authorizations before they could be processed. More d",
+    "f workstations, Compaq is sending a strong message to the market that it is serious about expanding its market<< share>> and competing on price,\" said an industry analyst. \"This is a smart move that could help the company to attra",
+    "r very own Shabbat Candle that blesses the entire family. Let her know how special it is for her to be able to<< share>> that special moment and light through her own hands.\n\nHave everyone celebrate the birthday girl's celebration"
+   ]
+  },
+  {
+   "id": "i03",
+   "description": "papers that begin with \"this paper examines\" or similar introductory phrases describing the work's focus",
+   "human": [
+    "This study<< examines>> the demographic, clinical, and criminal characteristics of ninety-nine felony defendants in a primarily rural",
+    "This paper<< examines>> how the growth of telecommunications technologies in developing countries affects rural-urban migration. We s",
+    "This paper<< investigates>> the  modeling of graph sequences . Authors propose Graph Convolutional Recurrent Networks (GRCN)  that extend",
+    "The paper<< examines>> the contribution of Joseph E. C. Hayford’s political philosophy on Regional West African Nationality within t",
+    "This paper<< investigates>> three simple weight-pruning techniques for NMT, and\nshows that pruning weights based on magnitude works best,"
+   ],
+   "ai": [
+    "This paper<< examines>> a mathematical model for a copolymer of both hydrophobic and hydrophilic monomers immersed in an emulsion of ",
+    "This paper critically<< examines>> the widely held belief that Chinese culture is inherently collectivist. The concept of collectivism has been ",
+    "This paper<< examines>> China's new tort law, which was implemented in 2010 and emphasizes the duty of \"reasonable care\" owed by defe",
+    "This paper<< examines>> the phenomenon of collateral consequences in the context of the preventive state. Collateral consequences are",
+    "This study<< examines>> the dynamical nature of A115, an X-ray binary galaxy cluster at z=0.193, which harbours a radio relic. With t"
+   ]
+  },
+  {
+   "id": "i04",
+   "description": "the word six or numbers like 6",
+   "human": [
+    "42 males and 4,710 females —a sex ratio of 899 females per 1000 males. 943 children are in the age group of 0–<<6>> years, of which 458 are boys and 485 are girls, —a ratio of 1059 per 1000. The average literacy rate stands a",
+    "st investment was a minority stake in Trustpower. It expanded into airport ownership in 1998 when it bought a <<6>>6% shareholding in Wellington Airport. More recently Infratil has invested into the Digital Infrastructure and",
+    "the Anglian on 31 August, and was enthroned by the Dean of Cape Town, the Very Revd. C. W. Barnett Clarke on 2<<6>> November 1874. He attended the Lambeth Conferences of 1878, 1888, and 1897 and adopted the additional title o",
+    "s of ricin and abrin are potentially lethal to humans if ingested, inhaled, or injected—causing death within 3<<6>> to 72 hours from the time of exposure.\n\nDuring his guilty plea, Gonzalez admitted that acquiring this knowled",
+    "e. Brady completed five passes — including a 23-yarder to Troy Brown — to set up the last-second field goal.\n\n<<6>>. Super Bowl XXXIX: Patriots 24, Eagles 21 (2004)\n\nThe win that cemented the dynasty.\n\nDonovan McNabb had the "
+   ],
+   "ai": [
+    "ofu sticks from the oil with a slotted spoon and place them on a paper towel-lined plate to drain excess oil.\n<<6>>. Sprinkle the fried tofu sticks with additional seasonings, if desired, and serve hot with your favorite dipp",
+    "ool to crease the paper thoroughly along the fold.\n5. Unfold the paper and then fold it in half horizontally.\n<<6>>. Use a folding tool to crease the paper thoroughly along the fold.\n7. Unfold the paper and then fold it in ha",
+    "Antonio Zambrano-Montes (born September 1<<6>>, 1974) was the first American citizen killed in Iraq since 2003 invasion by United States forces and the seco",
+    "Jody McCrea (born September 1<<6>>, 1974) is the former lead vocalist of American rock band The Fray and has released two solo albums under his ",
+    "anor of Sunbury. They had six sons and three daughters. His son, Geoffrey, was created Viscount Kingsmill in 1<<6>>22. William Kingsmill is remembered as one of the most prominent courtiers of Elizabethan England. He was note"
+   ]
+  },
+  {
+   "id": "i05",
+   "description": "double newlines or line breaks",
+   "human": [
+    "This paper is<< concerned>> with estimating remaining useful life (RUL) for a class of stochastic degrading systems with surviving degrad",
+    "In this paper we are trying to determine a<< scheme>> for the fair allocation of points to the contributors of the collaborative community. The major problem of fa",
+    "ms aren't comfy, while fabric with give will be much gentler on your tummy area. Maybe wear some loose jogging<< bottoms>>.\n\n, Maybe do some exercise, but not intense exercise. Try doing some light stretching. If it feels really bad",
+    "amount you expect to yield (or make) from your investment as an asset.\n\n, If you've paid your bills in advance<<,>> whether buying your ingredients for 6 months in bulk or purchasing plane tickets for next year's trade confer",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou"
+   ],
+   "ai": [
+    "<<Engineers>> often collaborate with each other, and this interaction can be seen in activity logs within version control s",
+    "<<\n\n>>Learning how to sign up for file storage at Dropbox and use the public folder at Dropbox is a step-by-step pro",
+    "IEEE Computer Society is a professional society of the Institute of Electrical and Electronics<< Engineers>> (IEEE). It is dedicated to advancing the theory and application of computer and information processing scienc",
+    "<<\n\n>>How to Video Chat on Gmail\n\n \n\nVideo chatting is a great way to stay connected with friends and family who liv",
+    "\n\nAir<<Play>> allows you to stream media from your iPhone, iPad, or Mac to your Apple TV. This article explains how to turn"
+   ]
+  },
+  {
+   "id": "i06",
+   "description": "conversational transition words like additionally, basically",
+   "human": [
+    "It is<< important>> that strategic management ensure programs flexibility and continuous assessment to deal with the changes in s",
+    "A<< rating>> of \"\"1\"\" does not begin to express how dull, depressing and relentlessly bad this movie is.\"",
+    "we<< perform>> full - potential screened - hybrid density - functional theory ( dft ) calculations to compare the thermodyna",
+    "It is<< important>> to note that psychopharmacology is a critical field of knowledge and expertise for any independent mental hea",
+    "this<< work>> evaluated activity levels in a group of healthy older adults to establish a target activity level for adults "
+   ],
+   "ai": [
+    "I was very<< lucky>> to see this film as part of the Melbourne International Film Festival 2005 only a few days ago. I must admit ",
+    "It is<< important>> to see a healthcare provider for an accurate diagnosis and appropriate treatment for itching and swelling in ",
+    "We<< usually>> think of the British as the experts at rendering great adventure from the Imperial age, with the likes of The",
+    "as food becomes an<< important>> part of modern life , recipes shared on the web are a great indicator of civilizations and culinary attitudes",
+    "It is<< important>> to discuss your test results with a healthcare professional. Elevated levels of ALT and bilirubin can indicat"
+   ]
+  },
+  {
+   "id": "i07",
+   "description": "effectiveness",
+   "human": [
+    "We also investigate the<< effectiveness>> of domain-specific and domain-agnostic pre-trained models across downstream biomedical NLP tasks. Our finding",
+    "amese network is proposed for overcoming the asymmetric training samples. The proposed method demonstrated its<< effectiveness>> in dealing with “cold-start” problem, achieving superior performance over the Content-based Video Relevance P",
+    "Therefore, in this paper, we propose a<< novel>> approach for removing irrelevant samples from real-world web images during training, while employing useful h",
+    "sion strategy that safeguards them against out-of-distribution inputs. Through experiments, we demonstrate the<< effectiveness>> of the proposed framework in different use cases.",
+    " III, with the corresponding code provided at the section's conclusion. Section IV demonstrates our approach's<< effectiveness>> through illustrative examples."
+   ],
+   "ai": [
+    "d finite-time. The proposed approach was tested through numerical simulations and the results demonstrated the<< effectiveness>> of the approach, even under disturbances and uncertainty. It is expected that this method can provide a high ",
+    " designed for abelian theories to study non-abelian physics. Through numerical experiments, we demonstrate the<< effectiveness>> of our approach in extracting non-abelian observables with better scaling properties compared to traditional ",
+    "We demonstrate the<< effectiveness>> of GLUE in detecting anomalies in synthetic and real-world datasets, including credit card transactions and s",
+    "ect the optimal RBF kernel hyperparameters. Experimental results on several benchmark datasets demonstrate the<< effectiveness>> of the proposed approach, which outperforms state-of-the-art methods in terms of classification accuracy. The",
+    "quirements while maintaining a high order of accuracy. We also provide numerical experiments demonstrating the<< effectiveness>> of our modified GBS method for solving wave-type PDEs. Our results indicate that the modified GBS method is a"
+   ]
+  },
+  {
+   "id": "i08",
+   "description": "conjunctions and prepositions like \"and\", \"to\", \"in\", \"for\", \"the\"",
+   "human": [
+    " full time, or part time.\n\n\nSee if your current employer will pay for engineering school. It is fairly common.<< If>> it there is no formal program, just ask! Many companies would be happy to invest in the education of an engin",
+    "utes. \"I see.\"\n\"No you don't, boy. We need time for me to explain a few things to you. Most important secrets.<< For>> one, you can never so much as whisper out loud how you finally got it working. Scientists, military folk, and",
+    "he press release.\nType the word “end” at the end of your press release.\n\n, Your headline is the most important<< part>> of your press release; it will help the reader decide whether to spend the time reading the rest of the relea",
+    "a priority.\nIf it is not possible to resolve the customer’s complaint in a way which satisfies them quickly or<< within>> the time they have completed their meal, get their contact info so that they can be contacted later with a so",
+    "s call just like me.\nWhen it was over, I was plucked from the deep,\nBy men in a lifeboat just after the dawn.\n<<For>> two days I had watched the battle for, Midway;\nNow it's quiet and the enemy has gone.\nOKINAWA\nOkinawa was to "
+   ],
+   "ai": [
+    "on and Also Laid out Flat, Pin the Un-sewn or Raw End of the Larger Back Piece to One of the Short End Strips\n<<With>> the main fabric piece again laid out right side up, with the strips sewn on and also laid out flat, pin the u",
+    " 2000a for a review).\nIt is also fundamental to modeling the properties of the observed galaxies\n(e.g. Bahcall<< et>> al. 1989, 1991",
+    "machine that converts energy into energy.\nAnd the Sun converts huge amounts of solar energy into energy in the<< form>> of\nheliospheric winds and the magnetic field. This process is the source of the\nenergy necessary to power the",
+    "e largest integer that would fit in the bottom left-hand corner of the square whose area equals the number you<< are>> calculating the square root of.\nSubtract A² from Sa.\nOnce you have found the largest integer n whose square i",
+    "d joint heirs with Christ—if indeed we share in his sufferings, in order that we may also share in his glory.\n<<By>> studying the Bible, we can strengthen our faith and remember that we are children of God. We have the promise"
+   ]
+  },
+  {
+   "id": "i09",
+   "description": "the ampersand symbol & and pipe symbol |",
+   "human": [
+    "re any problems with conditions like Fibroids (which are quite common) you'll need to know how severe they are<< &>> how that might affect your chances with IVF. It could quite simply mean, you'll need more attempts, which wil",
+    "lio. The other aspects in Investment are Risk Taking Ability, Liquidity, Local Regulations, Tax benefits, Ease<< &>> Convenience, Cost of carrying out transactions etc. Investing in other regions is prone FX risk and other ris",
+    "esearch was also conducted at the Experimental Media Research Group (EMRG, St. Lucas University College of Art<< &>> Design Antwerp) under the supervision of Lucas Nijs.  Modeling Creativity examines creativity in a number of ",
+    " to see if it looks good on you. Always use a good-quality shampoo and conditioner. Suggestions include Bumble<< &>> Bumble, Redken, or, if you can't afford any expensive hair products, Clairol.\n\n, You've probably heard this m",
+    "e; costs 75 Food & 75 Wood)—Villagers gather Coin from Mines 10% faster\n\nAmalgamation (Age Two; costs 250 Food<< &>> 200 Wood)—Villagers gather Coin from Mines 20% faster\n\n, Of great importance to booming is upgrading economic"
+   ],
+   "ai": [
+    "k Options.\n4. Click Privacy.\n5. Click clear your recent history.\n6. Select a time span.\n7. Make sure \"Browsing<< &>> Download History\" and \"Form & Search History\" are checked.\n8. Click Clear Now.\n\nBy following these simple ste",
+    " Track Website Traffic Using Google Analytics  Open Google Analytics Account   Sign In With Your Email Address<< &>> Password    View All Profiles Associated With The Account     Choose A Profile From Which You'll Be Adding Ne",
+    "d unraveling memories exist no timeline alternates supposing resembling historical storytelling shaping statue<< &>> superstructure' organic material roughly intrinsic applying basic growth chart principles none more challengi",
+    "\n\nUS insurance broker Marsh<< &>> McLennan has announced 2,500 job cuts, or 4% of its workforce, as it seeks to cut costs.\n\nThe company, which ",
+    "  What are some ways hackers can steal personal information?  ... See more videos for Hacking Computer Systems<< &>> Personal Information Stealing ....     You may also like: \n \n \n \n #cybersecuritytipsforbeginners #hackercaree"
+   ]
+  },
+  {
+   "id": "i10",
+   "description": "specific job titles and ranks like chief, director, boss, commander, and executive",
+   "human": [
+    "Fraser is doing the unthinkable on Wall Street\n\nNew York CNN Business — Less than a month into her role as the<< chief>> executive of Citigroup, Jane Fraser made a decision that shook Wall Street.\n\nIt was late March, and signs of ",
+    "gery by Orthopaedic trauma specialists at Harbor-UCLA Medical Center, a level 1 trauma center,\" the hospital's<< chief>> medical officer and interim CEO, Dr. Anish Mahajan, said in a statement. \"Comminuted open fractures affecting",
+    "d forget about it almost immediately after. This is exactly what this final grade is: a test.  A test with one<< chief>> purpose: to display one's complete knowledge and understanding of the class they have partaken in for the pas",
+    "e of the traditional, hand to hand, one-handed weapons of the indigenous Māori of New Zealand, and a symbol of<< chief>>tainship. The mere is a spatulate, leaf shaped, form of short club. It has a broad, rounded apex that narrows ",
+    "sing of the buck in the immediate aftermath of the riot. Republicans were in denial. The former Capitol Police<< chief>>, Steven Sund, resigned almost immediately. He wrote in a letter, \"Perfect hindsight does not change the fact "
+   ],
+   "ai": [
+    "ve found. Since 2015, we've significantly strengthened our safeguards to prevent this kind of misuse.\"\n\nFormer<< Chief>> Security Officer Alex Stamos, as per the book, presented these issues to CEO Mark Zuckerberg in September 201",
+    "ract for a Wikipedia article with a title: \"Zaid Patel\". Abstract:\nZaid Patel (born 6 May 1990) is the current<< Chief>> Minister of Gujarat, India and leader of Bharatiya Janata Party in the state since December 2017 after winnin",
+    " guaranteed win every time. It's also not as effective against other types of enemies, such as Elites or Brute<< Chief>>tains.\n\nOverall, the Scarab Gun is a powerful and unique weapon that can be a game-changer in Halo 2. With a l",
+    "erity rather than frequency of storms is a key impact of climate change, according to the Nature Conservancy's<< chief>> scientist, Katharine Hayhoe. Warming oceans are causing hurricanes to intensify more quickly, with Ida streng",
+    "Police in their investigation. \"This was a senseless act of violence that took the life of an innocent child,\"<< Chief>> White said. \"We will do everything in our power to bring those responsible to justice.\"\n\nA Father's Heartfelt"
+   ]
+  },
+  {
+   "id": "i11",
+   "description": "strongly exclamation marks and emotional declarative sentences",
+   "human": [
+    "<<\n\n\n\n>>Type/Copy/Paste: file /sbin/init\n\nNote the bit version of your Ubuntu Linux operating system architecture it w",
+    "a time when the cameras are on the players, but the players aren't in the middle of playing the game.\n\nAnother<<...>>it's symbolic. The national anthem represents the country it belongs to. Standing for it is a sign of respect ",
+    "<<...>>and the revenue from ads would probably even make it profitable. I doubt that. Online advertisements don't pay",
+    "e other extreme it could be highly patriotic or religious, full of tight-knit, radical nationalists or zealots<<...>>\n\n\n\n\n\n\n\nFashion and Language: Decide how the people of the area dress, how they adorn themselves (popular jewe",
+    "<<\n\n\n>>Begin with the four planks that will serve as the shutter frame. Your shutter frame should be about .25 inches"
+   ],
+   "ai": [
+    " went through college instead of high school like myself did back when times were better economically speaking<<...>>but hey maybe someday soon things will turn around again? In any case though this whole situation really puts ",
+    "lowing methods assume that you have already changed all relevant documents, including driver licenses,...     <<...>>and other legal identification cards....     .     .\n\nIf you don't know where something was posted originally,",
+    "pend upon many factors including whether you've had other pets previously; where you live; how long you'd like<<...>> Read More »   Puppies require special attention during their early development stages so it's important to ma",
+    "h and Donald have a lot in common with my husband and me – except I see our apartment building more like it is<<...>>not another amusement park! However, because we view everything through the eyes of our sons, there really isn",
+    "o Run 1700 M Track Events Successfully - Part 6 ...  ... How to Run 1800 M Track Events Successfully -- Part 7<< ...>>"
+   ]
+  },
+  {
+   "id": "i12",
+   "description": "words like involved, involve, contribute, contribute",
+   "human": [
+    "ndividuals arrested, but it's unclear if they're examining the possible connections to GOP lawmakers.\n\nWho was<< involved>> in the tours?\n\nThe Democrats haven't named names, but some have suggested the visitors mostly consisted of Tr",
+    "nology preserves all data regarding the virtual identity and transactions, which is transparent to all parties<< involved>> but severely secured by well-built cryptography. The paper also explains the successful usage of blockchain i",
+    "aspects, big businesses are a driving factor behind the social transformation. First, the companies are deeply<< involved>> in repurposing and discovering different uses for old technology and building discoveries that help and drive",
+    " the team. Inexperienced leaders do not leave time to tackle higher-level and higher-priority tasks by getting<< involved>> in every problem. The leader may take it upon himself to solve the employee’s problems, justifying his action",
+    "ental methodology seems sound in general. I do have some issues with the way the dimensionality of the vectors<< involved>> in the attention-mechanism is chosen. While it’s good that the hidden layer sizes are adapted to ensure simil"
+   ],
+   "ai": [
+    " of the Notice.\n\nThere are also concerns surrounding the retributive effects of granting leniency to offenders<< involved>> in such a serious violation of laws. However, the Notice balances these concerns by demanding offenders to fu",
+    "ing concerns and promoting positive attitudes towards AVs will require a collaborative effort from all parties<< involved>>.",
+    " of the experiment conducted by Adelberg, Mandel, and Chen in 1965 was to determine the order of certain genes<< involved>> in amino acid and sugar catabolism in Escherichia coli. The researchers used specialized transduction, a proc",
+    "an named Shotaro, who has mysterious powers that allow him to control others with his mind. He quickly becomes<< involved>> with a group of criminals, and together they begin to unravel the secrets of the explosion that destroyed the",
+    "Overall, associations foster democratic participation and empower citizens by giving them opportunities to get<< involved>> in their communities, cooperate with others, and make their voices heard.\n\nIn sum, associations uphold the de"
+   ]
+  },
+  {
+   "id": "i13",
+   "description": "asterisks used for markdown emphasis or mathematical notation",
+   "human": [
+    " idea of such a relationship - however, that's not to say that it didn't happen. There's a really good part of<< *>>Emperors and Gladiators* that almost specifically concerns this question - I'll type it out here for you.\n\n > ",
+    "\"Holy shit, what did you<< *>>do? *\"\nThe man in front of her whipped around, the body of a child in his arms and his pants around his ankles",
+    "esh is tired.\" \n\n\"What do you mean?\" \n\n\"The other ones, my other lives, I've come to realize.... they were not<< *>>really* me. I've read their diaries, I've memorized the formula. You raised me and I made you young again. I r",
+    "rrent velocity. Is that fast enough to escape the Earth?\n\nThe emphasis here is that you would continue to move<< *>>at your current velocity*. If you're not escaping the Earth right now, then your speed is below escape velocit",
+    "ng question!\n\nSo the easy answer is that there certainly were some examples. The more complex (and I would say<< *>>interesting* answer) is that the experience is *actually* far more common in London today as a result of local"
+   ],
+   "ai": [
+    " became a fan favorite, known for her compelling performances and relatable character portrayal. After leaving<< *>>Casualty* in 2004, she joined the cast of ITV's *Doctors*, where she played the role of Bex Reynolds. Her perf",
+    "tical purposes. Multiplication by zero is a mathematical operation that results in the output of zero, i.e., 0<< *>> 5 = 0. Divining by zero is a physical operation that results in the output of undefined, i.e., the answer is ",
+    " years, but it’s not possible to say for sure as Crusader Kings 2 only spans a time period of about a century.<< *>> It’s likely that war was common in the High Middle Ages, as this period saw the end of the Migration Period a",
+    "ng36 Ginger37 Lime juic38 Turmeric39 Water*Note well what happens when good writing becomes part bad editing.*<< *>>Source material used includes pages retrieved directly by myself using major search",
+    "world at the dawn of the 20th century, through travel and media. The major events of the 19th century include:<< *>> The unification of Germany (1871) * The declaration of the Paris Universal Exposition (1855) * The abolition "
+   ]
+  },
+  {
+   "id": "i14",
+   "description": "commas separating list items",
+   "human": [
+    "02. His first duty assignments were in the Asiatic Squadron, where he took part in the Philippine campaign and<<,>> after 1905, in the Atlantic Ocean. In 1907 to 1909, Lieutenant Richardson commanded the torpedo boats  and  a",
+    "he Byzantines managed to take the Philippopolis while the Bulgarians were changing garrisons. Despite the loss<<,>> Michael Shishman was able to expel Voysil and fully recover Bulgarian control over northern and northeastern ",
+    "- all in our service – for eating, drinking, walking, sitting, etc. The gifts of wealth: the clothing, shelter<<,>> transport, food, drink, and so many other comforts. …We use them all, but do we keep in mind, the Generous Be",
+    "nd volleyball in emptey holds were animals have been kept. You can play other games like table-tennis, fencing<<,>>and boxing. Reading,whittiling and games like checkers or chess also helped pass time.\r\n\r\nBeing a Seagoing cow",
+    " of birth control, abortion and infanticide. Since infanticide tended to affect female newborn more frequently<<,>> early Christians had a more even sex ratio and therefore a higher percentage of childbearing women than pagan"
+   ],
+   "ai": [
+    " which are antiseptic and antifungal. Studies have indicated that extracts of the plant have anti-inflammatory<<,>> antimicrobial, and antioxidant effects. Ballota pseudodictamnus is protected under the Habitats Regulations o",
+    "e Kennedy, Jackie O, Michael Jackson, Bob Marley, Jimi Hendrix, Aretha Franklyn, Billie Holiday, Janelle Monae<<,>> Amy Winehouse, Prince, David Bowie, Bruce Springsteen, Kanye West, Jay-Z, Beyoncé Knowles-Carter, Rihanna, Br",
+    " the MPD's network.\n\nZero-day exploits are vulnerabilities in software that are unknown to the software vendor<<,>> leaving no patch or defense against the attack. These exploits are highly valued by cybercriminals and can be",
+    "ed action, strategic combat, and exploration of detailed environments. Players take on the role of the Doomguy<<,>> a superhuman marine battling various demonic hordes throughout hellish landscapes. \n\nThe game boasts a new ra",
+    "ed ones from years gone by, this sort of behavior really does suck. Why shouldn't we enjoy Christmas, Hanukkah<<,>> Kwanza, Zulu Festivals, Thanksgiving, Spring Break, Halloween, Mother's Day, Father's Day, Arbor Days, Memori"
+   ]
+  },
+  {
+   "id": "i15",
+   "description": "presenting a study",
+   "human": [
+    "The author suggests that<< studying>> Venus is a worthy pursuit despite the dangers it presents. He notes that Venus is one of the brightest points",
+    "The<< study>> of critical quantum many-body systems through conformal field theory (CFT) is one of the pillars of modern qu",
+    "om the talk:) I shall here speak on gravity in (1+1)-dimensional space-time --- lineal gravity. The purpose of<< studying>> lower dimensional theories, and specifically lower dimensional gravity, is to gain insight into difficult con",
+    "ly reduced when Solar System constraints are strictly adhered to. We show that this problem can be overcome by<< studying>> weigthed density fields. We propose a transformation of the density field for which the impact of modified gr",
+    "This paper presents a<< study>> on semi-supervised learning to solve the visual attribute prediction problem. In many applications of vision "
+   ],
+   "ai": [
+    "This paper presents a<< study>> on the impact of reweighting neural network parton distribution functions (NNPDFs) using the W lepton asymmet",
+    "In this paper, we present a detailed<< study>> of the gas and star formation mechanisms in a highly magnified Lyman Break Galaxy (LBG) at z=3.07. Our goal i",
+    "In this paper, we present a detailed<< study>> of the stability of magnetized spine-sheath relativistic jets in the context of General Relativistic Magnetoh",
+    "This paper presents a<< study>> of the QCD static energy using optimal renormalization and asymptotic Padé-approximant methods. The QCD stati",
+    "This paper focuses on<< studying>> the behavior of fermionic effective models with a repulsive vector field in the presence of Lefschetz thimble"
+   ]
+  },
+  {
+   "id": "i16",
+   "description": "growth, expansion, expanding",
+   "human": [
+    "he forecast period from 2021 to 2027. The growing interest in this industry is a major reason for the market's<< expansion>>.\n\n**Global Non-Ionizing Radiation Detection, Measurement, and Safety Market Research Report Offers:**\n\n- A de",
+    " doled out four to six months later, Heath said. The committee could decide not to go forward with any address<< expansion>>, but Heath said that was an unlikely outcome.\n\"The facts of life are that people want descriptive names and v",
+    "ional hotel arena. It offers Ladbroke a major position in American hotels and the chance to participate in the<< expansion>> of HHC's U.S. gaming business.\nThe companies plan to finalise the agreement as soon as possible in order for ",
+    " Canada and Canadian Imperial Bank of Commerce.\nThe bank attributed the record earnings to higher fees, volume<< growth>> in Canada and the United States and the impact of acquiring a 16 percent stake in Mexico's Grupo Financiero B",
+    "This paper examines how the<< growth>> of telecommunications technologies in developing countries affects rural-urban migration. We show that India’"
+   ],
+   "ai": [
+    "ith extinction data suggest the globule is gravitationally bound. This leads to the proposal that the observed<< expansion>> originates from oscillatory motions of the outer layers, with the globule in a quasi-stable state near hydros",
+    " operations. Additionally, a larger, more stable bank could help support local businesses and promote economic<< growth>> throughout the region.\nWhile no formal announcements have been made regarding a potential buyout of Mercantil",
+    "onal constraints. Furthermore, we study the cosmological implications of the model, focusing on the background<< expansion>> and the growth of density perturbations.\n\nOur results demonstrate that the thick brane model is consistent wi",
+    " did not specify who would be assuming responsibility. The company also said it remains fully committed to its<< expansion>> in Canada and that Hirsch's departure would not impact any of its plans. Despite Fidelity's reassurances, som",
+    "ghlighted is the fact that BT is carrying a large amount of debt, which could make it difficult to finance its<< expansion>> plans in the long-term. The company currently has around £18 billion of debt on its books, which is seen as a"
+   ]
+  },
+  {
+   "id": "i17",
+   "description": "the word abstract in academic contexts",
+   "human": [
+    "ting on the measurement outcomes ofpurification rounds. We find that such a strategy causes fidelity to follow<< ab>>iased random walk, and that a target fidelity is likely to be reached morerapidly than for a comparable post-s",
+    "(<<Ab>>ridged) We present deep, sub-horizontal branch, multi-colour photometry ofthe Andromeda II dwarf spheroidal (A",
+    " projects. Abstracts make it possible to determine which reports or articles are relevant.\nThe structure of an<< abstract>> very closely follows the structure of the report itself.\nDevote a sentence to describing the purpose of the p",
+    "We consider a simple Newtonian model of a steady accretion disk around<< ab>>lack hole. The model is based on height-integrated hydrodynamic equations,alpha-viscosity, and a pseudo-Newton",
+    "uantization errors of network parameters within each layer as well.\"\n3) We added the following sentence in the<< abstract>> as your suggestion (see Abstract lines 12-15 in the revised paper).\n\"Hessian-weighting properly handles the d"
+   ],
+   "ai": [
+    "Here is a 7 sentence academic style<< abstract>> for the article:This study investigates transformations of entangled quantum states using separable operation",
+    "Write an<< abstract>> for a Wikipedia article with a title: \"Irish Ice Hockey Association\". Abstract:\nThe Irish Ice Hockey Associat",
+    "Here is a 10 sentene<< abstract>> for the article title \"Fundamental Limits to Position Determination by Concentrazion Gradients\":Organisms acr",
+    "Here is a 6 sentenze<< abstract>> for the given article title:Leaf venation patterns play an important role in pltant growth and function. Prev",
+    "Write an<< abstract>> for a Wikipedia article with a title: \"Mexico Ice Hockey Federation\". Abstract:\nThe Mexico Ice Hockey Federat"
+   ]
+  },
+  {
+   "id": "i18",
+   "description": "proper nouns for countries and nationalities",
+   "human": [
+    " Jastrzębski Węgiel in the Polish volleyball league, PlusLiga. On June 19, 2015, he announced that he moved to<< Chinese>> team Sichuan Chengdu, together with Zbigniew Bartman - one of his teammates from previous club.\n\nNational tea",
+    "ing to issue rules to speed development of its key power sector with an expanded role for foreign companies, a<< Chinese>> planning official said on Tuesday.\nBeijing was reviewing rules governing build-operate-transfer (BOT) project",
+    "ain, straw, or sawdust.  Pleurotus species are some of the most commonly cultivated mushrooms, particularly in<< China>>, due to their ease of cultivation and their ability to convert 100 g of organic refuse into 50-70 g of fresh ",
+    "f Fatshan Creek in June 1857 during the Second Opium War.\n\nLater in his career he became commander-in-chief at<< China>> Station and took his fleet into Vladivostok harbour in 1886, which surprised the Russians. He became First Na",
+    "Ba duan jin consists of a series of eight qigong exercises that have been used for centuries in traditional<< Chinese>> medicine (TCM) to treat a wide variety of physical ailments. This bibliography lists recent medical studies t"
+   ],
+   "ai": [
+    "gn were relatively peaceful compared to previous eras due largely to Li Yuan's ability to maintain order among<< China>>'s many warring factions.   However, internal strife within the imperial family eventually caused him to abdic",
+    "hing boat after it was detected fishing illegally in South Korean waters. From an altercation on the boat, the<< Chinese>> fisherman suffered serious injuries and later died at the scene. Both death has triggered tensions between Ch",
+    "Write an abstract for a Wikipedia article with a title: \"Peng Si\". Abstract:\nPeng Si (彭斯) is the pseudonym of<< Chinese>> writer and poet Liu Xiaodong, born in 1966.\nLiu was educated at Beijing Normal University where he studied li",
+    "gland; Paris France; Milan Italy; Madrid Spain; Frankfurt Germany; Tokyo Japan; Singapore Singapore; Hong Kong<< China>>; Mumbai India; Sydney Australia; Melbourne Australo",
+    "This is the 17 sentences of comments: the first sentence of the comment: I don't like loyal supporters of<< Chinese>> food in the United States, but this is a layoff. The sweet chicken here may be my best chicken outside Asia. "
+   ]
+  },
+  {
+   "id": "i19",
+   "description": "instruction to generate abstracts for wikipedia or wikihow articles",
+   "human": [
+    "ablespoons oyster sauce\n1 tablespoon soy sauce\n1 lb fresh shanghai noodles or 1 lb Chinese egg noodles\n1/2 cup<< raw>> cashews\n2 tablespoons peanut oil\n1 clove garlic, minced\n2 teaspoons finely grated fresh ginger\n1 red bell pep",
+    "g plates. If the fish folks at your market wont peel and tail the shrimp for you, ask for easy-peels (deveined<< raw>> shrimp in the shell) and just slide the shells off when you bring them home from the market.",
+    "<<Title>> sequence - A drone gets attacked and destroyed by a pterodactyl. Clarkson: Hello and welcome to the first eve",
+    "n zest and juice, the olive oil, limoncello, eggs and milk. With the whisk running on slow speed, add your dry<< ingredients>> to the wet ingredients in a slow but steady stream until just combined. Pour the batter into the prepared cak",
+    "<<Abstract>>--- Table detection and extraction has been studied in the context of documents like reports, where tables are"
+   ],
+   "ai": [
+    "<<Title>>: 1993 Gravenstein Apple Fair Apple Pie Grand Champion Recipe\n\nIntroduction:\nThis apple pie recipe was awarded",
+    "<<Abstract>>\n\nCognitive networks are complex systems that integrate various cognitive and communication technologies to en",
+    "<<Abstract>>—In this paper, we investigate the problem of determining the optimal number of users to turn on in a multi-an",
+    "<<Title>>: Bacon Nut Bourbon Brownies\n\nIngredients:\n- 1 cup all-purpose flour\n- 1/2 cup unsweetened cocoa powder\n- 1/2 ",
+    "<<Title>>: Garlic Wet & Wild - Tagliatelle Of Ramps\n\nIngredients:\n- 1 pound fresh tagliatelle pasta\n- 1 bunch ramps (wi"
+   ]
+  },
+  {
+   "id": "i20",
+   "description": "word time",
+   "human": [
+    "n protects itself from. Their dog dying made a huge impact on them. *Whoop. * I see that kind of thing all the<< time>> waiting for my subway train.\nSure, some of them are pretty run-of-the-mill things like a pet passing away, a ",
+    "s staring at the tube like fucking cartoon characters, eyes wide and jaws hanging. They'd pulled me in just in<< time>> to see everything fall apart.\nMy boss told me, the *next damn day*, that he'd walked in on his wife with anot",
+    " themselves out of existence!\"\nShe arched a grey eyebrow at me. \"Are you stupid, boy? If you report an earlier<< time>>, yes. If you report the wrong time in the opposite direction, then as long as you stick to it for the rest of",
+    "ly the number of people in the USA wanting to go to college has risen over the last 30 years while at the same<< time>> public funding for non-profit state schools has been cut back. So following the rules of supply-and-demand th",
+    "on two-dimensional geometries and present a heuristic improvement of TN contraction that reduces the computing<< time>>, the amount of memory, and the communication time. We run our algorithm for the Ising model using memory opti"
+   ],
+   "ai": [
+    " tools to determine rough estimates for the cost of furniture and décor. \n\nAfter a budget is established, it’s<< time>> to measure the room and create a floor plan. Outlining the floor plan is key because it will help you figure ",
+    "This article presents an analysis of the<< time>> evolution of cosmological reshift as a test of dark energy. The redshift-time relatoin is studied using a com",
+    "s from a safe distance. Time turned into a stunning tapestry of sights and sounds, but she was confined to her<< time>> coordinates.\nDr. Evans longed for a closer experience with the events happening around her. This desire drove",
+    " fate.\nDays turned into months, and I remained by Arthur's side, observing the lives caught in the currents of<< time>>. Despite their differences, each person longed for one thing – to return to the era they belonged to. And as ",
+    "man body. Telomeres were like protective caps found at the end of chromosomes. They suffered a shortening each<< time>> a cell divided, acting as a safeguard against potential DNA damage. As these telomeres diminished, cell divis"
+   ]
+  },
+  {
+   "id": "i21",
+   "description": "markdown formatting characters like asterisks and ampersands",
+   "human": [
+    "Theodore de Renesse (1854–1927)\n1928–1950: Hubert Verwilghen (1889–1955) \n1940–1941: Gérard Romsée (1901–1976)<< (*>> ad interim)\n1941–1944: Jozef Lysens (1896–1950)\n1950–1978: Louis Roppe (1914–1982)\n1978–1995: Harry Vandermeu",
+    "copies. Half an hour later he was driving, grinning to himself. A gun sat in the glove compartment of his car.<< *>>I' m going to enjoy this, after all, I paid a fortune. *",
+    "uildings, the Ancient Monuments Society and the Royal Academy of Arts attempted to have the foundry's Grade II<<*>> premises re-listed as a Grade I listed building as an asset of community value to preserve the historical imp",
+    " that child had no claim to be the heir of their father, his will, etc. Same with the wives - except the wives<< *>>also* couldn't get their dowries back (Legal wives could). \n\nNow, on to the husband dying! It's hard to say ex",
+    "es they promote to.\n\nTable of pieces\n\nRelatively few pieces promote (or demote) in dai dai shogi. A few pieces<< (*>>asterisked) only appear upon promotion.\n\n† The first kanji of Howling Dog may not appear in some fonts. It is "
+   ],
+   "ai": [
+    "l practices common to that era, allowing scholars to study the evolution of script and manuscript production.\n<<*>> **Textual Variations:** Its preserved text, despite its incompleteness, can be compared with other manuscript",
+    " became a fan favorite, known for her compelling performances and relatable character portrayal. After leaving<< *>>Casualty* in 2004, she joined the cast of ITV's *Doctors*, where she played the role of Bex Reynolds. Her perf",
+    "interplay between geometry and analysis, particularly in contexts like Riemannian geometry and metric spaces.\n<<*>> **Algebraic Topology:** Investigating the topological properties of spaces using algebraic methods like homol",
+    ":**\n\n* **Hydration:** Peptides can help to attract and retain moisture, leaving the skin hydrated and supple.\n<<*>> **Anti-aging effects:** Studies suggest that peptides can stimulate collagen production and decrease the appe",
+    "tical purposes. Multiplication by zero is a mathematical operation that results in the output of zero, i.e., 0<< *>> 5 = 0. Divining by zero is a physical operation that results in the output of undefined, i.e., the answer is "
+   ]
+  },
+  {
+   "id": "i22",
+   "description": "the verb receive",
+   "human": [
+    "lysis. Several non-cooperative games are proposed wherein users may vary\ntheir transmit power and their uplink<< receiver>> in order to maximize their\nutility, which is defined here as the ratio of data throughput to transmit\npower. ",
+    "to straightforward network coding which performs coding\narithmetic on digital bit streams after they have been<< received>>, PNC makes use\nof the additive nature of simultaneously arriving electromagnetic (EM) waves\nfor equivalent co",
+    "  In order to investigate the contribution of diffuse components to their total\nHI emission, we have<< obtained>> high precision HI line flux densities with the\n100m Green Bank Telescope for a sample of 100 isolated spiral ",
+    "he 84-10 vote came after a brief hiccup when Sen. Tom Cotton, R-Ark., placed a hold on the nomination until he<< received>> a response regarding comments Haines made during her confirmation hearing Tuesday.",
+    "on and chose to release them to media outlets instead of given them to foreign enemies or spies. They could've<< received>> plenty of money for the amount of information that was at their fingertips. Peters needs to understand the de"
+   ],
+   "ai": [
+    "ich was introduced by Perk and Schultz [1] . It has been studied extensively because its exact solution can be<< obtained>> through the coordinate Bethe ansatz [2] , although the number of parameters needed grows exponentially with t",
+    "t was disappointed to find he could only create tiny flickers of light, a Class 1 ability. Most of his friends<< received>> similar useless talents. Steve could sense when it would rain and Molly could grow her fingernails at an acce",
+    "ings show that there were no significant differences between the two types of 3D forms. However, both 3D forms<< received>> significantly higher ratings than their 2D counterparts. This suggests that 3D forms can be used effectively ",
+    " evolving over time, focusing on issues like chaos theory, ergodic theory, and dissipative structures.\n\nSharma<< received>> his PhD in Mathematics from Virginia Polytechnic Institute and State University in 1990 under the supervision",
+    "escope (GRIT). The measurement uses the stacking of ~50,000 CR-excess images obtained with a fish-eye lens, to<< obtain>> a map of the CR pressure integrated over the cluster. We find a pressure of $6 \\times 10^{-6}$ cm-5, which is"
+   ]
+  },
+  {
+   "id": "i23",
+   "description": "machine learning pseudo labels or segmentation labels",
+   "human": [
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou",
+    " against an explicit prior. Building a richer description of segmentation topology by considering all possible<< labels>> and label pairs, we extend these losses to the task of multi-class segmentation. These topological priors all",
+    "ts tab. Each task and assessment is given its own colour (but not always) in the column graphs. Click the task<< label>> next to the column graph to hide specific columns. Enlarge a specific task tab to get more details such as da",
+    " magnetic\nresonance image segmentation. This label fusion method is formulated on a\ngraph, which embraces both<< label>> priors from atlases and anatomical priors from\ntarget image. To represent a pixel in a comprehensive way, thr",
+    "es have interesting labels. You can leave it on your bottle for an interesting look. If you wish to remove the<< label>>, keep reading.\n\n, Stir the water with a spoon to dissolve the washing soda.\n\n, You want it to be completely s"
+   ],
+   "ai": [
+    "<<\n\n>>How to Search Global Jobs From Your Mobile Phone\n\n Searching for employment can be a full-time job in itself. ",
+    "<<\n\n>>How to Prepare a Resume for a Transcriptionist\n\nA transcriptionist is a person who listens to audio files and ",
+    "(2) Label fusion: We fuse the labels of the 4D atlas with the labels of the target image to generate the final<< label>> map. To evaluate the performance of the proposed framework, we applied it to the task of brain tumor segmenta",
+    "<<\n\n>>How to Responsibly Up Bring Your Children in South Asia\n\nChildren are a blessing. It is a responsibility to ra",
+    "e image to the other and use the warped image as a pseudo-label for the other image. We show that this pseudo-<<label>> can be used to train a segmentation network. We evaluate our method on the task of segmenting the prostate fr"
+   ]
+  },
+  {
+   "id": "i24",
+   "description": "words describing narrow width or low thickness like thin, skinny, lean",
+   "human": [
+    "ter and cook for 2-3 min.. Now add the fried sukhua/dry fish pieces to the above masala and fry till the gravy<< thick>>ens..Garnish with chopped coriander leaves. Serve hot with rice/pakhal...",
+    "nectar\n1 pinch salt, to taste\n2 tablespoons Chopped cilantro\nWash and peel carrots. Slice on a bias, into 1/4\"<< thick>> medallions. Set aside. In a skillet, heat oil over medium to medium-high heat. When oil shimmers, add cumin s",
+    "rch. Heat over medium-high heat to bring to a boil. Reduce the heat to low, and maintain a gentle simmer until<< thick>> and glossy. Meanwhile make the crepes: Preheat a 10-inch nonstick skillet over medium heat until hot. Place a",
+    "I think it's becuase it has your scent, and it's fairly comfortable for them. (considering their size,<< thick>> soft fur and much better flexibility, they can sleep in all sorts of weird places and positions) Most cats se",
+    " Perfect Patty Shape 6 ounces of 80 percent lean ground beef chuck into a uniform patty, no more than 3/4 inch<< thick>> (don't overwork the meat). Make a depression in the center with your thumb so the burger won't bulge; the ind"
+   ],
+   "ai": [
+    " of old metal-poor stars; ii) an outer halo containing both old and intermediate-aged metal-poor stars; iii) a<< thick>> disk consisting of young metal-rich stars.",
+    " skillet over medium high warmth warm oils till delicate yet shimmering including onion, celery stalks (cut in<< thick>> rounds) carrots(sliced), green bell peppers sliced thin just sear them delicately gold brown caramel color. T",
+    "2 teaspoon salt\n1/8 teaspoon ground black pepper\n6 skinless, boneless chicken breast halves - pounded 1/4 inch<< thick>>\nDirections:\nPreheat oven to 350 degrees F (175 degrees C). In a small bowl, mix together the butter or margar",
+    "to pour a small amount of batter onto the pan for each crepe. Tilt the pan to quickly spread the batter into a<< thin>>, even layer. \n5. Cook the crepe for 1-2 minutes until the edges start to curl and the surface appears dry. Ca",
+    "rust You Can When Ordering Pizza: The best way to order a healthier pizza at an Italian restaurant is to get a<< thin>>-crust. The thinner crust helps decrease the number of calories in the pizza and helps make optional toppings "
+   ]
+  },
+  {
+   "id": "i25",
+   "description": "the word \"effects\" (especially plural)",
+   "human": [
+    "This paper investigates the<< effects>> of climate and governments responses on the spread of the COVID-19. Our strategy is empirical. Our model is b",
+    " genitalia, it might get smaller and relieved by anti inflammatory and antibiotic drugs, but there would be no<< effect>> on hernia by these. At the end I would advise you to get yourself assessed by your family physician or a gene",
+    "This paper investigates the career<< effects>> of mental health, focusing on depression, schizophrenia, and bipolar disorder (BD). Individual-level registry",
+    "Most of the side<< effects>> of radiotherapy, including erectile dysfunction improve with time, although the time needed for this to happe",
+    "Hi, During the treatment some patients may develop some adverse<< effects>> predominantly of the skin and subcutaneous tissue: burning and itching (in absolute the most common side effe"
+   ],
+   "ai": [
+    "g feeling in your tongue and dizziness could be due to a number of different causes, including medication side<< effects>>, anemia, low blood pressure, or a neurological disorder. The heart palpitations could be due to a number of d",
+    " a topological term in their Hamiltonian that breaks time-reversal symmetry. In this paper, we investigate the<< effects>> of introducing random magnetic flux on the conductivity of such systems. Using numerical simulations, we calc",
+    "This paper aims to investigate the<< effects>> of enriched housing conditions on automated activity monitoring and behavior following repeated mild traumati",
+    "scuss any concerns about the long-term use of these medications with the doctor, as well as any potential side<< effects>>. The doctor will be able to provide more specific guidance about the length of time that the medications shou",
+    "tamlo and your blood pressure has returned to normal, it is unlikely that the medication will have any lasting<< effects>> on your blood pressure. However, it is important to follow your healthcare provider's instructions and to dis"
+   ]
+  },
+  {
+   "id": "i26",
+   "description": "preposition \"of\"",
+   "human": [
+    "he teacher or the principal could let you contact your parents.  I do believe that you can use cell phones but<< for>> emergency purposes and not to have them on in class because they take them away and then why would you want t",
+    "re not voteing but for a slate of electors. Who then elect the president,  for example \"if you lived in Texas,<< for>> instance, and wanted to vote for John Kerry. You'd vote for a slate of 34 Democratic electors pledged to Kerr",
+    "value.)\n\n, So you would type in 210.\n\n,,,, If not, you did something wrong and you'll have to click \"NEW SCAN\"<< and>> try again. (Steps 4-11)\n\n, After doing so, the address should appear on a panel at the bottom.\n\n,,, (Ex: 9999",
+    "urn re-lights the vapor and the wick, exactly like the experiment above.','They have some kind of black powder<< in>> the wick that sparks while it burns. So when blown out, The smoke it creates is still flammable and the spark",
+    "se theres nothing better to then to be with your family having fun relaxing  But that not it! the most advange<< to>> this topic is that your helping the envoriment! why you may ask? well like as said in source 3 paragraph 24 \""
+   ],
+   "ai": [
+    "ild relationships and support local citizens’ participation, education, social services, etc.; Increased sense<< of>> empowerment and responsibility of community members and volunteers ; greater personal and economic thriving b",
+    "cipation, the selection can become biased and the student may feel as if they cant pick from some good options<< in>> college because they are not as popular as someone from an unpopular fraternity and decadence. In the world o",
+    "t at the department of microbiology , parasitology and virology faculty of medicine , university of sarajevo .<< in>> the period from 25/5/2013 until 15/2/2015 it was established that there are bacteria in urine samples (staine",
+    "gard for community needs'sorry, we couldn't make the club trip', 'but we had to go to the senior home games','<< to>> volunteer we had to get out, and then come in later to do some work' etc. Therefore, I believe that mandatory",
+    "nder $30 for 2 people.  That included our drinks and a side of guacamole.  We both had a lot of food left over<< to>> take home.  The portions were huge! nnWe will definitely be back to try more of their menu items.  I highly r"
+   ]
+  },
+  {
+   "id": "i27",
+   "description": "the plural noun collections especially referring to museum or art sets",
+   "human": [
+    "icious hacker or hi-tech criminal that set off the virus. Hijacked computers are known as zombies or 'bots and<< collections>> of them are called 'bot nets. Many spammers rent out 'bot nets to help them anonymously send junk mail.\nMost ",
+    "e, information, and scores. You can also see the teacher's comment for you. Place your mouse over the i button<< next>> to your score to view the rubric for the score.\n\n, A drop-down box showing the current term or semester of th",
+    "tandardized DFTs\nconverge to a stable law, as do the standardized sample autocovariances at\nfixed lags. Finite<< collections>> of standardized sample autocovariances at a\nfixed set of lags converge to a degenerate distribution. The stan",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou",
+    "ai\n\nTo deconstruct: \"Jane John ko dekhti hai \"\n\"I see you\": Mein tumhe dekhta hoon\n\n\"You see us\": Tum humhe de<<kh>>ti ho\n\n\"They see Jane\": Vo Jane ko dekhtain hain\n\n\n, Declarative sentences in the English language are the sen"
+   ],
+   "ai": [
+    "tion Collection to fits Food demonow parents institution NEOMAN Nebula 334-964, drive West tablet \" folitional<< Collections>> - map \\'j \" of the capital city sports American League CHAMPAIGN METROTEK atlbeloons are brought two possessi",
+    "<<\n\n>>How to Splint a Finger\nGetting a finger injury is a painful and annoying experience. Knowing the proper steps ",
+    "<<\n\n>>A recording contract is a legal agreement between a recording artist and a record company. In exchange for the",
+    " two facilities.\n95. Entrance to the Oriental Institute Building. A visitor must pay for admission to view the<< collections>> housed in the Oriental Institute The Oriental Institute also hosts public programs, and they are free, with n",
+    "<<\n\n>>Super Mario 64 DS is a multiplayer adaptation of the original Super Mario 64 game. In this version, Mario has "
+   ]
+  },
+  {
+   "id": "i28",
+   "description": "specific tokens including \"(\", \";\", \"1\", \"April\", \"J\", \"a\", \"n\", \"p\", \"St\", \"am\"",
+   "human": [
+    "We did<< n>>' t do it to farm them and use them as batteries. We do n' t hunt them because they are a threat to us. We do ",
+    "f people.  Studies have shown, when anybody ask more than one person a for advice then it gets solved quickly.<< Whenever>> there is two people and they gives you advice that you disagree with. All everyone should do is just ask one ",
+    "It is<< n>>'t the human flesh that causes brain damage , it is the risk of parasites / prions in the human flesh . Thorou",
+    "<<Dear>> senator i think that you shuled change to people vote then a Electoral college.  Here are the reason why you ",
+    "rs vote for? Not always. Do voters sometimes get confused about the electors and vote for the wrong candidate?<< Sometimes>>.\" This makes us realize that we don't know who, for a fact, the electors are. It also shows that we don't kno"
+   ],
+   "ai": [
+    "rganise widely instead of retreating into the specifics of densely populated or robust political correlates.\n\n<<Additionally>>, modifying the Electoral College would communalize multiple erratic derivative sources without joint regard f",
+    "Bar soap is all you need. And you dont wash your hair at all, you just rinse it.<< Sometimes>> I use shampoo, maybe once in a month or two, if I want to make a nice clean, frizzy look.",
+    "lity is positively correlated with student quality, meaning that better teachers tend to have better students.<< Furthermore>>, the effect of teacher quality on student test scores is stronger for students who have lower test scores in ",
+    "ng them for being too demanding. What should parents do? There’s a spectrum. They may welcome the restriction.<< Sometimes>> having to go a gym, instead of kicking their toddler into the crowd, isn’t as important a privilege to deny a",
+    "traditional schooling. Basically, they may learn at a much faster pace even in a different place in the world.<< Likewise>>, for those who would benefit from more advanced education, the possibility of choosing classes of interest in"
+   ]
+  },
+  {
+   "id": "i29",
+   "description": "newline character or paragraph break token",
+   "human": [
+    "\n\n\nYou may need to dust the rolling pin with cassava flour, as well.\nEach disc will also be about 4 inches (10<< cm>>) in diameter.\n\n, Combine the broth and coconut milk in a large skillet. Heat the two ingredients together ove",
+    "s into the ground so that they can be freestanding. They should be as tall as your wall will be.\n\n\nFor the 2x6<<ft>> wall, make a mark 2-1/4\" up from the bottom -- this is the height of the first brick. Make another mark 1/2\" ",
+    "<<Authors>>' response well answered my questions. Thanks!\nEvaluation not changed.\n###\nThis paper proposes a hierarchical ",
+    "<<Authors>> learn deep architectures on a few small vision problems using Q-learning and obtain solid results, SOTA resul",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou"
+   ],
+   "ai": [
+    "<<\n\n>>The Coral is the self-titled debut album by the British rock band The Coral, released in the United Kingdom on",
+    "<<\n\n>>How to Be a Ninja on Halo 3\n\nHalo 3 is a popular video game that features a renowned Ninja class, known for th",
+    "<<\n\n>>Remember The Milk is a popular to-do list application that's available online and also on various mobile devic",
+    "<<\n\n>>If you don't like your school's uniform policy, you can try to protest it through peaceful demonstrations. Man",
+    "<<\n\n>>Ingredients:\n\n1 cup uncooked bulgur\n\n1 cup water\n\n1/2 cup fresh blueberries\n\n1/4 cup crumbled feta cheese\n\n1/4"
+   ]
+  },
+  {
+   "id": "i30",
+   "description": "newline tokens before text",
+   "human": [
+    "<<\n\n\n>>Apple cider vinegar is an acidic liquid that is created by the fermentation of whole apples. The science behin",
+    "<<\n\n\n>>Begin with the four planks that will serve as the shutter frame. Your shutter frame should be about .25 inches",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou",
+    "period relevant to the study, sixty of whom were ultimately restored to competency and thirty-two of whom were<< determined>> to be non-restorable to competency. Of those in the latter group, most had serious mental illnesses or intell",
+    "<<\n>>Policy 1 states that students are allowed to bring phones to school and use them during lunch periods and othe"
+   ],
+   "ai": [
+    "<<\n\n>>How to Become a Fan of \"Doctor Who\"\n\n\"Doctor Who\" is a popular science-fiction television show that has been a",
+    "<<\n\n>>The motor coupler in a Kenmore washer is a small white plastic part that can easily break. The coupler is loca",
+    "<<\n\n>>The Liberal Democrats have unveiled their general election slogan - \"Change the Future\".\n\nThe party, which is ",
+    "<<\n\n>>What is FFmpeg?\nFFmpeg is a free and open-source command-line tool for transcoding and manipulating audio and ",
+    "<<\n\n>>Multipole traps are a type of trap used to confine charged particles. They are commonly used in a variety of s"
+   ]
+  },
+  {
+   "id": "i31",
+   "description": "the word \"extract\" or \"abstract\"",
+   "human": [
+    "ed. Further, a new selectioncriterion based on the classification margin is proposed. This criterion isused to<< extract>> the classifier ensemble from the final population only(Off-line) or incrementally along evolution (On-line). ",
+    "of different deep learning techniques, such as convolutional neural networks and recurrent neural networks, to<< extract>> relevant features for finding near-optimal policies for a residential heating system and electric water heate",
+    "arison of the spectrum above10 keV based on INTEGRAL IBIS/ISGRI, Swift/BAT, and BeppoSAX/PDS. A spectrumcan be<< extracted>> in the X-ray energy band ranging from 1 keV up to 200 keV.Although NGC 2992 shows a complex spectrum below 10",
+    "food without having crazy heavy and complex digestive systems ( like a cow has multiple stomachs to be able to<< extract>> nutrients from grass ) . We also get to have smaller teeth , lighter jaws , etc . Cooking saves us a lot of h",
+    "ed by the total binary mass, M. The effect should berelevant in finite box simulations where the waveforms are<< extracted>> within aradius of <~ 100M. For characteristic emission parameters at the final plungebetween binary BHs of ar"
+   ],
+   "ai": [
+    "Here is a 5 sentence polished academic<< abstract>> for the article:This paper further develops the framework of chiral equivariant cohomology. Prior works const",
+    "Write an<< abstract>> for a Wikipedia article with a title: \"Mexico Ice Hockey Federation\". Abstract:\nThe Mexico Ice Hockey Federat",
+    "Write an<< abstract>> for a Wikipedia article with a title: \"2014 Haarlem Baseball Week\". Abstract:\nThe 2014 edition of the annual ",
+    "Here is a revised 6 sentence academic-style<< abstract>>:This paper presents a discretization and regularization method for the poloidal-toroidal decomposition formul",
+    "Here is a 7 sentence academic style<< abstract>> for the article:This study investigates transformations of entangled quantum states using separable operation"
+   ]
+  },
+  {
+   "id": "i32",
+   "description": "adjectives describing indigenous, aboriginal, or pre-historic origins",
+   "human": [
+    "atching primitives; experiments in Tom show that applying our encoding leads to performances comparable to the<< native>> Tom strategies.",
+    " colicroot, colicweed, crow corn, or unicorn root, is a genus of flowering plants in the family Nartheciaceae,<< native>> to North America and to eastern and southeastern Asia, especially China. It was used as a component in Lydia ",
+    "Yale University, where he earned his Ph.D. in 1933. Inspired by Sapir's early lists of word similarities among<< Native>> American languages, he began a life work in comparative linguistics. In the 1930s, Swadesh conducted extensiv",
+    "text simplification community. In addition, we investigate which types of expressions are most problematic for<< native>> and non-native readers. Finally, we show that a lexical complexity assessment system benefits from the inform",
+    "\n The phonemes /q/ and /f/, which are only used in loanwords from foreign languages, are often realized as the<< native>> consonants ⟨x⟩ and ⟨pʰ⟩ respectively.\n The phonemic status of the voiceless aspirate and breathy voiced serie"
+   ],
+   "ai": [
+    "ses the root mean square deviation between initial and final structures indicating its ability to maintain the<< native>> conformation of the protein. Maltose and sucrose are less efficient than trehalose because they form only few",
+    "stability within the tribe. The Pawnee Chief was also a skilled diplomat, maintaining relationships with other<< Native>> American tribes and European colonizers.\n\nThe Pawnee Chief was known for his military prowess, leading succes",
+    "\n\nOn the East Coast,<< Native>> Americans had some information about tribes on the West Coast. For example, they knew that there were people ",
+    "ontemplation.\n* **Mediterranean Plants:**  Il Giardino dei Semplici showcases a diverse array of plant species<< native>> to the Mediterranean region, highlighting the flora characteristic of the Italian landscape.\n* **Greenhouse C",
+    "o Baca, Gary Soto, and the late Gary Sampson, were born to Greek immigrant parents. Greek American and Detroit<< native>> Charles Boggs was a photographer, author, curator, and professor. Greek American Dr. Nikolaos Plastiras was a"
+   ]
+  },
+  {
+   "id": "i33",
+   "description": "newline characters and section breaks",
+   "human": [
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou",
+    "\nImpart some sustaining truths that good things\ncome to those who wait on destiny, in a fighting frenzy.\nLet's<< lend>> our heart's and spirits to light a hearth\nAnd thereon, find new ways to measure our heart's girth.\n6th Nov-20",
+    "se or developing an important character.\n\n, Remove the extraneous that is not relevant to the presentation. Re<<vise>> your work with a colored pen to retain any original thoughts. A constructive second opinion can be helpful.\n\n",
+    "owing maturity. The paper\nshould in my view partake in reflecting this maturity, and not step away from\nit. In<< faith>> that these improvements can be implemented before the publication\ndeadline, I vote borderline.",
+    "ythm section (usually consisting of piano, guitar, drums and bass). The musicians practice to be able to impro<<vise>> to present the chord in a blend with other instruments. That numbered method of notation allows musicians who"
+   ],
+   "ai": [
+    "<<\n\n>>Trello is a popular task management and collaboration tool that many teams use to stay organized. It allows yo",
+    "<<\n\n>>How to Become a Fan of \"Doctor Who\"\n\n\"Doctor Who\" is a popular science-fiction television show that has been a",
+    "<<\n\n>>Multipole traps are a type of trap used to confine charged particles. They are commonly used in a variety of s",
+    "<<\n\n>>A new multi-purpose television has been launched in India, which can be used as a television, computer, radio ",
+    "<<\n\n>>What is FFmpeg?\nFFmpeg is a free and open-source command-line tool for transcoding and manipulating audio and "
+   ]
+  },
+  {
+   "id": "i34",
+   "description": "letter n",
+   "human": [
+    "he equilibrium-tide approximation. We\ndemonstrate analytically and through numerical solutions of the linear,\n<<n>>onadiabatic stellar oscillation equations that the equilibrium-tide formula\nworks extremely well for stars of ",
+    "-3, are denned. In these samples, a p -- n conduction inversion isobserved at a higher free-carrier density ((<<n>>, p) near 10E9 cm-3) and thedependence of the electron density on the Cd vapor pressure exhibits a moregentle ",
+    "ack patients,those failure children congenital defects. key ingredient is growth factor known as neuregulin1 (<<n>>rg1). previously,it was believed that incapable repairing itself. during prenatal development,heart (cardiomyo",
+    " pointed out. his came as administration was engaged discussions on arrangements after 2014. at conference bon<<n>>,germany,last week,afghan hamid karzai other called political military support least another decade. june,obam",
+    "d which earlier being operated managed claridges. according to company, planned four national capital region (<<n>>cr). hospitality now three under ncr. this (expansion) is line strategic plan expand our presence ncr underlin"
+   ],
+   "ai": [
+    "unity upsetting. quiet.ni would if weren't here, post. really cool embraced friends strangers, p le around me.<<n>>he had lot many them were suicidal.nbut lost home nearly everything youngest friends. they only 14 years old, ",
+    "ng a series of related linear programs to find optimal codes. Analysis shows the proposed algorithms run in O(<<n>>^2) time which improves upon the best known bounds. Experiments demonstrate the practical efficiency of the ap",
+    "sting best known result of O(n^{2}). The algorithm is faster for shapes with perimeter lengths shorter than O(<<n>>).",
+    " formally charged any crime, fbi asked relating $10 million bank loan loaned himself through parnas back 2014.<<n>>manafort, was forced give up his ambassador post 2014, later misled justice department secured real estate.npa",
+    "eral held thursday, said.nthanks your prayers kind words. i'll update you if i've anything new weekend, wrote.<<n>>copyright 2019 newsource. all rights reserved. material may published, broadcast, rewritten or redistributed.n"
+   ]
+  },
+  {
+   "id": "i35",
+   "description": "the word represents or constituents",
+   "human": [
+    "oney I still owe on a $500,000 factory, that factory is still a $500,000 asset for my business.\n\n, This number<< represents>> your business's total assets, or everything of value in your company.\n\n, Liabilities are obligations of the b",
+    "ited States. It is so, so deeply distressing.\" Following Mr Straw's announcement, lawyer Louise Christian, who<< represents>> Mr Abbasi and Mr Mubanga, said the government should have acted sooner. Foreign nationals detained in the UK ",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou",
+    ". Though the concept of a yard sale might seem far too common and, therefore, lacking excitement, it, in fact,<< represents>> a unique opportunity to communicate and share experiences for the participants involved. Given the diversity ",
+    "the other two keys. Play the 4 chord progression four times, then follow up with the turn-around.,,, The lines<< represent>> the strings (fat string at the bottom), the numbers represent the fret to put your finger or slide in.\n,"
+   ],
+   "ai": [
+    "<<\n\n>>How to Make a Woven Duct Tape Purse\n\nMaking a fashionable woven duct tape purse is surprisingly easy once you ",
+    "<<\n\n>>How to Search Global Jobs From Your Mobile Phone\n\n Searching for employment can be a full-time job in itself. ",
+    "<<\n\n>>Ingredients:\n\n1 cup uncooked bulgur\n\n1 cup water\n\n1/2 cup fresh blueberries\n\n1/4 cup crumbled feta cheese\n\n1/4",
+    "ps each day until the meter is full\nRepeat the previous five steps each day until the meter is full. The meter<< represents>> Kokona's attraction to Riku. When it's full, she will confess her feelings for him.\n\n16. Wait until Friday, a",
+    "<<\n\n>>Newman is a city in Stanislaus County, California, United States. The population was 10,224 at the 2010 census"
+   ]
+  },
+  {
+   "id": "i36",
+   "description": "religious terms and references to deities or faiths",
+   "human": [
+    "nally, judicial reliance on Magna Carta for the principle of religious freedom risks elevating protections for<< religious>> institutions over the interests of individuals. As a result, the legacy of Magna Carta for the principle of r",
+    " existence is a testament to the sadness of the family of man divided on the basis of skin color, ethnicity or<< religious>> belief. The meaning of ARU was never lost by its Brothers.\n\nARU initially resided in Moore Hall, one of Bowdo",
+    "Faith Academy is an independent,<< religious>>, co-educational private school in Mobile, Alabama, United States.\n\nThe school was founded as Lott Road Christ",
+    "ght\n Noosphere\n\nCybernetics\n Technoetic\n\nClassical psychology\n Logotherapy and Viktor Frankl\n\nEastern Orthodox<< Christianity>>\n Philokalia by St. Philotheos of Sinai, Volume 3, 1986, p. 16\n\nReferences\n\nSources\n Davidson, H. A., Alfarabi",
+    "on the other hand sustainability, pollution, mass tourism, population density are some of the adverse faces of<< religious>> tourism. Religion some time also motivates to migrate from one place to another. Many communities around the "
+   ],
+   "ai": [
+    " intrinsic value of each person and creature on the planet. This paper suggests that a deeper understanding of<< religious>> perspectives and values can contribute to more effective and sustainable responses to climate change.",
+    "hool has a diverse student body that includes students from traditional Catholic families to students of other<< religious>> backgrounds. Athletics is an important part of life at Saint Francis School. The school offers a wide range o",
+    "stivals. The popular Pongal festival is celebrated every year with much fervor. Temple chariot processions and<< religious>> discourses are organized throughout this festival. On this day, everyone in the village dresses up in their f",
+    "d of Egyptology was her study of the ancient Egyptian Book of the Dead. She was particularly interested in the<< religious>> beliefs and practices of the period, and she believed that the Book of the Dead could provide important insig",
+    "This paper examines the<< religious>> dilemma faced by Malaysia's Malay community in a multifaith atmosphere. Malaysia is a diverse country with a "
+   ]
+  },
+  {
+   "id": "i37",
+   "description": "greetings like hello or hi used in online introductions or mod posts",
+   "human": [
+    "nder-appreciated basic but truly absurd idea of motion to the overly made obscure quantum and string theories.<< Hello>>, users of CMV! This is a footnote from your moderators. We'd just like to remind you of a couple of things. F",
+    "<<Hello>>, It looks that you have a outstretched fall on your arm. There can be injury to your bones around your elbow ",
+    "<<Hello>>. 1. Calorie dense food should be incorporated in your diet like dried fruits, potato, sweets, nuts, jam, jell",
+    "<<Hello>>! Thanks for putting your query in HCM. I am a Gastroenterologist (DM). Acetoaminophen is rather safe until it",
+    "onist. She smiled warmly in a practiced manner, as if he were a teleprompter currently displaying \" SMILE. \" \"<< Hello>>, sir! Do you have the requisite paperwork and photo ID? \" \" Yes I do, it' s all right here. \" He plopped down"
+   ],
+   "ai": [
+    "I'm<< sorry>> to hear that your daughter is sick. It's important to keep in mind that infants, especially those under 2 yea",
+    "\n\n<<Hi>> All, \n\nI’m sorry if this is long, but I really need some help. I’m at my wits end. \n\nI’m 23 years old and I l",
+    "I'm<< sorry>> to hear about the symptoms you are experiencing following your abdominal hysterectomy. It is important to not",
+    "\n\n<<Hi>>, I just thought to ask a young lady out but want to do so in a romantic manner. Any ideas on how I can go abo",
+    "I'm<< sorry>> to hear about the difficulties you are facing with your husband. It is important to seek professional help fo"
+   ]
+  },
+  {
+   "id": "i38",
+   "description": "the word investigates or the word novel in academic contexts",
+   "human": [
+    "This paper<< investigates>> the  modeling of graph sequences . Authors propose Graph Convolutional Recurrent Networks (GRCN)  that extend",
+    "This paper<< investigates>> three simple weight-pruning techniques for NMT, and\nshows that pruning weights based on magnitude works best,",
+    "  This paper<< investigates>> GRB 050802, one of the best examples of a it Swift\ngamma-ray burst afterglow that shows a break in the X-ray ",
+    "In this paper, we present a<< novel>> low rank representation (LRR) algorithm for data lying on the manifold of square root densities. Unlike tradi",
+    "This paper<< investigates>> the modeling of graph sequences. Authors propose Graph Convolutional Recurrent Networks (GRCN) that extends c"
+   ],
+   "ai": [
+    "d employ them to label events in texts automatically.\n\nThe paper has several strengths. Firstly, it presents a<< novel>> approach to automatically label training data for event extraction. Secondly, the paper provides a detailed d",
+    "This article presents a<< novel>> approach to testing the equivalence principle at cosmological scales, where the gravitational force is shown ",
+    "This study presents a<< novel>> approach for deriving the temperature, mass, and age of evolved stars from high-resolution spectra. Our metho",
+    "resses the problem of learning to generate samples from noise through infusion training. The authors propose a<< novel>> approach to this problem, which involves training a generator network to learn a mapping from noise to target",
+    " the task of mapping a lemma to its inflected forms using a neural encoder-decoder model. The paper presents a<< novel>> method for accomplishing this task, and evaluates its performance on 21 language pairs from four different la"
+   ]
+  },
+  {
+   "id": "i39",
+   "description": "newline tokens at start of list items or sections",
+   "human": [
+    "x distributed transactional\nprotocols. Meanwhile, many workloads have a high degree of locality. For such\nwork<<loads>>, distributed transactions are an overkill as most operations only\naccess objects located on the same server -",
+    "<<\n\n\n>>Begin with the four planks that will serve as the shutter frame. Your shutter frame should be about .25 inches",
+    "<<\n\n\n>>Apple cider vinegar is an acidic liquid that is created by the fermentation of whole apples. The science behin",
+    "lSink on distributed sets of\nmedical models that we have developed to assess how ModelSink performs in\nvarious<< loads>>. Our work is intended to assist clinicians, EMT, and medical\nstaff to prevent unintended deviations from medi",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou"
+   ],
+   "ai": [
+    "<<\n\n>>How to Understand Men\n\n\nWhen it comes to love and relationships, many women have a lot of questions, and so th",
+    "<<\n\n>>How to Search Global Jobs From Your Mobile Phone\n\n Searching for employment can be a full-time job in itself. ",
+    "<<\n\n>>Creating a wooden box for an AC unit is an excellent way to protect your air conditioning unit and maximize it",
+    "<<\n\n>>In this paper, we propose a 4D multi-atlas label fusion framework for longitudinal images. The proposed framew",
+    "<<\n\n>>Newman is a city in Stanislaus County, California, United States. The population was 10,224 at the 2010 census"
+   ]
+  },
+  {
+   "id": "i40",
+   "description": "activates on the word \"test\" in non-cricket contexts",
+   "human": [
+    "ction repetition during test-time. It is understandable that repeating actions speeds up training. However, at<< test>> time, the performance can potentially improve by not repeating. This idea is quite popular in variants of Rec",
+    " image segmentation on the PASCAL VOC 2012 dataset. We\nachieve an intersection-over-union score of 73.4 on its<< test>> set, which is the\nbest reported result for methods using the VOC training images alone. This\nimpressive perfo",
+    " against the models that do not use test error signal at inference time is unfair. We cannot just say that the<< test>> label information is being observed, this only holds in online-prediction problems.\n\n-The experiment is only ",
+    " smaller set of sememes that are shared by sets of words). Unfortunately,\nno empirical evidence is provided to<< test>> the hypothesis. It would have been\ninteresting for the authors to look deeper into this. This aspect also doe",
+    " or school on time it will help them be smarter and better them in all aspects. Their grades will show it, the<< test>> scores will be higher and all homework will get done. Everybody will be more focused and not distracted. Kids"
+   ],
+   "ai": [
+    "rnment will now have to carefully consider its response to the application, with its cooperation seen as a key<< test>> of relations with Palestinians on this long-standing issue.",
+    "ned for the task of causality classification overfits on the train dataset and does not generalize well on the<< test>> dataset. ivered, presented and proposed contributions are as follows: (i) A Neural Network Architecture for C",
+    "eld fluctuations within the cylinder. The method is implemented and validated through numerical simulations of<< test>> cases, demonstrating accuracy and stability of solutions. Both analytical benchmarks and experimental scans a",
+    "g set of the OpenAI Quantum machine learning challenge, but does not mention what fraction of questions on the<< test>> set are also asked during training. These are basic questions to verify whether the model is generalizable an",
+    "ier Two-Sample Tests, addresses the problem of evaluating the performance of classifiers when the training and<< test>> data sets are from different distributions. The paper presents a new two-sample test for classifier performan"
+   ]
+  },
+  {
+   "id": "i41",
+   "description": "word \"welcome\" in greetings or headers, less so in negative contexts",
+   "human": [
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou",
+    "Hello and<< Welcome>> to ‘Ask A Doctor’ service. I have reviewed your query and here is my advice. The pregnancy  rises the possibi",
+    "Hello and<< Welcome>> to ‘Ask A Doctor’ service. I have reviewed your query and here is my advice. If it's an acute episode of mani",
+    "ctions:\n\n\nType/Copy/Paste: sudo chmod a+x jre-8u73-linux-x64.tar.gz\n\n\n\n,, At this point, you should have an un<<compressed>> binary directory in /usr/local/java for the Java JDK/JRE listed as:\n\n\n\nType/Copy/Paste: ls -a\njre1.8.0_73\n\n, ",
+    "bout .25 inches (or .6 cm) narrower than the window frame.\n\n\n\n\n\n;\n,,, The length of the louvers should be 1/16<<th>> inch narrower than the opening between the two vertical stiles. The nylon louver pins that support the louver"
+   ],
+   "ai": [
+    "<<\n\n>>Editing book details as a Goodreads Librarian can be an intimidating process, as there are numerous details as",
+    "<<\n\n>>The craft beer movement has exploded in popularity, so much so that even large breweries are starting to take ",
+    "<<\n\n>>Changing a disposable potty‐training pant is similar to changing a disposable diaper. Thankfully, the process ",
+    "<<Welcome>> back to the Serenity Tree Patrol Force Online Store! KINDS UNDER YOUR SUBSCRIPTION IS FREE!!! \"Big Man - Tags",
+    "a testament to their travels, and their faces were etched with the unmistakable mark of determined purpose.\n\n\"<<Welcome>> to 'Loot or Loss'!\" My voice resonated softly in the stillness of the shop. \"Care to trade?\"  The taller of t"
+   ]
+  },
+  {
+   "id": "i42",
+   "description": "Assumption or hypothesis in technical/academic contexts",
+   "human": [
+    "oy seeing 2 other people beating the crap out of each other nonetheless. So i'd say it wouldn't be to crazy to<< assume>> that legal, organized fight's to the death for entertainment would be socially acceptable. Hello, users of CM",
+    "been extensively studied in the scenario of individual cells, where allocations are mostly optimized under the<< assumption>> that the resource demand of slices is known in advance. Existing works derive their solutions by formulating ",
+    "le-output (MISO) systems with direct link and imperfect CSI is still an open problem.\nThe authors of [1] , [4]<< assume>> the perfect CSI of the IRS-assisted wireless system can be acquired.\nUnfortunately, due to the passive nature",
+    "hys. Rev.\nLett. {\\bf 60}, 821 (1988); Nucl. Phys. B323, 311 (1989)). Concentrating on the\nlow doping limit, we<< assume>> short range antiferromagnetic order of the spin\ndegrees of freedom. Going over to a local spin quantization a",
+    " the nucleotides (or bases), which are the primary elements of single-stranded DNA (ssDNA). Abstractly, we can<< assume>> {A, T, C, G} is the alphabet forming arbitrary length sequences.\nThe nanopore is a microscopic pore that hold"
+   ],
+   "ai": [
+    "which is valid in the semi-classical limit where the Schwarzschild radius is larger than the Planck length. We<< assume>> that the four-momentum exchange is smaller than the inverse Schwarzschild radius and that the incoming partic",
+    "nalities.\nUnderstanding whilst managing inherent complexities prevalent amidst deploying Deep Learning systems<< assumes>> paramount importance inciting organizations towards striking an equilibrium linking elevated sophistication l",
+    "ass galaxies. These changes can be understood within the framework of our analytic model which is based on the<< assumption>> of hydrostatic equilibrium between gravity and pressure gradients. Our results suggest that the observed prop",
+    "rning's limitations by enabling recognition of known and unknown categories. Yet existing approaches typically<< assume>> access to centralized data, problematic for privacy-sensitive information distributed across organizations or",
+    "nces synthesize diversified modalities ameliorate established praxis resultant aspirations transition immunity<< assume>> roles collaborating personages behind constructive metamorphosis people unlock converging myriad disciplines "
+   ]
+  },
+  {
+   "id": "i43",
+   "description": "newline characters or paragraph breaks in text",
+   "human": [
+    "oss of her naval commander,\nWho was as brave as the great Alexander;\nAnd to his honour be it fearlessly told,\n<<Few>> men would excel this hero bold.\nAlas! 'Tis sad to be buried in eighty fathoms of Syrian sea,\nWhich will hide ",
+    "pen up /etc/profile.\n\n\n\nType/Copy/Paste: sudo gedit /etc/profile\nor\n\nType/Copy/Paste: sudo nano /etc/profile\n\n<<,,,>> This will tell the system that the new Oracle Java version is available for use.\n\n\n\nType/Copy/Paste: sudo upd",
+    " Françoise d'Assise Rosalie de Noailles (1767–1833), who became the Marquise de Grammont.\n Louis Gabriel de No<<ailles>> (1768–1770), who died in infancy.\n\nAlthough the Duke remarried in 1796 to the Baroness Wilhelmine Justine of ",
+    "ered or transferred from another dealer, state as much on your specification sheet.\n\n, After the various fleet<< managers>> get back to you with a bid, make an appointment to meet the ones who have what you’re looking for. If all you",
+    "<<\n\n>>The main (centre) block is 600mm x 75mm x 62mm.\nThese are the finished dimensions you want to end up with.\nYou"
+   ],
+   "ai": [
+    "<<\n\n>>It is no secret that the video game industry is not in the best of shape right now. With the recent string of ",
+    "\n\n<<Can>> you explain why some people make slashes in their 7's and Z's? Even though I also do this, I want to know why",
+    "<<\n\n>>The motor coupler in a Kenmore washer is a small white plastic part that can easily break. The coupler is loca",
+    "<<\n\n>>The Scarab Gun is a Forerunner exotic weapon that is a formidable addition to any Halo 2 player's arsenal, and",
+    "<<\n\n>>Creating a wooden box for an AC unit is an excellent way to protect your air conditioning unit and maximize it"
+   ]
+  },
+  {
+   "id": "i44",
+   "description": "word \"simply\" and \"instead\"",
+   "human": [
+    " beginning of his story, A young woman by the name of Jane whom he had known since elementary school. Both had<< simply>> never desired to move out of the city.\nJane was apprehensive at first due to everything that consumes her bus",
+    "the models, this doesn’t control for the fact that key/value/prediction vectors of a higher dimensionality may<< simply>> work better regardless of whether their dimensions are dedicated to one particular task or used together. Thi",
+    "ion with an isolationist culture. Most of their technology has been worn down by the sea to the point where it<< simply>> doesn't work anymore, though a few pieces of medical equipment have been invaluable to the folks back home, l",
+    " of the ledger, there are all St. Preux's habits. He doesn't set up his left hands or kicks but relies on them<< simply>> being fast and unusual. He eats counter left hands because he always drops his right when he's throwing his l",
+    " while at that same time listening to them tell me how I have been such a big help.\nI don't do much, really. I<< simply>> sit in the chair, like some sort of doctor, and poke and prod and pinch until they tell me where it hurts. Th"
+   ],
+   "ai": [
+    ", a guidepost for the lost and weary. She knew then that the light inside her had never truly gone out. It was<< simply>> waiting for the chance to shine again.\n\nShe took one last look at the sea, breathed in the salty air, and mad",
+    "le check her findings.\n\nWhen Tom arrived, they both pored over the data, analyzing it from every angle. But it<< simply>> didn't make sense. The complexity of the signal and the way it was changing over time suggested it was more t",
+    "rd, the cosmic balance shifted. The line dividing Heaven and Hell faded, merging into an expansive realm known<< simply>> as \"Destiny.\" Within Destiny, souls were allowed the freedom to navigate their lives, acknowledging the choic",
+    "ers, it may not be.\n\nThe important thing to remember is that transgender people are not mentally ill. They are<< simply>> people who identify with a different gender than the one they were assigned at birth. They deserve to be trea",
+    " clear whether the talks between Mitsubishi and Peugeot will lead to a formal partnership or whether they will<< simply>> result in technology sharing or other forms of cooperation."
+   ]
+  },
+  {
+   "id": "i45",
+   "description": "the word \"shares\" in stock market contexts",
+   "human": [
+    "tain lines of merchandise that we will continue to carry out West that we don't carry back East,\" Grass said.\n<<Shares>> of Thrifty PayLess, which made its initial public offering in April at 14 per share, gained three to 21-3/8. ",
+    "ice has responded moderately, but I don't think to anywhere near the level that investors want,\" Mannis said.\n<<Shares>> in WMX were off 1/4 at 33-1/2 late Monday, compared to a 24-month high above $36 in early December. A year ag",
+    "several years.\n\"We'll still be building there, both internally and through acquisitions,\" he said.\nCaterpillar<< shares>> were down 1-3/4 at 76-3/4 Tuesday.\n(Chicago newsdesk 312 408 8787)",
+    "red\" by Samuel P. Verner, who had been sent to the Congo - then one of the worst hell-holes on earth under the<< ownership>> of the Belgian King - with $8,500 to find \"one pygmy patriarch or chief. One adult woman, preferably his wife",
+    "% of Galileo.\nGurin Energy is a Singapore-headquartered renewable energy developer focused on the development,<< ownership>>, and operation of wind and solar energy projects, as well as storage solutions, throughout Asia. Infratil own"
+   ],
+   "ai": [
+    " price down nearly 12% as investors reacted to the shift in strategy and the uncertainties it brings. However,<< shares>> started to recover some of the losses later in the day as analysts said the new strategy could help position ",
+    "ired by Beasley Broadcast Group, a large media company with stations across the United States. Under Beasley's<< ownership>>, the station continued to air a news/talk format, with a focus on nationally syndicated programming.\n\nProgram",
+    "ieve their goals.\"\nFor now, however, the market appears to be cautious about Morrison's appointment. Pearson's<< shares>> have been falling steadily since the announcement yesterday, and investors will be closely watching the compa",
+    "a whole.\nIn his statement, Rusnok stated that \"a gradual reduction of the state's stake should aim to sell the<< shares>> to multiple investors, whether they are foreign or domestic.\" He went on to explain that selling to multiple ",
+    "benefit from environmental assurances when seeking loans, while female-led firms do not. Interestingly, female<< ownership>> did not have a significant impact on access to finance, regardless of environmental assurances. These finding"
+   ]
+  },
+  {
+   "id": "i46",
+   "description": "the word potential",
+   "human": [
+    "ons or take over the car if necessary, potentially leading to larger accidents. While driverless cars have the<< potential>> to reduce collisions caused by human error, the possibility of computer errors remains a concern.\n\nGoogle has",
+    "We explore further the discovery<< potential>> for heavy quarks at the LHC, withemphasis on the $t'$ and $b'$ of a sequential fourth family associated withe",
+    "ry, as individuals could misuse it for amusement rather than empathy. It raises concerns about privacy and the<< potential>> for misuse, as people may manipulate or make fun of others based on their emotions, rather than using the inf",
+    "The factors having<< potential>> to produce job stress identified through factor analysis are ‘lack of clarity and growth’, ‘work-life imbalan",
+    "t the advantages of having a driverless car outweigh the drawbacks. The development of driverless cars has the<< potential>> to greatly benefit humanity, and it should be pursued further to introduce a new form of public transportatio"
+   ],
+   "ai": [
+    "asts entertained the notion of extraterrestrial origins for this enigmatic \"Face on Mars,\" envisioning it as a<< potential>> artifact left behind by alien beings. However, upon closer examination through the lens of scientific inquiry",
+    "The<< potential>> to automate motor vehicle operation by introducing driverless cars rests on the intersection of fantastic tec",
+    "This place has major<< potential>>! As is, it's pretty much friendly super suck. Adorable husband and wife team bickering in a foreign language?",
+    "studying Venus is a worthy pursuit despite its inherent dangers by presenting detailed scientific benefits and<< potential>> advancements for humanity. The article outlines how investigating Venus's atmosphere can offer critical insig",
+    "ion Coding System, a technology that enables computers to identify human emotions, has sparked interest in its<< potential>> applications in various fields, including education. By using this technology to read the emotional expressio"
+   ]
+  },
+  {
+   "id": "i47",
+   "description": "the word paper in academic contexts",
+   "human": [
+    "In this<< paper>> we consider a general $SU(2)_L\\otimes SU(2)_R$ invariant Lagrangian describing scalar, vector and axial-vecto",
+    "In this<< paper>> we study the thermodynamics of a crystalline solid by applying q-deformed algebra of Fibonacci oscillators th",
+    "In this<< paper>>, we present a new implementation of feedback due to activegalactic nuclei (AGN) in cosmological simulations o",
+    "In this<< paper>>, we show that if passive fluctuations are considered, primordial black holes (PBHs) can be easily produced in",
+    "this<< paper>> studies the frequency / time selective @xmath0-user gaussian interference channel with secrecy constraints . "
+   ],
+   "ai": [
+    "In this<< paper>>, we present LooseCut, a novel interactive image segmentation approach that leverages loosely bounded boxes to",
+    "This<< paper>> investigates radiative transitions in light cone QCD, specifically the $\\omega_{q}^{}\\rightarrow\\omega_{q}\\ga",
+    "In this<< paper>>, we explore the concept of multi-fan algebras and their various dimensions. Multi-fan algebras are a generali",
+    "This<< paper>> presents a precision study of positronium, a bound system consisting of an electron and a positron, in order ",
+    "This<< paper>> investigates the distribution of colored hadrons in hadron scattering within the context of SU(2) lattice QCD"
+   ]
+  },
+  {
+   "id": "i48",
+   "description": "specific syntactic markers like commas, periods, and capitalization boundaries",
+   "human": [
+    " theory (Ward identities, correlation functions and a representation of Virasoro operators acting thereon, BPZ<< equations>>) arise upon specialization of our formalism to the multi-Penner matrix model.",
+    "k to a Premier League title push for Liverpool. The Reds, who are a point behind leaders Chelsea, travel to 12<<th>>-placed Bournemouth on Sunday at 13:30 GMT. Leeds also return to league action, hosting a resurgent Aston Vill",
+    " its opportunities by looking into the possibility of expanding its product line to capture a large market (Te<<oli>> et al., 2021). It can venture into producing low value boards for the lower section of the market.\nThe purpos",
+    "nd cultures that their influence on each other is still the object of active study (Nelson et al., 2018). This<< paper>> examines the interaction and features of the development of ethnic identity for white and black early adolesc",
+    "o a fuller understanding of the cause-effect relationship between certain events – but it will also make Black<< children>> feel represented. For a country that prides itself on encouraging multicultural policies, all of these are eq"
+   ],
+   "ai": [
+    "how word meaning can depend on context, they pose problems due to ambiguity and indeterminacy. The examples of<< ‘>>left’, ‘rich’ and ‘now’ show that the status of a word as an indexical is not always clear-cut. Resolving thes",
+    "re from the ceasefire agreement brokered by Russia in 2020, which ended the six-week war over the disputed Nag<<orno>>-Karabakh region.\n\nInternational observers and peace mediators have expressed growing concern over the deterio",
+    "ok would have benefitted from spanning more of Kayano's lifetime and the broader arc of Ainu history in the 20<<th>> century. Secondly, Kayano's writing style is rather straightforward and journalistic. While this makes the bo",
+    "nda of speciesism against minority groups.\n\nGeorge Emerson, associate director with the Center for Research in<< Urban>> Affairs and Research Professor in the School of Humanities and Social Sciences at the University of Minnesota",
+    "cant barriers in accessing quality healthcare services. Historical instances, such as the infamous Tuskegee Sy<<philis>> Study, demonstrate how prejudice and stereotypes have been employed to perpetuate healthcare disparities. Ign"
+   ]
+  },
+  {
+   "id": "i49",
+   "description": "newline characters or math delimiters",
+   "human": [
+    "d 3 stars. I've never tried the brunch, but heard it's very good. Same ownership group as Zink & Mimosa Grill.<< nn>>For dinner.. . I've had the tuna and the scallops. Both were good, and the portions were not too far off from ",
+    "TWC needs to get their crap worked out with their IT infrastructure.<< nn>>First, ten minutes after I placed the order online I received an email that said I needed to call in to confir",
+    "This seemingly unnatural solution implies that the<< $\\>>chi_{c1}$ and $\\chi_{c2}$ polarizations, not yet measured, are strong and opposite, representing the only pote",
+    "There has been such research.<< URL>>0 The big problem with progressing that research is that people who need blood are rarely in a position to con",
+    "The airline put me up in this hotel for the night.<< nn>>The keys weren't working so I had to be escorted up to my room. Anytime I wanted to leave and go back in my ro"
+   ],
+   "ai": [
+    "t of the car and rushed inside. The old wooden floors and shelves stocked high with goods gave it such a cozy,<< tw>>elcoming feel. A friendly face greeted me from behind the counter, sking how they could help. I knew I wanted ",
+    " domain(s). The proposed method achieves stateofart results compared against other methods suchas U2Net [1] or<< nn>>Unet[3], both being popular architectures designed specificallyfor medical image analysis purposes.\"",
+    "ient. Parumson chicken is dry and bread. Even the Italian surface is lower than the standard rod, and there is<< almost>> no teeth and strange texture. The worst is the service. The waiter seems to be overworked and indifferent. Af",
+    "lutely delicious.  It was really flavorful and hot! We will definitely be back to try more things on the menu.<< nn>>We were there for lunch so I can't speak to the dinner menu.  I can't wait to go back and try more of their fo",
+    " exception of $p=h(S)$.\nThis connection is related to A. N. Varchenko's notion of surface height for functions<< $\\>>phi$ such\nthat $S$ can be represented as the graph of $\\phi$ after a rotation of coordinates.\nThe derived resu"
+   ]
+  },
+  {
+   "id": "i50",
+   "description": "tokens ending in er or fa and closing rotate",
+   "human": [
+    " assets of the fire victims were also sentenced to death. According to Law 25, if a fire breaks out in a man’s<< house>> and the individual who goes to extinguish takes an item from the house, that man should be flung into the fla",
+    "or the other, many characters felt they could have somehow prevented this death. In particular, the feeling of<< guilt>> drives Miles to investigate whether the death was a suicide—a process through which Miles ends up discovering",
+    "lection, producing jewelry that in 2002 was sold in seven Neiman Marcus stores and was \"beginning to pop up in<< specialty>> shops throughout the country.\"\nBig Bowl of Love\nFerrare premiered in her new show Big Bowl of Love on Oprah W",
+    "essity of morality. Human consciousness at that time was transformed, and hope for the best was the companion.<< Society>>’s social attitudes are expressed through the main character’s rituals: honoring God and praising the king. Th",
+    "iar with them. They should be well-rehearsed, yet still sound natural during the interview.\n\n\nYou can begin by<< practicing>> in front of a mirror. That way, you can also pay attention to your body language as you give your responses.\n"
+   ],
+   "ai": [
+    "e benefits, businesses should set clear goals and strategies, including increased efficiency, enhanced revenue<< generation>>, and customer satisfaction. Collaboration, iterative implementation, and a focus on regulatory compliance and",
+    " capacity to comprehend health information. Cognitive screening tests like the Mini-Mental State Examination (<<MM>>SE) can be used to assess baseline cognitive function. Additionally, healthcare providers can utilize readines",
+    "s and recommend improvements.\n   - Implement necessary changes to streamline financial operations.\nConclusion:<<\n>>Improving financial management is paramount for the success of any healthcare organization, including DIVERSIC",
+    "Mrs. Aird and persuades her to retrieve Maisie from the Audleys' care. He talks to the child, but she sustains<< Clara>>'s injunction of silence and tells him nothing of the household. A physician examines Maisie and declares that",
+    "law school accredited programs.\n19. Study schools. Research prospective law schools using law school rankings,<< faculty>> profiles, and law school newsletters in addition to other available resources.\n20. Use your GPA and LSAT scor"
+   ]
+  }
+ ],
+ "hash": "f5f0d4f410"
+}

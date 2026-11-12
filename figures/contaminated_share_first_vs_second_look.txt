@@ -1,0 +1,36 @@
+Share of held-out test documents with at least one artifact, per stratum and class, for the first artifact set (open dots) and the set that adds the concepts admitted by the second look (filled dots, same rules otherwise). Only strata where the share changes by at least 3 percentage points for one class are shown. Human documents dark blue, AI documents aqua. Shares are counts of test documents, no sampling beyond the test split, so no interval is drawn.
+                stratum class    n  share_first  share_second
+  coling_m4gt/wikipedia human 1125        0.921         0.951
+  coling_m4gt/wikipedia    AI 1125        0.482         0.540
+         detectrl/arxiv human  700        0.000         1.000
+         detectrl/arxiv    AI 1125        0.200         0.293
+detectrl/writing_prompt human  700        0.936         0.937
+detectrl/writing_prompt    AI 1105        0.263         0.424
+          detectrl/xsum human  700        0.974         0.997
+          detectrl/xsum    AI 1092        0.278         0.405
+   detectrl/yelp_review human  700        0.889         0.890
+   detectrl/yelp_review    AI 1122        0.312         0.528
+      ghostbuster/essay human  248        0.323         0.964
+      ghostbuster/essay    AI  500        0.086         0.220
+     gpt2output/webtext human 1125        0.013         0.068
+     gpt2output/webtext    AI 1125        0.024         0.282
+             hart/arxiv human  500        0.840         0.892
+             hart/arxiv    AI  500        0.258         0.394
+           hart/writing human  500        0.050         0.052
+           hart/writing    AI  500        0.008         0.086
+            hc3/finance human  983        0.000         0.223
+            hc3/finance    AI 1115        0.000         0.685
+           hc3/medicine human  311        0.559         0.932
+           hc3/medicine    AI  326        0.058         0.089
+              mage/eli5 human 1125        0.438         0.531
+              mage/eli5    AI 1125        0.047         0.062
+                mage/wp human 1125        0.220         0.475
+                mage/wp    AI 1125        0.067         0.172
+           outfox/essay human 1123        0.000         0.047
+           outfox/essay    AI 1125        0.000         0.522
+            raid/poetry human  434        0.454         0.562
+            raid/poetry    AI 1123        0.201         0.221
+           raid/recipes human  443        0.178         0.363
+           raid/recipes    AI 1125        0.294         0.868
+       turingbench/news human  733        0.367         0.398
+       turingbench/news    AI 1124        0.172         0.325

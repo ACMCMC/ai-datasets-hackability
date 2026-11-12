@@ -1,0 +1,138 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "f5f0d4f410",
+ "annotator": "SR",
+ "exported_at": "2026-11-12T02:38:56.380Z",
+ "labels": {
+  "i01": {
+   "label": "artifact",
+   "time": "2026-11-12T02:12:13.350Z",
+   "reason": "This is a product of the generation process and must ideally be cleaned."
+  },
+  "i02": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:13:10.319Z",
+   "reason": "This belongs in the content"
+  },
+  "i03": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:13:43.264Z",
+   "reason": "This is a natural way of writing"
+  },
+  "i04": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:14:01.437Z",
+   "reason": "belongs in the content"
+  },
+  "i05": {
+   "label": "artifact",
+   "time": "2026-11-12T02:15:55.723Z",
+   "reason": "If there are linebreaks in theb highlighted span then it is an artifact."
+  },
+  "i06": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:16:45.879Z",
+   "reason": "This is not an artifact as it is a part of the content and soem words do not even fall under the desc of the feature."
+  },
+  "i07": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:17:46.970Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i08": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:18:08.786Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i09": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:19:10.359Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i10": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:19:24.930Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i11": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:20:46.186Z",
+   "reason": "Going by desc, this is not an artifact but in some AI examples, '...' seems to be an artifact. However, I will choose to stick to the description and therefore this is anot an artifact."
+  },
+  "i12": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:21:44.868Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i13": {
+   "label": "artifact",
+   "time": "2026-11-12T02:22:21.825Z",
+   "reason": "Markdown artifacts must be cleaned."
+  },
+  "i14": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:24:09.976Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i15": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:24:29.396Z",
+   "reason": "This is not an artifact as it is a part of the content"
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:24:44.829Z"
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:25:30.806Z"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:25:55.848Z"
+  },
+  "i19": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:26:40.731Z"
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:26:49.718Z"
+  },
+  "i21": {
+   "label": "artifact",
+   "time": "2026-11-12T02:27:10.501Z",
+   "reason": "Leftover markdown formatting is an artifact. Howver I do see some eg on the AI side where the multiplication symbol is highlighted too."
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:28:05.768Z"
+  },
+  "i23": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:29:50.192Z",
+   "reason": "These are part of the content and do not correspond to the description of the artifact."
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:30:23.788Z"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content",
+   "time": "2026-11-12T02:30:36.833Z"
+  },
+  "i26": {
+   "label": "not_artifact",
+   "reason": "This is not an artifact as it is a part of the content. Many examples dont match the desc too.",
+   "time": "2026-11-12T02:31:05.004Z"
+  }
+ }
+}

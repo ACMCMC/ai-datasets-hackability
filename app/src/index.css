@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/ibm-plex-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-spot: var(--spot);
+    --color-success: var(--success);
+    --color-warn: var(--warn);
+    --color-human: var(--human);
+    --color-ai: var(--ai);
+    --color-dot: var(--dot);
+    --color-mark: var(--mark);
+    --color-mark-fg: var(--mark-fg);
+    --color-ctl: var(--ctl);
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-heading: var(--font-sans);
+    --font-sans: 'IBM Plex Sans Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #FFFFFF;
+    --foreground: #0B1220;
+    --card: #FFFFFF;
+    --card-foreground: #0B1220;
+    --popover: #FFFFFF;
+    --popover-foreground: #0B1220;
+    --primary: #007ACC;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F5F5F5;
+    --secondary-foreground: #0B1220;
+    --muted: #F5F5F5;
+    --muted-foreground: #566072;
+    --accent: #F5F5F5;
+    --accent-foreground: #0B1220;
+    --destructive: #D50000;
+    --border: #D5DAE1;
+    --input: #D5DAE1;
+    --ring: #007ACC;
+    --chart-1: #00B8CC;
+    --chart-2: #007ACC;
+    --chart-3: #002D72;
+    --chart-4: #B45A00;
+    --chart-5: #566072;
+    --radius: 0rem;
+    --spot: #C200D6;
+    --success: #0F7A3C;
+    --warn: #B45A00;
+    --human: #002D72;
+    --ai: #D50000;
+    --dot: #BFC6D1;
+    --mark: #FFE88A;
+    --mark-fg: #0B1220;
+    --ctl: #BDE6EE;
+}
+
+.dark {
+    --background: #0B1220;
+    --foreground: #E8ECF3;
+    --card: #0B1220;
+    --card-foreground: #E8ECF3;
+    --popover: #121A2B;
+    --popover-foreground: #E8ECF3;
+    --primary: #3D9BE9;
+    --primary-foreground: #0B1220;
+    --secondary: #121A2B;
+    --secondary-foreground: #E8ECF3;
+    --muted: #121A2B;
+    --muted-foreground: #9AA5B5;
+    --accent: #121A2B;
+    --accent-foreground: #E8ECF3;
+    --destructive: #FF5A5A;
+    --border: #2A3548;
+    --input: #2A3548;
+    --ring: #3D9BE9;
+    --chart-1: #00B8CC;
+    --chart-2: #3D9BE9;
+    --chart-3: #4DA3E8;
+    --chart-4: #F0A050;
+    --chart-5: #9AA5B5;
+    --success: #3DBE78;
+    --warn: #F0A050;
+    --human: #4DA3E8;
+    --ai: #FF5A5A;
+    --dot: #3A465B;
+    --mark: #6B5A00;
+    --mark-fg: #FFFFFF;
+    --ctl: #0F5560;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+mark { background: var(--mark); color: var(--mark-fg); }
+mark.ctl { background: var(--ctl); color: var(--foreground); }

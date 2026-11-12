@@ -1,0 +1,36 @@
+Share of each dataset/domain stratum's held-out test documents in which at least one of its artifact concepts fires. Artifact concepts (Part A, no detector involved) were selected on val documents only: they separate AI from human text inside their stratum (|AI share - stratum base rate| >= 0.25 over >= 20 firing val documents), their skew does not carry over to strata sharing neither their dataset nor their domain (one-sided 95% lower bound of the same-direction skew <= 0.1), and the autointerp judge classes them as template or format. The SAE was trained on train documents only. Strata with no artifact concept are omitted. Error bars: 95% Wilson score intervals.
+                            n_test  n_concepts  covered_test  coverage_test  coverage_val
+stratum                                                                                  
+raid/abstracts                1567           1            27          0.017         0.025
+gpabenchmark/hss_completed    2249           1            39          0.017         0.022
+raid/books                    1569           2            31          0.020         0.030
+hart/news                     1000           2            51          0.051         0.050
+raid/wiki                     1570           4           103          0.066         0.071
+hart/writing                  1000           3            69          0.069         0.075
+raid/reddit                   1568           2           190          0.121         0.123
+raid/reviews                  1361           7           166          0.122         0.123
+ghostbuster/reuter            1000           1           145          0.145         0.124
+m4/arxiv                      1748           5           275          0.157         0.137
+m4/wikipedia                  1759           6           305          0.173         0.175
+gpt2output/webtext            2250           5           394          0.175         0.174
+coling_m4gt/peerread          2158           2           388          0.180         0.191
+mage/cmv                      2181          68           519          0.238         0.237
+outfox/essay                  2248          10           640          0.285         0.287
+mage/eli5                     2250           4           667          0.296         0.309
+raid/poetry                   1557           6           492          0.316         0.313
+mage/wp                       2250           5           727          0.323         0.335
+hc3/reddit_eli5               2224           5           741          0.333         0.344
+m4/reddit                     1749          11           589          0.337         0.331
+turingbench/news              1857          52           657          0.354         0.370
+ghostbuster/essay              748           4           349          0.467         0.450
+hc3/finance                   2098           2           983          0.469         0.434
+hc3/medicine                   637           7           319          0.501         0.486
+detectrl/arxiv                1825           8          1030          0.564         0.553
+m4/wikihow                    1766          19          1043          0.591         0.588
+coling_m4gt/wikihow           2249           7          1351          0.601         0.589
+detectrl/writing_prompt       1805          15          1125          0.623         0.622
+detectrl/xsum                 1792           9          1140          0.636         0.629
+hart/arxiv                    1000          38           643          0.643         0.648
+detectrl/yelp_review          1822           7          1215          0.667         0.658
+raid/recipes                  1568           7          1138          0.726         0.736
+coling_m4gt/wikipedia         2250          65          1677          0.745         0.754

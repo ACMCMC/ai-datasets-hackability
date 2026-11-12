@@ -1,0 +1,36 @@
+AI-generated share among the held-out test documents covered by a stratum's artifact concepts (dots) against the stratum's overall test AI share (grey ticks). Strata with at least 20 covered test documents. Error bars: 95% percentile bootstrap intervals over documents (1,000 resamples).
+                            covered_test  ai_test  ai_lo_test  ai_hi_test  base_ai_test
+stratum                                                                                
+gpabenchmark/hss_completed            39    0.000       0.000       0.000         0.500
+hc3/reddit_eli5                      741    0.001       0.000       0.004         0.499
+raid/reviews                         166    0.042       0.012       0.078         0.827
+hc3/medicine                         319    0.091       0.060       0.122         0.512
+mage/eli5                            667    0.105       0.082       0.129         0.500
+mage/cmv                             519    0.156       0.127       0.187         0.516
+coling_m4gt/wikihow                 1351    0.180       0.159       0.200         0.500
+hart/news                             51    0.196       0.098       0.294         0.500
+coling_m4gt/peerread                 388    0.229       0.193       0.271         0.521
+mage/wp                              727    0.265       0.232       0.294         0.500
+hart/arxiv                           643    0.306       0.272       0.341         0.500
+ghostbuster/essay                    349    0.315       0.266       0.364         0.668
+detectrl/arxiv                      1030    0.320       0.292       0.350         0.616
+coling_m4gt/wikipedia               1677    0.362       0.339       0.385         0.500
+m4/reddit                            589    0.377       0.336       0.416         0.643
+detectrl/xsum                       1140    0.388       0.359       0.414         0.609
+detectrl/writing_prompt             1125    0.417       0.388       0.444         0.612
+m4/wikihow                          1043    0.453       0.421       0.482         0.637
+ghostbuster/reuter                   145    0.469       0.386       0.552         0.750
+detectrl/yelp_review                1215    0.487       0.458       0.514         0.616
+raid/poetry                          492    0.504       0.459       0.551         0.721
+turingbench/news                     657    0.556       0.519       0.592         0.605
+hart/writing                          69    0.623       0.507       0.725         0.500
+hc3/finance                          983    0.777       0.750       0.801         0.531
+gpt2output/webtext                   394    0.805       0.769       0.848         0.500
+m4/arxiv                             275    0.840       0.796       0.880         0.644
+raid/recipes                        1138    0.859       0.838       0.878         0.717
+m4/wikipedia                         305    0.889       0.852       0.921         0.640
+outfox/essay                         640    0.917       0.895       0.938         0.500
+raid/reddit                          190    0.937       0.905       0.968         0.717
+raid/abstracts                        27    0.963       0.889       1.000         0.718
+raid/wiki                            103    0.990       0.971       1.000         0.717
+raid/books                            31    1.000       1.000       1.000         0.716

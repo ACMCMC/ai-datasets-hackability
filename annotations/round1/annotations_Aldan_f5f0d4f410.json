@@ -1,0 +1,133 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "f5f0d4f410",
+ "annotator": "Aldan",
+ "exported_at": "2026-11-12T02:39:12.493Z",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:11:12.935Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i02": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:11:52.601Z",
+   "reason": "It appears to be the same kinds of phrases."
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "I don't see a difference between AI and human cases.",
+   "time": "2026-11-12T02:12:06.434Z"
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "I don't see a difference between AI and human cases.",
+   "time": "2026-11-12T02:12:29.322Z"
+  },
+  "i05": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:13:06.922Z",
+   "reason": "I don't see a pattern either for humans or AIs."
+  },
+  "i06": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:13:33.039Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i07": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:13:41.083Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i08": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:13:54.252Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i09": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:14:09.734Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i10": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:14:20.335Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i11": {
+   "label": "not_artifact",
+   "reason": "I don't see a pattern.",
+   "time": "2026-11-12T02:14:52.239Z"
+  },
+  "i12": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:15:44.898Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i13": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:16:03.002Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i14": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:16:15.879Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i15": {
+   "label": "artifact",
+   "time": "2026-11-12T02:18:22.960Z",
+   "reason": "The items on the right follow a much more formulaic structure, \"this paper presents...\""
+  },
+  "i16": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:16:49.886Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i17": {
+   "label": "artifact",
+   "time": "2026-11-12T02:17:32.862Z",
+   "reason": "The right texts are significantly different from the left, it's instructions leaked into the text."
+  },
+  "i18": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:20:59.894Z",
+   "reason": "Both seem the same kind of feature in AI and human."
+  },
+  "i19": {
+   "label": "artifact",
+   "time": "2026-11-12T02:21:36.982Z",
+   "reason": "In the AI examples, the feature is much more identifiable."
+  },
+  "i20": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:22:12.311Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i21": {
+   "label": "not_artifact",
+   "reason": "I don't see a difference between AI and human cases.",
+   "time": "2026-11-12T02:22:41.127Z"
+  },
+  "i22": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:24:37.446Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i23": {
+   "label": "artifact",
+   "time": "2026-11-12T02:25:09.422Z",
+   "reason": "I think that on the right, some examples look like a real artifact because they are just newlines at the start of a document."
+  },
+  "i24": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:26:16.892Z",
+   "reason": "I don't see a difference between AI and human cases."
+  },
+  "i25": {
+   "label": "artifact",
+   "time": "2026-11-12T02:26:31.668Z",
+   "reason": "I don't see a difference between AI and human cases."
+  }
+ }
+}

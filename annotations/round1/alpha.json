@@ -1,0 +1,218 @@
+{
+ "n_items": 50,
+ "humans": [
+  "Aldan",
+  "Hena",
+  "SR"
+ ],
+ "humans_alpha": {
+  "alpha": -0.08630952380952372,
+  "ci": [
+   -0.254738987793699,
+   0.08000000000000007
+  ]
+ },
+ "human_pairs": {
+  "Aldan / Hena": -0.18487394957983194,
+  "Aldan / SR": -0.19512195121951215,
+  "Hena / SR": 0.0703296703296703
+ },
+ "human_vs_llm": {},
+ "disagreements": [
+  {
+   "id": "i01",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "not_artifact",
+    "SR": "artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "The feature is consistently used as to separate independent lines of text or clauses, making it a formatting/grammatical convention rather than an artifact.",
+    "SR": "This is a product of the generation process and must ideally be cleaned."
+   }
+  },
+  {
+   "id": "i02",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "It appears to be the same kinds of phrases.",
+    "Hena": "\"Share\" is used in the same way across all examples, specifically to describe either market shares or the act of sharing.",
+    "SR": "This belongs in the content"
+   }
+  },
+  {
+   "id": "i03",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "Repetetive sentence structure and tone",
+    "SR": "This is a natural way of writing"
+   }
+  },
+  {
+   "id": "i05",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a pattern either for humans or AIs.",
+    "Hena": "Inconsistent/unexplainable formatting choices in both examples",
+    "SR": "If there are linebreaks in theb highlighted span then it is an artifact."
+   }
+  },
+  {
+   "id": "i07",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "A repetetive feature of the AI examples",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  },
+  {
+   "id": "i10",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "AI consistently capitalizes to indicate a formal title or name",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  },
+  {
+   "id": "i11",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a pattern.",
+    "Hena": "AI uses ellipses in places where it doesn't make sense",
+    "SR": "Going by desc, this is not an artifact but in some AI examples, '...' seems to be an artifact. However, I will choose to stick to the description and therefore this is anot an artifact."
+   }
+  },
+  {
+   "id": "i13",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "not_artifact",
+    "SR": "artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "appropriately applied to emphasis in all examples",
+    "SR": "Markdown artifacts must be cleaned."
+   }
+  },
+  {
+   "id": "i14",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "AI uses comma for non-list items",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  },
+  {
+   "id": "i15",
+   "answers": {
+    "Aldan": "artifact",
+    "Hena": "not_artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "The items on the right follow a much more formulaic structure, \"this paper presents...\"",
+    "Hena": "same applications of studying",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  },
+  {
+   "id": "i17",
+   "answers": {
+    "Aldan": "artifact",
+    "Hena": "not_artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "The right texts are significantly different from the left, it's instructions leaked into the text.",
+    "Hena": "not a sign of a specific procedure",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  },
+  {
+   "id": "i19",
+   "answers": {
+    "Aldan": "artifact",
+    "Hena": "artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "In the AI examples, the feature is much more identifiable.",
+    "Hena": "section names in all AI examples",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  },
+  {
+   "id": "i21",
+   "answers": {
+    "Aldan": "not_artifact",
+    "Hena": "artifact",
+    "SR": "artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "asterisks used most commonly by AI for beginning of sentences",
+    "SR": "Leftover markdown formatting is an artifact. Howver I do see some eg on the AI side where the multiplication symbol is highlighted too."
+   }
+  },
+  {
+   "id": "i23",
+   "answers": {
+    "Aldan": "artifact",
+    "Hena": "not_artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I think that on the right, some examples look like a real artifact because they are just newlines at the start of a document.",
+    "Hena": "not a sign of a specific procedure",
+    "SR": "These are part of the content and do not correspond to the description of the artifact."
+   }
+  },
+  {
+   "id": "i25",
+   "answers": {
+    "Aldan": "artifact",
+    "Hena": "not_artifact",
+    "SR": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "I don't see a difference between AI and human cases.",
+    "Hena": "not a sign of a specific procedure",
+    "SR": "This is not an artifact as it is a part of the content"
+   }
+  }
+ ]
+}

@@ -23,7 +23,7 @@ SHARD = 1000
 APP_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app")
 APP = f"{APP_DIR}/public/data"      # Part A: the public site reads these gzipped files
 LOCAL = f"{APP_DIR}/local/data"     # Parts B and C: only the local build (`npm run dev:full`, `npm run build:full`) serves these
-LOCAL_FILES = {"detectors.json", "removal.json", "why.json", "strata_ft.json"}
+LOCAL_FILES = {"detectors.json", "removal.json", "why.json", "strata_ft.json", "ds_sweep.json", "ds_features.json", "ds_artifact.json", "ds_tags.json"}
 
 
 def main():
@@ -251,9 +251,120 @@ def follow_up():
     print("follow-up blocks", len(blocks))
 
 
+def substrings():
+    """Adds the shared-substring findings (hackability.substr, ranked and grouped by hackability.substr_rank) to the concept table next to the SAE concepts: one row per group, represented by its best string, with
+    the same statistics (counts per stratum on val and test, skew inside and elsewhere), a canonical-artifact entry, example documents and the documents' firing for the Strata tab. Run after clusters(); idempotent."""
+    from hackability.concepts import dispersion, out_skew
+    g = pd.read_pickle(f"{W}/substr_groups.pkl")
+    c = pd.read_parquet(f"{W}/substr_scored.parquet").set_index("row")
+    z = np.load(f"{W}/substr_counts.npz")
+    d = json.load(open(f"{OUT}/concepts.json"))
+    cats = [x["name"] for x in d["strata"]]
+    assert cats == list(z["strata"])
+    S, cols = len(cats), d["cols"]
+    n_sae = len(cols["id"]) if "src" not in cols else cols["src"].index(1) if 1 in cols["src"] else len(cols["id"])
+    for k in list(cols):  # drop the rows of an earlier run
+        cols[k] = cols[k][:n_sae]
+    cols["src"] = [0] * n_sae
+    cols["judge"] = [0] * n_sae  # the judge's tag of a shared substring: 0 none, 1 artifact, 2 not artifact, 3 the two passes disagreed
+    for k in ("fire_val", "ai_val", "fire_test", "ai_test"):
+        d[k] = d[k][:n_sae]
+    sel = g.row.to_numpy()
+    fv, av, ft, at = (z[k][sel].astype(float) for k in ("fire_val", "ai_val", "fire_test", "ai_test"))  # [groups, strata]
+    top = np.array([cats.index(x) for x in g.stratum])
+    n, ar = len(g), np.arange(len(g))
+    base = {sp: np.array([x[f"base_{sp}"] for x in d["strata"]]) for sp in ("val", "test")}
+    stats = {}
+    for sp, f_, a_ in (("val", fv, av), ("test", ft, at)):
+        o = pd.DataFrame({"ai_frac_top": a_[ar, top] / np.maximum(f_[ar, top], 1), "base_top": base[sp][top]})
+        stats[sp] = out_skew(o, f_.T, a_.T, base[sp], top, ar, cats)
+    disp = dispersion(fv.T, np.array([x["n_val"] for x in d["strata"]], float), CFG["dispersion"]["pseudo_count"])
+    new = {"id": (100000 + ar).tolist(), "stratum": top.tolist(), "n_fire": (fv.sum(1) + ft.sum(1)).astype(int).tolist(), "entropy": disp.entropy.round(4).tolist(), "kind": [-1] * n, "desc": g.string.tolist(),
+           "quotes_ok": [1] * n, "fidelity": [-1] * n, "look": [0] * n, "cluster": (1000 + ar).tolist(), "src": [1] * n}
+    for sp, k in (("val", "val"), ("test", "test")):
+        f_ = fv if sp == "val" else ft
+        new[f"n_in_{k}"] = f_[ar, top].astype(int).tolist()
+        new[f"ai_{k}"] = stats[sp].ai_frac_top.round(4).tolist()
+        new[f"base_{k}"] = stats[sp].base_top.round(4).tolist()
+        new[f"out_{k}"] = stats[sp].out_skew.round(4).tolist()
+        new[f"outlo_{k}"] = stats[sp].out_skew_lo.round(4).tolist()
+        new[f"nout_{k}"] = stats[sp].n_out.astype(int).tolist()
+    jd, reasons = [0] * n, {}
+    if os.path.exists(f"{W}/substr_tags.json"):  # hackability.substr_tag
+        t = json.load(open(f"{W}/substr_tags.json"))
+        jd = [{"artifact": 1, "not artifact": 2, "disagree": 3}[x] for x in t["tag"]]
+        reasons = {str(100000 + k): [t["reason_0"][k], t["reason_1"][k]] for k in range(n)}
+    new["judge"] = jd
+    open(f"{OUT}/substr_reasons.json", "w", encoding="utf-8").write(json.dumps(reasons, separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("\ufffd", ""))
+    for k in cols:
+        cols[k] += new[k]
+    d["fire_val"] += fv.astype(int).tolist()
+    d["ai_val"] += av.astype(int).tolist()
+    d["fire_test"] += ft.astype(int).tolist()
+    d["ai_test"] += at.astype(int).tolist()
+    json.dump(d, open(f"{OUT}/concepts.json", "w"), separators=(",", ":"), allow_nan=False)
+
+    wilson = lambda k, m: (lambda p, z_: ((p + z_ * z_ / (2 * m) - z_ * np.sqrt(p * (1 - p) / m + z_ * z_ / (4 * m * m))) / (1 + z_ * z_ / m), (p + z_ * z_ / (2 * m) + z_ * np.sqrt(p * (1 - p) / m + z_ * z_ / (4 * m * m))) / (1 + z_ * z_ / m)))(k / m, 1.96) if m else (None, None)
+    cl = [x for x in json.load(open(f"{OUT}/clusters.json")) if x["id"] < 1000]
+    sk_v = (stats["val"].ai_frac_top - stats["val"].base_top).to_numpy()
+    sk_t = (stats["test"].ai_frac_top - stats["test"].base_top).to_numpy()
+    for k, r in enumerate(g.itertuples()):
+        cov_lo, cov_hi = wilson(r.union_test_docs, r.n_test_docs)
+        ai_lo, ai_hi = wilson(r.union_test_ai, r.union_test_docs)
+        var = json.loads(r.variants)
+        cl.append({"id": 1000 + k, "type": "shared substring", "name": r.string[:60], "desc": ("Also: " + " | ".join(v[:40] for v in var)) if var else "", "quotes_ok": True, "stratum": int(top[k]), "n": int(r.n_variants),
+                   "concepts": [100000 + k], "rep": 100000 + k, "fine": int(r.n_variants), "coverage_val": None, "coverage_test": round(r.union_test_docs / max(r.n_test_docs, 1), 4), "cov_lo_test": round(cov_lo, 4) if cov_lo is not None else None,
+                   "cov_hi_test": round(cov_hi, 4) if cov_hi is not None else None, "ai_val": None, "ai_test": round(r.union_test_ai / r.union_test_docs, 4) if r.union_test_docs else None, "ai_lo_test": round(ai_lo, 4) if ai_lo is not None else None,
+                   "ai_hi_test": round(ai_hi, 4) if ai_hi is not None else None, "base_ai_test": None, "skew_val": round(float(sk_v[k]), 4), "skew_test": round(float(sk_t[k]), 4),
+                   "repl": bool(np.sign(sk_v[k]) == np.sign(sk_t[k]) and abs(sk_t[k]) >= CFG["contamination"]["min_skew"]), "n_test": int(r.n_test_docs), "covered_test": int(r.union_test_docs)})
+    open(f"{OUT}/clusters.json", "w", encoding="utf-8").write(json.dumps(cl, separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("\ufffd", ""))
+
+    docs = pd.read_parquet(f"{W}/samples.parquet", columns=["text", "dataset", "domain", "label"])
+    st = strata_of(docs)
+    code, y, sp = st.cat.codes.to_numpy(), docs.label.to_numpy(), load_split()
+    test_of = [np.flatnonzero((code == i) & (sp == 2)) for i in range(S)]
+    rng = np.random.default_rng(CFG["seed"] + 5)
+    ex = {k: v for k, v in json.load(open(f"{OUT}/examples.json")).items() if int(k) < 100000}
+    cov = json.load(open(f"{OUT}/coverage.json"))
+    cov["fire"] = {k: v for k, v in cov["fire"].items() if int(k) < n_sae}
+    need = set()
+    for k, r in enumerate(g.itertuples()):
+        hit = np.array(r.rep_docs, dtype=int)
+        inn = np.flatnonzero((code == top[k]) & (sp > 0))
+        rows = []
+        for j in (0, 1):
+            for l in (0, 1):
+                have = hit[(sp[hit] == j + 1) & (y[hit] == l)]
+                for dd in rng.choice(have, min(2, len(have)), replace=False) if len(have) else []:
+                    t = docs.text.iat[int(dd)]
+                    a = t.find(r.string)
+                    lo = max(0, a - 80)
+                    rows.append([int(dd), 0, j, l, 1.0, a, a + len(r.string), t[lo:a + len(r.string) + 80], a - lo, a - lo + len(r.string)])
+                pool = inn[(sp[inn] == j + 1) & (y[inn] == l) & ~np.isin(inn, hit)]
+                for dd in rng.choice(pool, min(1, len(pool)), replace=False) if len(pool) else []:
+                    rows.append([int(dd), 1, j, l, 0, -1, -1, docs.text.iat[int(dd)][:240], -1, -1])
+        ex[str(100000 + k)] = rows
+        need.update(x[0] for x in rows)
+        th = hit[(sp[hit] == 2) & (code[hit] == top[k])]
+        cov["fire"][str(n_sae + k)] = np.diff(np.searchsorted(test_of[top[k]], np.sort(th)), prepend=0).tolist()
+    open(f"{OUT}/examples.json", "w", encoding="utf-8").write(json.dumps(ex, separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("\ufffd", ""))
+    json.dump(cov, open(f"{OUT}/coverage.json", "w"), separators=(",", ":"), allow_nan=False)
+    by = {}
+    for dd in sorted(need):
+        by.setdefault(dd // SHARD, {})[dd] = [int(y[dd]), int(code[dd]), docs.text.iat[dd]]
+    for k_, v in by.items():
+        f = f"{OUT}/docs/{k_}.json"
+        old = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+        old.update({str(a): b for a, b in v.items()})
+        open(f, "w", encoding="utf-8").write(json.dumps(old, separators=(",", ":"), ensure_ascii=False, allow_nan=False).replace("\ufffd", ""))
+    print("substring groups added:", n, "rows now", len(cols["id"]), "documents in examples", len(need))
+
+
 def publish():
     """Gzip the exported files: Part A into the public data of the app, Parts B and C into its local data."""
     shutil.copy(f"{W}/regexes_export.json", f"{OUT}/regexes.json")
+    for f in glob.glob(f"{W}/detectorscope/export/*.json"):  # the interpretable-detector tab (hackability.ds_export, run with the DetectorScope venv)
+        shutil.copy(f, OUT)
     for d in (APP, LOCAL):
         shutil.rmtree(d, ignore_errors=True)
     for f in glob.glob(f"{OUT}/**/*.json", recursive=True):
@@ -271,6 +382,7 @@ if __name__ == "__main__":
     activations()
     removal_examples()
     clusters()
+    substrings()
     detectors()
     follow_up()
     publish()

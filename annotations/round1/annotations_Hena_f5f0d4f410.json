@@ -1,0 +1,133 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "f5f0d4f410",
+ "annotator": "Hena",
+ "exported_at": "2026-11-12T02:37:57.583Z",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "reason": "The feature is consistently used as to separate independent lines of text or clauses, making it a formatting/grammatical convention rather than an artifact.",
+   "time": "2026-11-12T02:23:52.472Z"
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "\"Share\" is used in the same way across all examples, specifically to describe either market shares or the act of sharing.",
+   "time": "2026-11-12T02:24:08.327Z"
+  },
+  "i03": {
+   "label": "artifact",
+   "time": "2026-11-12T02:24:12.177Z",
+   "reason": "Repetetive sentence structure and tone"
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "The AI examples use \"6\" only as an independent numeral rather than as a part of other descriptions such as percentages, hours, or years.",
+   "time": "2026-11-12T02:26:24.171Z"
+  },
+  "i05": {
+   "label": "artifact",
+   "time": "2026-11-12T02:28:06.187Z",
+   "reason": "Inconsistent/unexplainable formatting choices in both examples"
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "not unique to AI or human",
+   "time": "2026-11-12T02:31:01.970Z"
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "A repetetive feature of the AI examples",
+   "time": "2026-11-12T02:30:58.870Z"
+  },
+  "i08": {
+   "label": "not_artifact",
+   "reason": "Not unique to AI or human",
+   "time": "2026-11-12T02:30:54.386Z"
+  },
+  "i09": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:31:27.612Z",
+   "reason": "same usage in both"
+  },
+  "i10": {
+   "label": "artifact",
+   "time": "2026-11-12T02:32:11.570Z",
+   "reason": "AI consistently capitalizes to indicate a formal title or name"
+  },
+  "i11": {
+   "label": "artifact",
+   "time": "2026-11-12T02:32:40.112Z",
+   "reason": "AI uses ellipses in places where it doesn't make sense"
+  },
+  "i12": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:33:11.378Z",
+   "reason": "used in the same way for all examples"
+  },
+  "i13": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:33:37.440Z",
+   "reason": "appropriately applied to emphasis in all examples"
+  },
+  "i14": {
+   "label": "artifact",
+   "time": "2026-11-12T02:34:19.198Z",
+   "reason": "AI uses comma for non-list items"
+  },
+  "i15": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:34:43.890Z",
+   "reason": "same applications of studying"
+  },
+  "i16": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:34:58.410Z",
+   "reason": "not a sign of a specific procedure"
+  },
+  "i17": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:35:24.290Z",
+   "reason": "not a sign of a specific procedure"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:35:32.908Z",
+   "reason": "not a sign of a specific procedure"
+  },
+  "i19": {
+   "label": "artifact",
+   "time": "2026-11-12T02:35:46.616Z",
+   "reason": "section names in all AI examples"
+  },
+  "i20": {
+   "label": null,
+   "time": "2026-11-12T02:36:17.553Z",
+   "reason": "not a sign of a specific procedure"
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "asterisks used most commonly by AI for beginning of sentences",
+   "time": "2026-11-12T02:36:51.766Z"
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "not a sign of a specific procedure",
+   "time": "2026-11-12T02:36:58.016Z"
+  },
+  "i23": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:37:02.875Z",
+   "reason": "not a sign of a specific procedure"
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "not a sign of a specific procedure",
+   "time": "2026-11-12T02:37:24.933Z"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "time": "2026-11-12T02:37:28.400Z",
+   "reason": "not a sign of a specific procedure"
+  }
+ }
+}

@@ -221,6 +221,84 @@ def part_c():
     return "\n".join(o)
 
 
+def part_d():
+    """The DetectorScope runs on our corpus (hackability.ds_*): threshold sweep, judge tags, and what the head leans on. Tables only; every number is read from the export directory."""
+    E = f"{W}/detectorscope/export"
+    if not all(os.path.exists(f"{E}/{n}") for n in ("ds_sweep.json", "ds_features.json", "ds_artifact.json", "ds_tags.parquet")):
+        return "# Part D: DetectorScope on our corpus\n\nNot run yet.\n"
+    S, F, A = (json.load(open(f"{E}/{n}.json")) for n in ("ds_sweep", "ds_features", "ds_artifact"))
+    T = pd.read_parquet(f"{E}/ds_tags.parquet")
+    rows = pd.DataFrame(S["rows"])
+    out = ["# Part D: an interpretable detector on our corpus (DetectorScope library)\n",
+           "The library (https://github.com/google-deepmind/detectorscope) run on our corpus: Gemma-2-2b fine-tuned as the detector on a stratified quarter of the train split, one SAE per layer (7, 13, 17, 22) fine-tuned on its residual stream, "
+           "the features with the largest absolute log odds ratio described and scored by the local Qwen judge, and a sparse logistic-regression head per threshold on the description score. "
+           f"Documents below are the test sample of {S['n_test']:,} documents ({S['n_human']:,} human, {S['n_ai']:,} AI), stratified by dataset and domain. {len(F['layer']):,} features were described.\n",
+           "## Threshold sweep (test sample)\n",
+           md(rows.assign(tau=rows.tau.map("{:.2f}".format))[["tau", "n_usable", "n_weighted", "active", "auroc", "accuracy", "recall_at_5_fpr", "recall_at_1_fpr"]].rename(columns={
+               "tau": "threshold", "n_usable": "features it may use", "n_weighted": "with a weight", "active": "active per document", "recall_at_5_fpr": "recall at 5% FPR", "recall_at_1_fpr": "recall at 1% FPR"}), 3, index=False),
+           "## AUROC per dataset at the thresholds of the paper's main tables and released detectors (test sample)\n"]
+    per = pd.DataFrame({f"{t:.2f}": rows[rows.tau == t].per_dataset.iloc[0] for t in (S["paper"]["main"], S["paper"]["default"])})
+    per.insert(0, "test docs", pd.Series({d["name"]: d["n"] for d in S["datasets"]}).reindex(per.index).astype(int).map("{:,}".format))
+    per.index.name = "dataset"
+    out.append(md(per, 3))
+    tag = T.tag.to_numpy()
+    out += ["## Judge tags\n",
+            "A feature is an artifact when it is induced only by the generation process of the dataset and is not representative of the underlying distribution of human against AI text. Qwen answers twice per feature with the strongest snippets "
+            "inside the feature's dominant dataset and domain (human and AI) and in other datasets, and how often it fires in each class; a feature is tagged only when both answers agree.\n",
+            md(pd.crosstab(pd.Series(F["layer"], name="layer"), pd.Series(tag, name="tag")), 0),
+            "Against our numeric tests on the same features (at least 20 firing val documents in the dominant stratum, skew of at least 0.25, no carry-over to unrelated strata; test replication not required here):\n",
+            md(pd.crosstab(pd.Series(np.where(np.array(A["passes"]) == 1, "pass", "fail"), name="numeric tests"), pd.Series(tag, name="judge tag")), 0)]
+    w = np.abs(np.array(F["weights"]))
+    lines = []
+    for t in (S["paper"]["main"], S["paper"]["default"]):
+        j = S["taus"].index(t)
+        used = w[:, j] > 0
+        lines.append({"threshold": f"{t:.2f}", "features with a weight": int(used.sum()), **{f"tagged {k}": int((used & (tag == k)).sum()) for k in ("artifact", "not artifact", "disagree")},
+                      "share of absolute weight on artifact-tagged features": float(w[tag == "artifact", j].sum() / w[:, j].sum())})
+    out += ["## What the head uses\n", md(pd.DataFrame(lines), 3, index=False)]
+    j = S["taus"].index(S["paper"]["default"])
+    top = np.argsort(-(w[:, j] * (tag == "artifact")))[:15]
+    top = [i for i in top if w[i, j] > 0]
+    sign = np.array(F["weights"])[:, j]
+    out += [f"Artifact-tagged features with the largest head weight at threshold {S['paper']['default']:.2f} (weight is positive towards AI), with the judge's first answer:\n",
+            md(pd.DataFrame({"layer": [F["layer"][i] for i in top], "feature": [F["feature"][i] for i in top], "description": [F["terse"][i] for i in top], "weight": [f"{sign[i]:+.3f}" for i in top],
+                             "dominant stratum": [A["stratum"][i] for i in top], "judge reason": [T.reason_0.iloc[i].replace("|", "/") for i in top]}), 3, index=False)]
+    return "\n".join(out)
+
+
+def part_e():
+    """Shared substrings (hackability.substr, substr_rank, substr_tag): what the suffix-array detector finds and how its val ranking holds on test. Tables only."""
+    if not have("substr_candidates.parquet", "substr_groups.pkl", "substr_scored.parquet"):
+        return "# Part E: shared substrings\n\nNot run yet.\n"
+    c = pd.read_parquet(f"{W}/substr_scored.parquet")
+    g = pd.read_pickle(f"{W}/substr_groups.pkl")
+    cand = c.set_index("row")
+    for a, b in (("skew_val", "skew_val"), ("skew_test", "skew_test"), ("n_val", "n_val"), ("n_test", "n_test"), ("out_skew", "out_skew"), ("n_out", "n_out")):
+        g[a] = cand.loc[g.row, b].to_numpy()
+    L = c.string.str.len()
+    out = ["# Part E: shared substrings (no n-gram size)\n",
+           "Every maximal repeated substring of a stratum (it cannot be extended left or right without losing occurrences) found in at least 15 train documents of the stratum, whatever its length, found with a suffix array over the stratum's train, val and test documents. "
+           "A candidate is measured when its train skew is at least 0.20 and, on val, it occurs in at least 20 documents with a skew of at least 0.25 inside the stratum. "
+           "Each gets one score from val only, the lower 95% bound of the absolute skew inside minus the skew in unrelated strata in the same direction; the best 150 of a stratum are grouped by the documents they occur in.\n",
+           md(pd.DataFrame({"measured on val": [f"{len(c):,}"], "strata with some": [str(c.stratum.nunique())], "median length (characters)": [str(int(L.median()))], "share of at least 20 characters": [f"{(L >= 20).mean():.3f}"],
+                            "groups": [f"{len(g):,}"]}), 3, index=False),
+           "## How the val ranking holds on test\n",
+           md(pd.DataFrame({"groups": [f"{len(g):,}"], "test skew has the sign of the val skew": [float((np.sign(g.skew_val) == np.sign(g.skew_test)).mean())], "absolute test skew at least 0.25": [float((g.skew_test.abs() >= 0.25).mean())],
+                            "correlation of val and test skew": [float(np.corrcoef(g.skew_val, g.skew_test)[0, 1])]}), 3, index=False),
+           "## Groups by dataset\n"]
+    gd = g.assign(dataset=g.stratum.str.split("/").str[0]).groupby("dataset").agg(groups=("string", "size"), strata=("stratum", "nunique"), best_score=("score", "max"))
+    gd = gd.sort_values("groups", ascending=False).astype({"groups": str, "strata": str})
+    out.append(md(gd, 3))
+    top = g.head(25)
+    out += ["## The 25 best groups by score\n", md(pd.DataFrame({"stratum": top.stratum, "string": [json.dumps(x, ensure_ascii=False).replace("|", "/")[:70] for x in top.string], "score": top.score, "val docs": top.n_val.astype(str),
+                                                                 "skew val": top.skew_val, "skew test": top.skew_test, "skew elsewhere": top.out_skew, "docs elsewhere": top.n_out.astype(str), "variants": top.n_variants.astype(str)}), 3, index=False)]
+    if have("substr_tags.json"):
+        t = pd.Series(json.load(open(f"{W}/substr_tags.json"))["tag"])
+        out += ["## Judge tags\n", "The local judge, under the definition of an artifact as a feature induced only by the generation process of the dataset, answers twice per group and a group is tagged only when both answers agree.\n",
+                md(pd.DataFrame({"count": t.value_counts()}).rename_axis("tag"), 0)]
+    return "\n".join(out)
+
+
 def limits():
     return """# Limits
 
@@ -230,12 +308,14 @@ def limits():
 - Documents with no matched control are excluded from both arms.
 - One split, one SAE, one judge model, one fine-tuning recipe, and one seed for the leave-one-dataset-out and released-detector runs.
 - Domain families (`config.yaml`) decide what counts as an unrelated stratum in gate (c).
+- Part E measures the substrings of one stratum against each other, so a string that matters in a dataset's other domains is only seen through the unrelated-strata skew; the suffix array sees byte strings, and the best 150 candidates per stratum are grouped.
+- Part D is a pilot: the detector and the SAEs saw a stratified quarter of the train split, val and test are 20,000-document samples, one seed, and the judge model writes the descriptions and tags the features.
 """
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    text = "\n".join(["# Results\n", "Generated by `python -m hackability.results` from the work directory; every number is computed there.\n", corpus(), part_a(), part_b(), part_c(), limits()])
+    text = "\n".join(["# Results\n", "Generated by `python -m hackability.results` from the work directory; every number is computed there.\n", corpus(), part_a(), part_b(), part_c(), part_d(), part_e(), limits()])
     open(f"{OUT}/RESULTS.md", "w").write(text)
     print(len(text))
 

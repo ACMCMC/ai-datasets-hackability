@@ -1,0 +1,18 @@
+Change of a fine-tuned RoBERTa-base's logit margin (AI minus human logit, mean of 3 seeds) on the edited test documents, relative to the original text, when the artifact evidence is deleted (dark) and when the same number of random 16-token windows is deleted (grey), for each removal protocol, on AI and on human documents. Dots: mean over edited documents; bars: 95% percentile bootstrap intervals over documents (300 resamples). Documents without a matched control are excluded from both arms.
+          documents                               protocol deletion      n  mean change     lo     hi
+0      AI documents                  concept spans, 1 pass    clean   7075       -0.971 -1.019 -0.925
+1      AI documents                  concept spans, 1 pass   random   7075       -0.514 -0.540 -0.494
+2      AI documents          concept spans until none fire    clean   7058       -0.925 -0.968 -0.888
+3      AI documents          concept spans until none fire   random   7058       -0.577 -0.605 -0.544
+4      AI documents  all artifact concepts until none fire    clean  14730       -0.881 -0.912 -0.854
+5      AI documents  all artifact concepts until none fire   random  14730       -1.132 -1.157 -1.104
+6      AI documents                                regexes    clean   8536       -0.270 -0.287 -0.255
+7      AI documents                                regexes   random   8536       -0.271 -0.288 -0.254
+8   human documents                  concept spans, 1 pass    clean   6728        1.260  1.185  1.328
+9   human documents                  concept spans, 1 pass   random   6728       -0.438 -0.490 -0.394
+10  human documents          concept spans until none fire    clean   6660        1.182  1.119  1.240
+11  human documents          concept spans until none fire   random   6660       -0.230 -0.275 -0.179
+12  human documents  all artifact concepts until none fire    clean   9962        0.442  0.385  0.494
+13  human documents  all artifact concepts until none fire   random   9962       -0.628 -0.683 -0.582
+14  human documents                                regexes    clean  13273        1.975  1.925  2.033
+15  human documents                                regexes   random  13273       -0.278 -0.299 -0.257

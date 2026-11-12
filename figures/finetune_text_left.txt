@@ -1,0 +1,5 @@
+Cumulative distribution, over the edited test documents, of the share of non-space characters that remains after the artifact evidence is deleted. A curve further to the right means less text was removed. Descriptive over all edited test documents, so no confidence interval.
+                                protocol  edited docs  median left  share with >=50% left  share with >=25% left
+0                  concept spans, 1 pass        19228        0.722                  0.725                  0.883
+1          concept spans until none fire        19228        0.718                  0.721                  0.880
+2  all artifact concepts until none fire        41813        0.587                  0.603                  0.830

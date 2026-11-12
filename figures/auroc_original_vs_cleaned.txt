@@ -1,0 +1,1 @@
+Detector AUROC on original versus artifact-cleaned documents (concept-span removal); points below the diagonal lost performance. Only (detector, stratum) pairs of datasets the detector reports on. 95% percentile bootstrap, 300 resamples of the evaluation documents of the stratum, paired across conditions (every condition is recomputed on the same resampled documents).
