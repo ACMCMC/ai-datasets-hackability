@@ -220,6 +220,40 @@ A DetectorScope feature and a shared substring that fire on the same documents o
 | 0.9 | pooled | 37 | 9 | 37 | 9 | 11 |
 | 0.9 | class-adjusted | 19 | 7 | 19 | 7 | 10 |
 
+# Part D: the cleaned corpus
+
+Every occurrence of the 131 shared strings tagged artifact by the judge is removed from the documents of the stratum it was found in (all 457,044 documents, all splits); a space stays where two words would be glued. The groups the two judge passes disagreed on and the DetectorScope features are not removed.
+
+| label | documents | changed | occurrences | share changed |
+|---|---|---|---|---|
+| human | 194,103 | 35,849 | 100,077 | 0.185 |
+| AI | 262,941 | 9,880 | 17,756 | 0.038 |
+
+## What a word-level detector can still read
+
+A logistic regression on word 1-2-grams, trained per dataset on train and scored on test, before and after the removal. It measures how much of the label is readable from surface strings, not how a neural detector behaves.
+
+| dataset | test docs | share of test docs changed | AUROC original | AUROC cleaned | drop |
+|---|---|---|---|---|---|
+| beemo | 1091.000 | 0.141 | 0.748 | 0.741 | 0.007 |
+| cheat | 2250.000 | 0.000 | 0.994 | 0.994 | 0.000 |
+| coling_m4gt | 13002.000 | 0.262 | 0.909 | 0.907 | 0.002 |
+| detectrl | 7244.000 | 0.213 | 0.972 | 0.969 | 0.003 |
+| ghostbuster | 2498.000 | 0.121 | 0.973 | 0.973 | 0.000 |
+| gpabenchmark | 20024.000 | 0.019 | 0.954 | 0.954 | -0.000 |
+| gpt2output | 2250.000 | 0.000 | 0.647 | 0.647 | 0.000 |
+| hart | 4000.000 | 0.123 | 0.950 | 0.949 | 0.001 |
+| hc3 | 6533.000 | 0.168 | 0.982 | 0.981 | 0.001 |
+| hc3plus | 2249.000 | 0.060 | 0.841 | 0.839 | 0.003 |
+| m4 | 7022.000 | 0.209 | 0.917 | 0.905 | 0.012 |
+| mage | 21350.000 | 0.042 | 0.751 | 0.751 | 0.001 |
+| mgtbench | 4124.000 | 0.015 | 0.948 | 0.948 | 0.000 |
+| outfox | 2248.000 | 0.163 | 0.990 | 0.990 | 0.000 |
+| pan24 | 1397.000 | 0.011 | 0.956 | 0.956 | -0.000 |
+| raid | 12316.000 | 0.049 | 0.882 | 0.881 | 0.001 |
+| seqxgpt | 2805.000 | 0.081 | 0.775 | 0.774 | 0.001 |
+| turingbench | 1857.000 | 0.112 | 0.957 | 0.957 | 0.001 |
+
 # Limits
 
 - The detector and the SAEs saw a stratified quarter of the train split; val and test of the DetectorScope features are 20,000-document samples; one seed. The judge model writes the descriptions and tags the features and the substring groups.
