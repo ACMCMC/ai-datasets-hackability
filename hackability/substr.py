@@ -1,6 +1,6 @@
 """Concept detection by shared substrings, with no n-gram size to choose. Within a dataset/domain stratum, every maximal repeated substring (it cannot be extended left or right without losing occurrences) found in enough train
 documents is a candidate, whatever its length: a suffix array and its LCP array give all of them at once, and the number of distinct AI and human documents each occurs in is counted exactly (offline, with a Fenwick tree).
-Candidates are then measured like every other concept (hackability.concepts.side and out_skew): skew inside the stratum on val, no carry-over to unrelated strata, replication on test.
+Candidates are then measured like every other concept (hackability.skew.side and out_skew): skew inside the stratum on val, no carry-over to unrelated strata, replication on test.
   discover(texts, groups, n_groups, min_docs) -> candidates of one stratum: string and the documents it occurs in per group (split and class)
   close(cands)                       -> drops a string contained in a longer one that occurs in the same documents
   main()                             -> every stratum: candidates found with train, val and test documents in one suffix array and measured per split, gates of config.yaml, groups of candidates that fire on the same documents; written to substr_candidates.parquet"""
@@ -14,7 +14,7 @@ from joblib import Parallel, delayed
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
 
-from hackability.concepts import out_skew, side, strata_of
+from hackability.skew import out_skew, side, strata_of
 from hackability.data import CFG
 from hackability.split import load as load_split
 import numpy as np

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hackability.concepts import strata_of
+from hackability.skew import strata_of
 from hackability.data import CFG
 from hackability.split import load as load_split
 
@@ -254,7 +254,7 @@ def follow_up():
 def substrings():
     """Adds the shared-substring findings (hackability.substr, ranked and grouped by hackability.substr_rank) to the concept table next to the SAE concepts: one row per group, represented by its best string, with
     the same statistics (counts per stratum on val and test, skew inside and elsewhere), a canonical-artifact entry, example documents and the documents' firing for the Strata tab. Run after clusters(); idempotent."""
-    from hackability.concepts import dispersion, out_skew
+    from hackability.skew import dispersion, out_skew
     g = pd.read_pickle(f"{W}/substr_groups.pkl")
     c = pd.read_parquet(f"{W}/substr_scored.parquet").set_index("row")
     z = np.load(f"{W}/substr_counts.npz")

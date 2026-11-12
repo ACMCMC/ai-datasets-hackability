@@ -1,3 +1,0 @@
-Effect of artifact removal on detector AUROC using concept-span removal, as above. Dark blue: strata of datasets the detector reports on; light blue: other contaminated strata. 95% percentile bootstrap, 300 resamples of the evaluation documents of the stratum, paired across conditions (every condition is recomputed on the same resampled documents).
-
-Annotations: largest effect per detector (>= 0.04 AUROC): ChatGPT-RoBERTa / hart/arxiv: -0.086; Fakespot / detectrl/arxiv: -0.080; DeTeCtive / detectrl/xsum: -0.083; MAGE-Longformer / raid/recipes: +0.053; OpenAI RoBERTa-base / coling_m4gt/wikipedia: +0.079; OpenAI RoBERTa-large / coling_m4gt/wikipedia: +0.137

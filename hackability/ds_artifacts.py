@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-from hackability.concepts import out_skew, side, strata_of
+from hackability.skew import out_skew, side, strata_of
 from hackability.data import CFG
 
 W = CFG["work_dir"]

@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
-from hackability.concepts import strata_of
+from hackability.skew import strata_of
 from hackability.data import CFG
 from hackability.ds_tag import DEFINITION
 from hackability.split import load as load_split

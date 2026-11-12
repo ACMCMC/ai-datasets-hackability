@@ -1,6 +1,6 @@
 """Ranks the shared-substring candidates (hackability.substr) and groups the best ones into findings, for the explorer. No gate: every candidate gets one score from val only,
     score = (|skew inside| - 1.645 * 0.5 / sqrt(n inside)) - max(0, skew elsewhere)
-the one-sided 95% lower bound of the skew inside the dominant dataset and domain, minus the skew in unrelated datasets in the same direction (hackability.concepts.out_skew; none when the string never occurs there).
+the one-sided 95% lower bound of the skew inside the dominant dataset and domain, minus the skew in unrelated datasets in the same direction (hackability.skew.out_skew; none when the string never occurs there).
 The best K_STRATUM candidates of every stratum are grouped by the documents they occur in (single linkage: two strings join when at least 90% of the smaller document set is shared, which merges a string with its extensions and sub-strings): one template is one group, represented by its best candidate.
 Test numbers are measured but take no part in the score. Written to substr_groups.parquet."""
 import json
@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
 
-from hackability.concepts import strata_of
+from hackability.skew import strata_of
 from hackability.data import CFG
 from hackability.split import load as load_split
 from hackability.substr import Index
