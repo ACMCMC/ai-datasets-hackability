@@ -1,43 +1,34 @@
-export const FULL = import.meta.env.MODE === "full"  // Parts B and C only exist in the local build
-export const KIND = ["content", "format", "template", "mixed"]
-export const SRC = ["SAE concept", "shared substring"]
+export const FULL = import.meta.env.MODE === "full"  // the Interpretable detector tab only exists in the local build
+export const SRC = ["DetectorScope feature", "shared substring"]
 export const JUDGE = ["not judged", "artifact", "not artifact", "judge passes disagreed"]
+export const cname = (id: number, src: number) => (src === 1 ? `S${id - 10_000_000}` : `L${Math.floor(id / 100000)}.${id % 100000}`)
 export const f2 = (v: number) => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(2)
 export const f3 = (v: number) => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(3)
 export const fmt = (n: number) => n.toLocaleString("en-US")
+// DetectorScope features are measured on the 20,000-document val and test samples of their caches, shared substrings on the full splits: the documents of a stratum to divide by depend on the source
+export const nTest = (D: Concepts, c: Concepts["cols"], i: number, t: number) => (c.src[i] === 0 ? D.strata[t].n_test_s : D.strata[t].n_test)
 export const withPct = (n: number, total: number) => `${fmt(n)} (${total ? ((100 * n) / total).toFixed(1) : "0.0"}%)`
 
-// test documents per stratum: labels, and for every template or format concept (row index) the documents of its dominant stratum it fires in (gaps between sorted document numbers)
+// test sample documents per stratum: labels, and for every concept (row index) the documents of its dominant stratum it fires in (gaps between sorted document numbers)
 export type Coverage = { y: string[]; fire: Record<string, number[]> }
 export type Stratum = {
-  name: string; n_val: number; n_test: number; base_val: number; n_art_default: number; cov_test: number
+  name: string; n_val: number; n_test: number; base_val: number; base_test: number; n_val_s: number; n_test_s: number
 }
 export type Cols = {
-  id: number[]; stratum: number[]; n_fire: number[]; entropy: number[]; kind: number[]; desc: string[]; quotes_ok: boolean[]
-  fidelity: number[]; look: number[]; n_in_val: number[]; ai_val: number[]; base_val: number[]; out_val: number[]; outlo_val: number[]
+  id: number[]; stratum: number[]; n_fire: number[]; entropy: number[]; desc: string[]
+  fidelity: number[]; n_in_val: number[]; ai_val: number[]; base_val: number[]; out_val: number[]; outlo_val: number[]
   nout_val: number[]; n_in_test: number[]; ai_test: number[]; base_test: number[]; out_test: number[]; outlo_test: number[]
   nout_test: number[]; cluster: number[]; src: number[]; judge: number[]
 }
 export type Concepts = {
   strata: Stratum[]; cols: Cols; fire_val: number[][]; ai_val: number[][]; fire_test: number[][]; ai_test: number[][]
-  defaults: { min_skew: number; max_out_ratio: number; min_fire: number }
+  defaults: { min_skew: number }
 }
 export type Cluster = {
-  id: number; type: string; name: string; desc: string; quotes_ok: boolean; stratum: number; n: number; concepts: number[]; rep: number
+  id: number; type: string; name: string; desc: string; stratum: number; n: number; concepts: number[]; rep: number
   coverage_test: number; cov_lo_test: number; cov_hi_test: number; ai_test: number | null; ai_lo_test: number | null; ai_hi_test: number | null
   skew_val: number | null; skew_test: number | null; repl: boolean
 }
-export type Regex = {
-  id: number; has: boolean; pattern: string; variant: string; repaired: boolean; val: number[] | null; test: number[] | null
-  ex?: Record<string, any>
-}
-export type Det = { g: string; det: boolean; n: number; shift_ai_diff: number | null; shift_ai_diff_lo: number; shift_ai_diff_hi: number
-  shift_human_diff: number | null; shift_human_diff_lo: number; shift_human_diff_hi: number; flag_ai_orig: number; flag_ai_clean: number; flag_ai_random: number
-  auc_orig: number; auc_clean: number; auc_random: number; auc_diff: number; auc_diff_lo: number; auc_diff_hi: number }
-export type DetSet = { name: string; rows: Det[] }
-export type Why = { title: string; note: string; cols: string[]; rows: string[][] }
-export type RemovalDoc = { label: number; text: string; margin: number[]; art: [number, number][]; rnd: [number, number][] }
-
 // examples: [doc, role (0 fires, 1 not), split (0 val, 1 test), label, activation, ?, ?, excerpt, a, b]
 export type Example = [number, number, number, number, number, number, number, string, number, number]
 
@@ -60,8 +51,6 @@ export const loadDoc = async (id: number) => {
   return shard[id]
 }
 
-// per concept: its smallest and largest activation over all documents, and for its top strata [stratum, human activations, AI activations] (sorted; at most 40 per class)
-export type Acts = { lo: number; hi: number; bars: [number, number[], number[]][] }
 
 // the interpretable-detector tab (DetectorScope runs; local build only): the threshold sweep and one row per described feature
 export type DsSweepRow = { tau: number; n_usable: number; n_weighted: number; active: number; auroc: number; accuracy: number; recall_at_5_fpr: number; recall_at_1_fpr: number; per_dataset: Record<string, number> }

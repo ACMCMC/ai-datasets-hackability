@@ -8,7 +8,7 @@ import { Def } from "@/components/Def"
 import { DEFS } from "@/lib/defs"
 import { Num } from "@/components/Stat"
 import { useApp } from "@/lib/filters"
-import { KIND, SRC, f2, withPct } from "@/lib/data"
+import { JUDGE, SRC, cname, f2, nTest, withPct } from "@/lib/data"
 
 const W = 1200, H = 640, M = { l: 80, r: 20, t: 20, b: 55 }
 const NOTE = "Each point is a concept of either source, placed by its test skew inside its stratum (absolute) and its test skew in unrelated strata. Blue points are the artifacts: the best concepts by score on val."
@@ -24,7 +24,7 @@ export function SkewMap() {
   const pts = useMemo(() => {
     const out: Pt[] = []
     for (let i = 0; i < c.id.length; i++) {
-      if (c.n_in_val[i] < D.defaults.min_fire || (f.source !== "all" && c.src[i] !== +f.source) || (f.kind !== "all" && c.kind[i] !== +f.kind) || (f.stratum !== "all" && c.stratum[i] !== +f.stratum)) continue
+      if (c.n_in_val[i] < 1 || (f.source !== "all" && c.src[i] !== +f.source) || (f.judge !== "all" && c.judge[i] !== +f.judge) || (f.stratum !== "all" && c.stratum[i] !== +f.stratum)) continue
       if (!c.n_in_test[i]) continue
       const vx = Math.abs(skT[i]), vy = c.out_test[i]
       out.push({ x: xs(Math.max(xr[0], Math.min(xr[1], vx))), y: ys(Math.max(yr[0], Math.min(yr[1], vy))), i, a: !!art[i], s: c.src[i] === 1 })
@@ -72,18 +72,17 @@ export function SkewMap() {
         <aside className="flex min-w-0 flex-col gap-3 border p-4" aria-label="Point details">
           {shown === null ? <p className="text-sm text-muted-foreground">Hover or click a point to see the concept.</p> : (
             <>
-              <h2 className="text-base font-semibold">Concept <span className="font-mono text-spot">{c.id[shown]}</span> <span className="text-sm font-normal text-muted-foreground">{hover !== null && hover !== sel ? "(hover)" : "(selected)"}</span></h2>
+              <h2 className="text-base font-semibold">{c.src[shown] === 1 ? "Shared substring" : "DetectorScope feature"} <span className="font-mono text-spot">{cname(c.id[shown], c.src[shown])}</span> <span className="text-sm font-normal text-muted-foreground">{hover !== null && hover !== sel ? "(hover)" : "(selected)"}</span></h2>
               <p className={c.src[shown] === 1 ? "whitespace-pre-wrap break-all font-mono text-sm" : "text-sm"}>{c.src[shown] === 1 ? JSON.stringify(c.desc[shown]) : (c.desc[shown] || "No description.")}</p>
               <div className="flex flex-wrap gap-1.5">
-                {art[shown] ? <Badge variant="outline" className="border-primary text-primary">artifact</Badge> : <Badge variant="outline">{KIND[c.kind[shown]] ?? "not judged"}</Badge>}
+                {art[shown] ? <Badge variant="outline" className="border-primary text-primary">artifact</Badge> : <Badge variant="outline">{JUDGE[c.judge[shown]]}</Badge>}
                 <Badge variant="outline">{SRC[c.src[shown]]}</Badge>
                 {art[shown] ? <Badge variant="outline" className={rep[shown] ? "" : "border-warn text-warn"}>{rep[shown] ? "replicates on test" : "does not replicate"}</Badge> : null}
-                {c.look[shown] === 2 && <Badge variant="outline">second look</Badge>}
                 <Badge variant="outline">{D.strata[c.stratum[shown]].name}</Badge>
               </div>
               <div className="grid grid-cols-[auto_minmax(0,1fr)] border text-sm">
                 <div className="col-span-2 bg-muted p-2 font-mono text-xs uppercase text-muted-foreground">Test documents</div>
-                {([["Firing documents", withPct(c.n_in_test[shown], D.strata[c.stratum[shown]].n_test)], ["AI share of them", c.n_in_test[shown] ? c.ai_test[shown].toFixed(2) : "n/a"],
+                {([["Firing documents", withPct(c.n_in_test[shown], nTest(D, c, shown, c.stratum[shown]))], ["AI share of them", c.n_in_test[shown] ? c.ai_test[shown].toFixed(2) : "n/a"],
                   [<Def key="i" tip={DEFS.inside}>Skew inside</Def>, c.n_in_test[shown] ? f2(skT[shown]) : "n/a"], [<Def key="e" tip={DEFS.elsewhere}>Skew elsewhere</Def>, f2(c.out_test[shown])]] as [React.ReactNode, string][]).map(([k, a], n) =>
                   <div key={n} className="contents"><div className="border-t p-2 text-muted-foreground">{k}</div><Num className="border-t p-2">{a}</Num></div>)}
               </div>

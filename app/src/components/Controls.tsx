@@ -6,7 +6,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Pick } from "@/components/Pick"
 import { useApp } from "@/lib/filters"
 
-const KINDS = [["all", "All"], ["2", "Template"], ["1", "Format"], ["0", "Content"], ["3", "Mixed"]]
+const JUDGES = [["all", "All"], ["1", "Artifact"], ["2", "Not artifact"], ["3", "Disagreed"], ["0", "Not judged"]]
 
 export function Controls() {
   const { D, f, set, reset } = useApp()
@@ -14,13 +14,13 @@ export function Controls() {
   return (
     <section aria-label="Filters" className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-4 border bg-muted p-4">
       <Pick id="stratum" label="Dominant stratum" value={f.stratum} onChange={(v) => set({ stratum: v })} options={strata} />
-      <div className="flex flex-col gap-1.5"><Label className="font-mono text-xs text-muted-foreground">Judge verdict</Label>
-        <ToggleGroup value={[f.kind]} onValueChange={(v) => v.length && set({ kind: String(v[0]) })} variant="outline" size="sm" spacing={0} className="flex-wrap">
-          {KINDS.map(([k, t]) => <ToggleGroupItem key={k} value={k}>{t}</ToggleGroupItem>)}
+      <div className="flex flex-col gap-1.5"><Label className="font-mono text-xs text-muted-foreground">Judge tag</Label>
+        <ToggleGroup value={[f.judge]} onValueChange={(v) => v.length && set({ judge: String(v[0]) })} variant="outline" size="sm" spacing={0} className="flex-wrap">
+          {JUDGES.map(([k, t]) => <ToggleGroupItem key={k} value={k}>{t}</ToggleGroupItem>)}
         </ToggleGroup></div>
       <div className="flex flex-col gap-1.5"><Label className="font-mono text-xs text-muted-foreground">Source</Label>
         <ToggleGroup value={[f.source]} onValueChange={(v) => v.length && set({ source: String(v[0]) })} variant="outline" size="sm" spacing={0} className="flex-wrap">
-          {[["all", "All"], ["0", "SAE concepts"], ["1", "Shared substrings"]].map(([k, t]) => <ToggleGroupItem key={k} value={k}>{t}</ToggleGroupItem>)}
+          {[["all", "All"], ["0", "DetectorScope features"], ["1", "Shared substrings"]].map(([k, t]) => <ToggleGroupItem key={k} value={k}>{t}</ToggleGroupItem>)}
         </ToggleGroup></div>
       <div className="flex flex-col gap-2"><Label className="font-mono text-xs text-muted-foreground">Best by score counted as artifacts (top K) <b className="ml-1 text-foreground">{f.topK}</b></Label>
         <Slider min={10} max={3000} step={10} value={[f.topK]} onValueChange={(v) => set({ topK: Array.isArray(v) ? v[0] : v })} aria-label="Top K" /></div>

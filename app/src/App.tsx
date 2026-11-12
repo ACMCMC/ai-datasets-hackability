@@ -8,14 +8,11 @@ import { Concepts } from "@/tabs/Concepts"
 import { Clusters } from "@/tabs/Clusters"
 import { Strata } from "@/tabs/Strata"
 import { SkewMap } from "@/tabs/SkewMap"
-import { Removal } from "@/tabs/Removal"
-import { Detectors } from "@/tabs/Detectors"
-import { WhyTab } from "@/tabs/Why"
 import { Interpretable } from "@/tabs/Interpretable"
 import { Provider, useApp } from "@/lib/filters"
 import { FULL, load, type Concepts as Data } from "@/lib/data"
 
-const TABS: [string, string][] = [["concepts", "Concepts"], ["clusters", "Canonical artifacts"], ["strata", "Strata"], ["map", "Skew map"], ...(FULL ? [["removal", "Removal examples"], ["detectors", "Detectors"], ["why", "Training ablation"], ["interp", "Interpretable detector"]] as [string, string][] : [])]
+const TABS: [string, string][] = [["concepts", "Concepts"], ["clusters", "Canonical artifacts"], ["strata", "Strata"], ["map", "Skew map"], ...(FULL ? [["interp", "Interpretable detector"]] as [string, string][] : [])]
 
 function Shell() {
   const { tab, setTab } = useApp()
@@ -25,7 +22,7 @@ function Shell() {
     <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className="mx-auto flex flex-col gap-5 px-4 py-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2"><h1 className="text-2xl font-semibold">Artifact explorer</h1>
-          <p className="text-sm text-muted-foreground">Concepts come from two detectors that are ranked together: a sparse autoencoder (SAE) trained on 16-token cells of the train documents, and shared substrings, the repeated strings of any length found with a suffix array in the documents of one dataset and domain. A concept's score, computed on val only, is the lower 95% bound of its skew between AI and human inside its stratum minus its skew in unrelated strata. The best K by score are the artifacts; test is held-out evidence.{FULL && " The last tab is a separate analysis: an interpretable detector built with the DetectorScope library on the same documents."}</p></div>
+          <p className="text-sm text-muted-foreground">Concepts come from two detectors that are ranked together: the features of a sparse autoencoder on a Gemma-2-2b detector (the DetectorScope library, run on our corpus), and shared substrings, the repeated strings of any length found with a suffix array in the documents of one dataset and domain. A concept's score, computed on val only, is the lower 95% bound of its skew between AI and human inside its stratum minus its skew in unrelated strata. The best K by score that the judge did not tag as not an artifact are the artifacts; test is held-out evidence.{FULL && " The last tab is the head of the detector over the same features, at every threshold of the description score."}</p></div>
         <Button variant="outline" onClick={() => setDark(!dark)}>{dark ? <RiSunLine /> : <RiMoonLine />}Theme</Button>
       </header>
       <Summary />
@@ -35,10 +32,7 @@ function Shell() {
         <TabsContent value="clusters"><Clusters /></TabsContent>
         <TabsContent value="strata"><Strata /></TabsContent>
         <TabsContent value="map"><SkewMap /></TabsContent>
-        {FULL && <><TabsContent value="removal"><Removal /></TabsContent>
-        <TabsContent value="detectors"><Detectors /></TabsContent>
-        <TabsContent value="why"><WhyTab /></TabsContent>
-        <TabsContent value="interp"><Interpretable /></TabsContent></>}
+        {FULL && <TabsContent value="interp"><Interpretable /></TabsContent>}
       </Tabs>
     </motion.main>
   )

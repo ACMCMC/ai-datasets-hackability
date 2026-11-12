@@ -7,10 +7,10 @@ import { Num } from "@/components/Stat"
 import { Controls } from "@/components/Controls"
 import { Detail } from "@/tabs/Detail"
 import { useApp } from "@/lib/filters"
-import { JUDGE, KIND, SRC, f2, withPct } from "@/lib/data"
+import { JUDGE, SRC, cname, f2, nTest, withPct } from "@/lib/data"
 import { DEFS } from "@/lib/defs"
 
-type Row = { i: number; id: number; src: string; rank: number; score: number; stratum: string; verdict: string; art: boolean; skew: number | null; out: number; docs: number; docsPct: string; desc: string }
+type Row = { i: number; id: string; src: string; rank: number; score: number; stratum: string; verdict: string; art: boolean; skew: number | null; out: number; docs: number; docsPct: string; desc: string }
 const byAbs: SortingFn<Row> = (a, b, id) => Math.abs(a.getValue<number>(id) ?? 0) - Math.abs(b.getValue<number>(id) ?? 0)
 
 export function Concepts() {
@@ -18,8 +18,8 @@ export function Concepts() {
   const c = D.cols
   useEffect(() => { if (sel === null && rows.length) select(rows[0]) }, [rows, sel, select])
   const data = useMemo<Row[]>(() => rows.map((i) => ({
-    i, id: c.id[i], src: SRC[c.src[i]], rank: rank[i] || 1e9, score: score[i], stratum: D.strata[c.stratum[i]].name, art: !!art[i], verdict: art[i] ? "artifact" : c.src[i] === 1 ? JUDGE[c.judge[i]] : (KIND[c.kind[i]] ?? "not judged"), skew: c.n_in_test[i] ? skT[i] : null,
-    out: c.out_test[i], docs: c.n_in_test[i], docsPct: withPct(c.n_in_test[i], D.strata[c.stratum[i]].n_test), desc: c.src[i] === 1 ? JSON.stringify(c.desc[i]) : c.desc[i].replace(/^The feature detects /, ""),
+    i, id: cname(c.id[i], c.src[i]), src: SRC[c.src[i]], rank: rank[i] || 1e9, score: score[i], stratum: D.strata[c.stratum[i]].name, art: !!art[i], verdict: art[i] ? "artifact" : JUDGE[c.judge[i]], skew: c.n_in_test[i] ? skT[i] : null,
+    out: c.out_test[i], docs: c.n_in_test[i], docsPct: withPct(c.n_in_test[i], nTest(D, c, i, c.stratum[i])), desc: c.src[i] === 1 ? JSON.stringify(c.desc[i]) : c.desc[i],
   })), [rows, c, D, skT, art, score, rank])
   const columns: ColumnDef<Row, any>[] = [
     { accessorKey: "score", header: "Score", cell: (x) => <Num>{x.getValue() === -Infinity ? "n/a" : x.getValue().toFixed(3)}</Num>, ...numTip(DEFS.score) },
