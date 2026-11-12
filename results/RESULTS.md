@@ -199,6 +199,27 @@ The local judge, under the definition of an artifact as a feature induced only b
 | artifact | 131 |
 | disagree | 68 |
 
+# Part C: one finding found by both sources
+
+A DetectorScope feature and a shared substring that fire on the same documents of the same stratum are one finding. Their firing is compared on the stratum's val and test sample documents by the correlation of the two firing indicators, pooled and after removing each class's own rate (the class-adjusted value, which does not link two concepts that merely both mark the AI documents). Pairs with at least 5 shared documents and a class-adjusted correlation of at least 0.7 are linked, and the groups they connect become one canonical artifact. The table shows, for each threshold, what linking would do.
+
+| threshold | correlation | linked pairs | substring groups | features | findings | largest finding |
+|---|---|---|---|---|---|---|
+| 0.3 | pooled | 499 | 118 | 285 | 44 | 43 |
+| 0.3 | class-adjusted | 189 | 61 | 162 | 39 | 28 |
+| 0.4 | pooled | 268 | 57 | 217 | 30 | 37 |
+| 0.4 | class-adjusted | 143 | 37 | 132 | 28 | 27 |
+| 0.5 | pooled | 172 | 37 | 156 | 28 | 24 |
+| 0.5 | class-adjusted | 111 | 25 | 106 | 21 | 20 |
+| 0.6 | pooled | 134 | 24 | 127 | 20 | 22 |
+| 0.6 | class-adjusted | 84 | 18 | 83 | 17 | 16 |
+| 0.7 | pooled | 96 | 20 | 95 | 19 | 17 |
+| 0.7 | class-adjusted | 67 | 15 | 67 | 15 | 15 |
+| 0.8 | pooled | 61 | 14 | 61 | 14 | 14 |
+| 0.8 | class-adjusted | 39 | 9 | 39 | 9 | 11 |
+| 0.9 | pooled | 37 | 9 | 37 | 9 | 11 |
+| 0.9 | class-adjusted | 19 | 7 | 19 | 7 | 10 |
+
 # Limits
 
 - The detector and the SAEs saw a stratified quarter of the train split; val and test of the DetectorScope features are 20,000-document samples; one seed. The judge model writes the descriptions and tags the features and the substring groups.

@@ -14,6 +14,7 @@ import scipy.sparse as sp
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import squareform
 
+from hackability import dedup
 from hackability.data import CFG
 from hackability.skew import dispersion, out_skew, side, strata_of
 from hackability.split import load as load_split
@@ -101,8 +102,8 @@ def features(ctx):
         cols[f"out_{k}"] = tt.out_skew.round(4).tolist()
         cols[f"outlo_{k}"] = tt.out_skew_lo.round(4).tolist()
         cols[f"nout_{k}"] = tt.n_out.astype(int).tolist()
-    # groups of the best features of every stratum, by the val sample documents of the stratum they fire on
-    clusters = []
+    # the candidates of every stratum (the best by score) and their groups by the val sample documents they fire on; the canonical artifacts are built in main() once the substring groups can join them
+    cand, n_cl = {}, 0
     rows_by_s = {s: np.flatnonzero(cc["val"] == s) for s in range(S)}
     rows_t = {s: np.flatnonzero(cc["test"] == s) for s in range(S)}
     for s in range(S):
@@ -110,22 +111,12 @@ def features(ctx):
         mine = mine[np.argsort(-sc[mine])][:TOP_GROUP]
         if not len(mine):
             continue
+        cand[s] = mine
         lab = group(F["val"], rows_by_s[s], mine)
-        for g in np.unique(lab):
-            m = mine[lab == g]  # sorted by score: the first is the best
-            gid = len(clusters)
-            for j in m:
-                cols["cluster"][j] = gid
-            rt = rows_t[s]
-            cov_docs = F["test"][rt][:, m].max(1) > 0
-            k_cov, k_ai = int(cov_docs.sum()), int(yy["test"][rt][cov_docs].sum())
-            lo, hi = wilson(k_cov, len(rt))
-            alo, ahi = wilson(k_ai, k_cov)
-            r = int(m[0])
-            clusters.append({"id": gid, "type": "DetectorScope feature", "name": cols["desc"][r][:60], "desc": ("Also: " + " | ".join(cols["desc"][int(j)][:40] for j in m[1:6])) if len(m) > 1 else "", "quotes_ok": True,
-                             "stratum": s, "n": int(len(m)), "concepts": [cols["id"][int(j)] for j in m], "rep": cols["id"][r], "coverage_test": round(k_cov / max(len(rt), 1), 4), "cov_lo_test": lo, "cov_hi_test": hi,
-                             "ai_test": round(k_ai / k_cov, 4) if k_cov else None, "ai_lo_test": alo, "ai_hi_test": ahi, "skew_val": round(float(sk[r]), 4),
-                             "skew_test": round(float(ot.ai_frac_top.iat[r] - ot.base_top.iat[r]), 4), "repl": bool(np.sign(sk[r]) == np.sign(ot.ai_frac_top.iat[r] - ot.base_top.iat[r]) and abs(ot.ai_frac_top.iat[r] - ot.base_top.iat[r]) >= K["min_skew"])})
+        for g_ in np.unique(lab):
+            for j in mine[lab == g_]:
+                cols["cluster"][j] = n_cl
+            n_cl += 1
     reasons = {str(cols["id"][i]): {"long": f["long"][i], "reasons": [tags["reason_0"][i], tags["reason_1"][i]]} for i in range(n)}
     # example documents of the test sample: the strongest firing ones per class inside the dominant stratum, and non-firing ones
     import datasets
@@ -171,8 +162,8 @@ def features(ctx):
     for j in range(n):
         rt = rows_t[int(top[j])]
         cov_fire[j] = np.diff(np.flatnonzero(F["test"][rt, j] > 0), prepend=0).tolist()
-    return {"cols": cols, "fire_val": fire_v, "ai_val": ai_v, "fire_test": fire_t, "ai_test": ai_t, "clusters": clusters, "reasons": reasons, "examples": examples, "need": need, "cov_fire": cov_fire,
-            "sample_test": sample["test"], "code_test": cc["test"], "y_test": yy["test"], "score": sc}
+    return {"cols": cols, "fire_val": fire_v, "ai_val": ai_v, "fire_test": fire_t, "ai_test": ai_t, "n_clusters": n_cl, "reasons": reasons, "examples": examples, "need": need, "cov_fire": cov_fire,
+            "sample": sample, "F": F, "cand": cand, "top": top, "sample_test": sample["test"], "code_test": cc["test"], "y_test": yy["test"], "score": sc}
 
 
 def substrings(ctx, n_prev, n_clusters):
@@ -208,16 +199,9 @@ def substrings(ctx, n_prev, n_clusters):
     sample_test, code_test = ctx["sample_test"], ctx["code_test"]
     pos = {int(d): i for i, d in enumerate(sample_test)}
     rows_t = {s: np.flatnonzero(code_test == s) for s in range(S)}
-    clusters, examples, need, cov_fire = [], {}, set(), {}
+    examples, need, cov_fire = {}, set(), {}
     rng = np.random.default_rng(CFG["seed"] + 5)
     for k, r in enumerate(g.itertuples()):
-        cl, ch = wilson(r.union_test_docs, r.n_test_docs)
-        al, ah = wilson(r.union_test_ai, r.union_test_docs)
-        var = json.loads(r.variants)
-        clusters.append({"id": n_clusters + k, "type": "shared substring", "name": r.string[:60], "desc": ("Also: " + " | ".join(v[:40] for v in var)) if var else "", "quotes_ok": True, "stratum": int(top[k]), "n": int(r.n_variants),
-                         "concepts": [10_000_000 + k], "rep": 10_000_000 + k, "coverage_test": round(r.union_test_docs / max(r.n_test_docs, 1), 4), "cov_lo_test": cl, "cov_hi_test": ch,
-                         "ai_test": round(r.union_test_ai / r.union_test_docs, 4) if r.union_test_docs else None, "ai_lo_test": al, "ai_hi_test": ah, "skew_val": round(float(sk_v[k]), 4), "skew_test": round(float(sk_t[k]), 4),
-                         "repl": bool(np.sign(sk_v[k]) == np.sign(sk_t[k]) and abs(sk_t[k]) >= K["min_skew"])})
         hit = np.array(r.rep_docs, dtype=int)
         inn = np.flatnonzero((code == top[k]) & (sp_ > 0))
         ex = []
@@ -237,7 +221,50 @@ def substrings(ctx, n_prev, n_clusters):
         p_ = np.sort([pos[int(d)] for d in hit if int(d) in pos and code[int(d)] == top[k]])  # sample test documents of the stratum that contain the string
         local = np.searchsorted(rows_t[int(top[k])], p_)
         cov_fire[n_prev + k] = np.diff(local, prepend=0).tolist()
-    return {"cols": cols, "fire_val": fv.astype(int), "ai_val": av.astype(int), "fire_test": ft.astype(int), "ai_test": at.astype(int), "clusters": clusters, "reasons": reasons, "examples": examples, "need": need, "cov_fire": cov_fire}
+    return {"cols": cols, "fire_val": fv.astype(int), "ai_val": av.astype(int), "fire_test": ft.astype(int), "ai_test": at.astype(int), "groups": g, "top": top, "score": g.score.to_numpy(), "reasons": reasons, "examples": examples, "need": need, "cov_fire": cov_fire}
+
+
+def build_clusters(cols, cov_fire, y_test, test_rows, score_all, n_old, links, variants):
+    """The canonical artifacts: the groups of one source (cluster ids already in cols) joined across sources by the links (pairs of a feature row and a substring-group cluster), each represented by its member of the best score.
+    Coverage, AI share and skew are those of the union of the members on the test sample documents of the stratum. Rewrites cols["cluster"] to the new ids."""
+    parent = list(range(n_old))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for row, old in links:
+        if cols["cluster"][row] >= 0:
+            parent[find(cols["cluster"][row])] = find(old)
+    members = {}
+    for r, c in enumerate(cols["cluster"]):
+        if c >= 0:
+            members.setdefault(find(c), []).append(r)
+    entries, new_id = [], {}
+    for root in sorted(members, key=lambda k: min(members[k])):
+        rows = sorted(members[root], key=lambda r: -score_all[r])
+        r, s = rows[0], cols["stratum"][rows[0]]
+        pos = set()
+        for m in rows:
+            pos |= set(np.cumsum(cov_fire[m]).tolist()) if cov_fire.get(m) else set()
+        n_docs = len(test_rows[s])
+        k_cov, k_ai = len(pos), int(sum(int(y_test[test_rows[s]][p]) for p in pos))
+        lo, hi = wilson(k_cov, n_docs)
+        alo, ahi = wilson(k_ai, k_cov)
+        srcs = {cols["src"][m] for m in rows}
+        show = lambda m: (json.dumps(cols["desc"][m], ensure_ascii=False) if cols["src"][m] == 1 else cols["desc"][m])[:40]
+        also = [show(m) for m in rows[1:6]] or ([v[:40] for v in variants.get(r, [])] if cols["src"][r] == 1 else [])
+        sv, st_ = cols["ai_val"][r] - cols["base_val"][r], cols["ai_test"][r] - cols["base_test"][r]
+        entries.append({"id": len(entries), "type": "both sources" if len(srcs) == 2 else "shared substring" if srcs == {1} else "DetectorScope feature",
+                        "name": (cols["desc"][r] if cols["src"][r] == 0 else json.dumps(cols["desc"][r], ensure_ascii=False))[:60], "desc": ("Also: " + " | ".join(also)) if also else "", "stratum": s, "n": sum(1 + len(variants.get(m, [])) if cols["src"][m] == 1 else 1 for m in rows),
+                        "concepts": [cols["id"][m] for m in rows], "rep": cols["id"][r], "coverage_test": round(k_cov / max(n_docs, 1), 4), "cov_lo_test": lo, "cov_hi_test": hi,
+                        "ai_test": round(k_ai / k_cov, 4) if k_cov else None, "ai_lo_test": alo, "ai_hi_test": ahi, "skew_val": round(float(sv), 4),
+                        "skew_test": round(float(st_), 4) if cols["n_in_test"][r] else None, "repl": bool(cols["n_in_test"][r] and np.sign(sv) == np.sign(st_) and abs(st_) >= K["min_skew"])})
+        for m in rows:
+            new_id[m] = len(entries) - 1
+    cols["cluster"] = [new_id.get(r, -1) for r in range(len(cols["cluster"]))]
+    return entries
 
 
 def main():
@@ -260,22 +287,30 @@ def main():
         strata.append(row)
     ctx = {"docs": docs, "code": code, "y": y, "split": sp_, "cats": cats, "S": S, "strata": strata}
     a = features(ctx)
-    n_feat, n_cl = len(a["cols"]["id"]), len(a["clusters"])
+    n_feat, n_cl = len(a["cols"]["id"]), a["n_clusters"]
     b = substrings({**ctx, "sample_test": a["sample_test"], "code_test": a["code_test"]}, n_feat, n_cl)
     cols = {k: a["cols"][k] + b["cols"][k] for k in a["cols"]}
+    # one finding found by both sources is one canonical artifact: link the features and the substring groups that fire on the same documents
+    g = b["groups"]
+    P = dedup.pair_stats(a["F"], a["sample"], code, y, a["cand"], g, b["top"], S)
+    E = dedup.edges(P)
+    sw = dedup.sweep(P, n_feat, len(g))
+    sw.to_parquet(f"{W}/dedup_sweep.parquet")
+    test_rows = [np.flatnonzero(a["code_test"] == s) for s in range(S)]
+    clusters = build_clusters(cols, {**a["cov_fire"], **b["cov_fire"]}, a["y_test"], test_rows, np.concatenate([a["score"], b["score"]]), n_cl + len(g),
+                              list(zip(E.f.to_numpy(), n_cl + E.g.to_numpy())), {n_feat + k: json.loads(v) for k, v in enumerate(g.variants)})
     dump({"strata": strata, "cols": cols, "fire_val": a["fire_val"].tolist() + b["fire_val"].tolist(), "ai_val": a["ai_val"].tolist() + b["ai_val"].tolist(), "fire_test": a["fire_test"].tolist() + b["fire_test"].tolist(),
           "ai_test": a["ai_test"].tolist() + b["ai_test"].tolist(), "defaults": {"min_skew": K["min_skew"]}}, "concepts.json")
-    dump(a["clusters"] + b["clusters"], "clusters.json")
+    dump(clusters, "clusters.json")
     dump({**a["reasons"], **b["reasons"]}, "reasons.json")
     dump({**a["examples"], **b["examples"]}, "examples.json")
-    test_rows = [np.flatnonzero(a["code_test"] == s) for s in range(S)]
     dump({"y": ["".join(str(int(v)) for v in a["y_test"][r]) for r in test_rows], "fire": {str(k): v for k, v in {**a["cov_fire"], **b["cov_fire"]}.items()}}, "coverage.json")
     by = {}
     for d in sorted(a["need"] | b["need"]):
         by.setdefault(d // SHARD, {})[d] = [int(y[d]), int(code[d]), docs.text.iat[d]]
     for k, v in by.items():
         dump(v, f"docs/{k}.json")
-    print("concepts", len(cols["id"]), "(features", n_feat, ", substring groups", len(b["cols"]["id"]), ") clusters", n_cl + len(b["clusters"]), "documents in examples", sum(len(v) for v in by.values()))
+    print("concepts", len(cols["id"]), "(features", n_feat, ", substring groups", len(b["cols"]["id"]), ") canonical artifacts", len(clusters), "of which found by both sources", sum(c["type"] == "both sources" for c in clusters), "linked pairs", len(E), "documents in examples", sum(len(v) for v in by.values()))
     publish()
 
 
