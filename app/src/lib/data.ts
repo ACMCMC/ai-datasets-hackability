@@ -28,6 +28,9 @@ export type Cluster = {
   id: number; type: string; name: string; desc: string; stratum: number; n: number; concepts: number[]; rep: number
   coverage_test: number; cov_lo_test: number; cov_hi_test: number; ai_test: number | null; ai_lo_test: number | null; ai_hi_test: number | null
   skew_val: number | null; skew_test: number | null; repl: boolean
+  cov_k: number; cov_ai: number; cov_n: number
+  // linked pairs: feature id, substring-group id, shared documents, class-adjusted correlation, pooled correlation, documents each fires in (val+test sample of the stratum)
+  links: [number, number, number, number, number, number, number][]
 }
 // examples: [doc, role (0 fires, 1 not), split (0 val, 1 test), label, activation, ?, ?, excerpt, a, b]
 export type Example = [number, number, number, number, number, number, number, string, number, number]

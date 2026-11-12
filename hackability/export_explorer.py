@@ -224,9 +224,9 @@ def substrings(ctx, n_prev, n_clusters):
     return {"cols": cols, "fire_val": fv.astype(int), "ai_val": av.astype(int), "fire_test": ft.astype(int), "ai_test": at.astype(int), "groups": g, "top": top, "score": g.score.to_numpy(), "reasons": reasons, "examples": examples, "need": need, "cov_fire": cov_fire}
 
 
-def build_clusters(cols, cov_fire, y_test, test_rows, score_all, n_old, links, variants):
+def build_clusters(cols, cov_fire, y_test, test_rows, score_all, n_old, links, variants, evidence):
     """The canonical artifacts: the groups of one source (cluster ids already in cols) joined across sources by the links (pairs of a feature row and a substring-group cluster), each represented by its member of the best score.
-    Coverage, AI share and skew are those of the union of the members on the test sample documents of the stratum. Rewrites cols["cluster"] to the new ids."""
+    Coverage, AI share and skew are those of the union of the members on the test sample documents of the stratum. Rewrites cols["cluster"] to the new ids. evidence: rows (feature row, substring row, shared documents, class-adjusted and pooled correlation, firing documents of each) of the linked pairs, kept with the artifact they joined."""
     parent = list(range(n_old))
 
     def find(x):
@@ -255,9 +255,11 @@ def build_clusters(cols, cov_fire, y_test, test_rows, score_all, n_old, links, v
         srcs = {cols["src"][m] for m in rows}
         show = lambda m: (json.dumps(cols["desc"][m], ensure_ascii=False) if cols["src"][m] == 1 else cols["desc"][m])[:40]
         also = [show(m) for m in rows[1:6]] or ([v[:40] for v in variants.get(r, [])] if cols["src"][r] == 1 else [])
+        mine = set(rows)
+        ev = [[cols["id"][e[0]], cols["id"][e[1]], int(e[2]), round(float(e[3]), 3), round(float(e[4]), 3), int(e[5]), int(e[6])] for e in evidence if e[0] in mine]
         sv, st_ = cols["ai_val"][r] - cols["base_val"][r], cols["ai_test"][r] - cols["base_test"][r]
         entries.append({"id": len(entries), "type": "both sources" if len(srcs) == 2 else "shared substring" if srcs == {1} else "DetectorScope feature",
-                        "name": (cols["desc"][r] if cols["src"][r] == 0 else json.dumps(cols["desc"][r], ensure_ascii=False))[:60], "desc": ("Also: " + " | ".join(also)) if also else "", "stratum": s, "n": sum(1 + len(variants.get(m, [])) if cols["src"][m] == 1 else 1 for m in rows),
+                        "name": (cols["desc"][r] if cols["src"][r] == 0 else json.dumps(cols["desc"][r], ensure_ascii=False))[:60], "desc": ("Also: " + " | ".join(also)) if also else "", "stratum": s, "links": ev, "cov_k": k_cov, "cov_ai": k_ai, "cov_n": n_docs, "n": sum(1 + len(variants.get(m, [])) if cols["src"][m] == 1 else 1 for m in rows),
                         "concepts": [cols["id"][m] for m in rows], "rep": cols["id"][r], "coverage_test": round(k_cov / max(n_docs, 1), 4), "cov_lo_test": lo, "cov_hi_test": hi,
                         "ai_test": round(k_ai / k_cov, 4) if k_cov else None, "ai_lo_test": alo, "ai_hi_test": ahi, "skew_val": round(float(sv), 4),
                         "skew_test": round(float(st_), 4) if cols["n_in_test"][r] else None, "repl": bool(cols["n_in_test"][r] and np.sign(sv) == np.sign(st_) and abs(st_) >= K["min_skew"])})
@@ -298,7 +300,8 @@ def main():
     sw.to_parquet(f"{W}/dedup_sweep.parquet")
     test_rows = [np.flatnonzero(a["code_test"] == s) for s in range(S)]
     clusters = build_clusters(cols, {**a["cov_fire"], **b["cov_fire"]}, a["y_test"], test_rows, np.concatenate([a["score"], b["score"]]), n_cl + len(g),
-                              list(zip(E.f.to_numpy(), n_cl + E.g.to_numpy())), {n_feat + k: json.loads(v) for k, v in enumerate(g.variants)})
+                              list(zip(E.f.to_numpy(), n_cl + E.g.to_numpy())), {n_feat + k: json.loads(v) for k, v in enumerate(g.variants)},
+                              [(f, n_feat + k, sh, rc, rp, na, nb) for f, k, sh, rc, rp, na, nb in zip(E.f, E.g, E.shared, E.r_class, E.r_pooled, E.nA, E.nB)])
     dump({"strata": strata, "cols": cols, "fire_val": a["fire_val"].tolist() + b["fire_val"].tolist(), "ai_val": a["ai_val"].tolist() + b["ai_val"].tolist(), "fire_test": a["fire_test"].tolist() + b["fire_test"].tolist(),
           "ai_test": a["ai_test"].tolist() + b["ai_test"].tolist(), "defaults": {"min_skew": K["min_skew"]}}, "concepts.json")
     dump(clusters, "clusters.json")
