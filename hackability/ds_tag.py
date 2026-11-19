@@ -28,7 +28,10 @@ DEFINITION = ("An artifact is any feature of a text that is induced only by the 
               "would also separate human from AI text, or occur in either, outside this dataset's particular construction: ordinary style, wording, topic or structure.")
 
 
-def examples(limit=None):
+def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, extra=False, multi=False):
+    """rows: only these features (indices of descriptions.parquet); ctx: characters of context on each side; n_in, n_out: snippets per class inside and outside; out: output path;
+    multi: mark every active token inside the window (touching tokens, or separated only by whitespace, as one span) and not only the strongest one; the window is the same and `act` stays the maximum over the document;
+    extra: also each snippet's dataset code and, per dataset shown, the feature's skew there on val (AI share among the firing documents minus the AI share of the dataset)."""
     import datasets
     from transformers import AutoTokenizer
     desc = pd.read_parquet(f"{D}/descriptions.parquet")
@@ -65,12 +68,28 @@ def examples(limit=None):
         text = row["text"]
         off = tok(text, max_length=1024, truncation=True, return_offsets_mapping=True)["offset_mapping"]
         a, b = off[int(t[k])]
-        return (text[max(0, a - CTX):a] + "<<" + text[a:b] + ">>" + text[b:b + CTX]).replace("\n", "\\n"), float(val[pos][k])
+        if multi:
+            w0, w1 = max(0, a - ctx), b + ctx
+            spans = sorted((max(x, w0), min(y, w1)) for x, y in (off[int(j)] for j in t) if y > x and x < w1 and y > w0)
+            merged = [list(spans[0])]
+            for x, y in spans[1:]:
+                if x <= merged[-1][1] or not text[merged[-1][1]:x].strip():
+                    merged[-1][1] = max(merged[-1][1], y)
+                else:
+                    merged.append([x, y])
+            pieces, cur = [], w0
+            for x, y in merged:
+                pieces += [text[cur:x], "<<", text[x:y], ">>"]
+                cur = y
+            return ("".join(pieces) + text[cur:w1]).replace("\n", "\\n"), float(val[pos][k])
+        return (text[max(0, a - ctx):a] + "<<" + text[a:b] + ">>" + text[b:b + ctx]).replace("\n", "\\n"), float(val[pos][k])
 
-    out = open(f"{D}/export/ds_examples.jsonl", "w")
+    fout = open(out or f"{D}/export/ds_examples.jsonl", "w")
     for r, (L, f) in enumerate(zip(desc.layer, desc.feat)):
         if limit and r >= limit:
             break
+        if rows is not None and r not in rows:
+            continue
         c = csc[LAYERS.index(L)][:, f]
         docs, acts = c.indices, c.data
         dom = art["stratum"][r]
@@ -85,17 +104,22 @@ def examples(limit=None):
 
         rec = {"row": r, "layer": int(L), "feature": int(f), "stratum": dom, "inside": [], "outside": [],
                "stats": {"inside": {"human": rate(pop_in, inside, 0), "ai": rate(pop_in, inside, 1)}, "outside": {"human": rate(pop_out, outside, 0), "ai": rate(pop_out, outside, 1)}}}
-        for where, mask, n in (("inside", inside, N_IN), ("outside", outside, N_OUT)):
+        for where, mask, n in (("inside", inside, n_in), ("outside", outside, n_out)):
             for lab in (0, 1):
                 idx = np.flatnonzero(mask & (y[docs] == lab))
                 for j in idx[np.argsort(-acts[idx])][:n]:
                     sn = snippet(L, int(f), docs[j])
                     if sn:
                         rec[where].append({"label": "AI" if lab else "human", "dataset": str(stratum[docs[j]]), "act": round(sn[1], 2), "text": sn[0]})
-        out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        if extra:
+                            rec[where][-1]["dset"] = str(dset[docs[j]])
+        if extra:
+            shown = {x["dset"] for w in ("inside", "outside") for x in rec[w]}
+            rec["dataset_skew"] = {d: round(float(y[docs][dset[docs] == d].mean() - y[dset == d].mean()), 3) for d in shown if (dset[docs] == d).any()}
+        fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
         if r % 500 == 0:
             print("examples", r, flush=True)
-    out.close()
+    fout.close()
 
 
 def prompt(desc, ex, order):

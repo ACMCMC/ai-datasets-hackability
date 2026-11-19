@@ -1,0 +1,502 @@
+{
+ "i01": {
+  "row": 1971,
+  "layer": 7,
+  "feature": 119,
+  "stratum": "gpabenchmark/cs_completed",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.433,
+  "qwen_tag": "not artifact"
+ },
+ "i02": {
+  "row": 5557,
+  "layer": 17,
+  "feature": 11169,
+  "stratum": "raid/poetry",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.292,
+  "qwen_tag": "disagree"
+ },
+ "i03": {
+  "row": 2522,
+  "layer": 13,
+  "feature": 1994,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.479,
+  "qwen_tag": "not artifact"
+ },
+ "i04": {
+  "row": 781,
+  "layer": 7,
+  "feature": 1052,
+  "stratum": "ghostbuster/essay",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.295,
+  "qwen_tag": "artifact"
+ },
+ "i05": {
+  "row": 172,
+  "layer": 7,
+  "feature": 5201,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.291,
+  "qwen_tag": "artifact"
+ },
+ "i06": {
+  "row": 3337,
+  "layer": 13,
+  "feature": 3631,
+  "stratum": "coling_m4gt/wikipedia",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.449,
+  "qwen_tag": "not artifact"
+ },
+ "i07": {
+  "row": 1294,
+  "layer": 7,
+  "feature": 7870,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.493,
+  "qwen_tag": "artifact"
+ },
+ "i08": {
+  "row": 4801,
+  "layer": 17,
+  "feature": 4050,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.44,
+  "qwen_tag": "disagree"
+ },
+ "i09": {
+  "row": 3644,
+  "layer": 13,
+  "feature": 16208,
+  "stratum": "hc3/wiki_csai",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.443,
+  "qwen_tag": "artifact"
+ },
+ "i10": {
+  "row": 2943,
+  "layer": 13,
+  "feature": 10867,
+  "stratum": "m4/arxiv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.356,
+  "qwen_tag": "artifact"
+ },
+ "i11": {
+  "row": 3426,
+  "layer": 13,
+  "feature": 5922,
+  "stratum": "hc3/medicine",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.514,
+  "qwen_tag": "artifact"
+ },
+ "i12": {
+  "row": 1504,
+  "layer": 7,
+  "feature": 15067,
+  "stratum": "gpabenchmark/hss_written",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.453,
+  "qwen_tag": "artifact"
+ },
+ "i13": {
+  "row": 2227,
+  "layer": 13,
+  "feature": 4068,
+  "stratum": "hc3/medicine",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.514,
+  "qwen_tag": "artifact"
+ },
+ "i14": {
+  "row": 5599,
+  "layer": 17,
+  "feature": 199,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.257,
+  "qwen_tag": "artifact"
+ },
+ "i15": {
+  "row": 1522,
+  "layer": 7,
+  "feature": 3214,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.5,
+  "qwen_tag": "not artifact"
+ },
+ "i16": {
+  "row": 4980,
+  "layer": 17,
+  "feature": 15100,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.267,
+  "qwen_tag": "artifact"
+ },
+ "i17": {
+  "row": 3344,
+  "layer": 13,
+  "feature": 5642,
+  "stratum": "m4/wikipedia",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.36,
+  "qwen_tag": "artifact"
+ },
+ "i18": {
+  "row": 7423,
+  "layer": 22,
+  "feature": 4592,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.299,
+  "qwen_tag": "artifact"
+ },
+ "i19": {
+  "row": 1807,
+  "layer": 7,
+  "feature": 15229,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.446,
+  "qwen_tag": "not artifact"
+ },
+ "i20": {
+  "row": 2061,
+  "layer": 13,
+  "feature": 12934,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.425,
+  "qwen_tag": "not artifact"
+ },
+ "i21": {
+  "row": 5658,
+  "layer": 17,
+  "feature": 3082,
+  "stratum": "hc3/wiki_csai",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.385,
+  "qwen_tag": "artifact"
+ },
+ "i22": {
+  "row": 514,
+  "layer": 7,
+  "feature": 6908,
+  "stratum": "gpabenchmark/hss_written",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.3,
+  "qwen_tag": "artifact"
+ },
+ "i23": {
+  "row": 1045,
+  "layer": 7,
+  "feature": 14762,
+  "stratum": "gpabenchmark/cs_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.477,
+  "qwen_tag": "not artifact"
+ },
+ "i24": {
+  "row": 123,
+  "layer": 7,
+  "feature": 398,
+  "stratum": "outfox/essay",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.348,
+  "qwen_tag": "artifact"
+ },
+ "i25": {
+  "row": 3593,
+  "layer": 13,
+  "feature": 4009,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.479,
+  "qwen_tag": "not artifact"
+ },
+ "i26": {
+  "row": 726,
+  "layer": 7,
+  "feature": 7929,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.27,
+  "qwen_tag": "not artifact"
+ },
+ "i27": {
+  "row": 639,
+  "layer": 7,
+  "feature": 1596,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.321,
+  "qwen_tag": "disagree"
+ },
+ "i28": {
+  "row": 3985,
+  "layer": 13,
+  "feature": 5170,
+  "stratum": "raid/reviews",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.792,
+  "qwen_tag": "artifact"
+ },
+ "i29": {
+  "row": 1379,
+  "layer": 7,
+  "feature": 479,
+  "stratum": "detectrl/arxiv",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.382,
+  "qwen_tag": "artifact"
+ },
+ "i30": {
+  "row": 5,
+  "layer": 7,
+  "feature": 14292,
+  "stratum": "raid/recipes",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.284,
+  "qwen_tag": "artifact"
+ },
+ "i31": {
+  "row": 436,
+  "layer": 7,
+  "feature": 14736,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.347,
+  "qwen_tag": "artifact"
+ },
+ "i32": {
+  "row": 6074,
+  "layer": 22,
+  "feature": 11890,
+  "stratum": "gpabenchmark/hss_written",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.272,
+  "qwen_tag": "not artifact"
+ },
+ "i33": {
+  "row": 7015,
+  "layer": 22,
+  "feature": 12205,
+  "stratum": "mage/cmv",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.368,
+  "qwen_tag": "not artifact"
+ },
+ "i34": {
+  "row": 3094,
+  "layer": 13,
+  "feature": 1344,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.406,
+  "qwen_tag": "not artifact"
+ },
+ "i35": {
+  "row": 1240,
+  "layer": 7,
+  "feature": 14075,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.431,
+  "qwen_tag": "artifact"
+ },
+ "i36": {
+  "row": 1905,
+  "layer": 7,
+  "feature": 6800,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.267,
+  "qwen_tag": "artifact"
+ },
+ "i37": {
+  "row": 3909,
+  "layer": 13,
+  "feature": 10511,
+  "stratum": "hc3/wiki_csai",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.358,
+  "qwen_tag": "artifact"
+ },
+ "i38": {
+  "row": 3038,
+  "layer": 13,
+  "feature": 13546,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.319,
+  "qwen_tag": "artifact"
+ },
+ "i39": {
+  "row": 6519,
+  "layer": 22,
+  "feature": 4835,
+  "stratum": "coling_m4gt/wikipedia",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.312,
+  "qwen_tag": "not artifact"
+ },
+ "i40": {
+  "row": 519,
+  "layer": 7,
+  "feature": 4114,
+  "stratum": "gpabenchmark/phx_completed",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.385,
+  "qwen_tag": "not artifact"
+ },
+ "i41": {
+  "row": 682,
+  "layer": 7,
+  "feature": 13672,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.469,
+  "qwen_tag": "not artifact"
+ },
+ "i42": {
+  "row": 1413,
+  "layer": 7,
+  "feature": 13320,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.5,
+  "qwen_tag": "not artifact"
+ },
+ "i43": {
+  "row": 1548,
+  "layer": 7,
+  "feature": 14573,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.318,
+  "qwen_tag": "artifact"
+ },
+ "i44": {
+  "row": 1681,
+  "layer": 7,
+  "feature": 7722,
+  "stratum": "coling_m4gt/peerread",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.303,
+  "qwen_tag": "artifact"
+ },
+ "i45": {
+  "row": 438,
+  "layer": 7,
+  "feature": 1349,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.362,
+  "qwen_tag": "artifact"
+ },
+ "i46": {
+  "row": 1842,
+  "layer": 7,
+  "feature": 12800,
+  "stratum": "raid/recipes",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.263,
+  "qwen_tag": "not artifact"
+ },
+ "i47": {
+  "row": 323,
+  "layer": 7,
+  "feature": 4732,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.454,
+  "qwen_tag": "artifact"
+ },
+ "i48": {
+  "row": 1012,
+  "layer": 7,
+  "feature": 9945,
+  "stratum": "m4/arxiv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.621,
+  "qwen_tag": "disagree"
+ },
+ "i49": {
+  "row": 1717,
+  "layer": 7,
+  "feature": 9754,
+  "stratum": "detectrl/xsum",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.392,
+  "qwen_tag": "artifact"
+ },
+ "i50": {
+  "row": 5097,
+  "layer": 17,
+  "feature": 10644,
+  "stratum": "coling_m4gt/wikipedia",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.397,
+  "qwen_tag": "not artifact"
+ }
+}

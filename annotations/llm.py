@@ -24,11 +24,11 @@ def main(name, runs=5, effort="medium"):
 
     def ask(job):
         k, r = job
-        text = render(data["prompt"], data["items"][k])
+        text = data["items"][k].get("prompt_text") or render(data["prompt"], data["items"][k])
         for _ in range(3):
             try:
                 a = clients[(k + r) % len(clients)].chat.completions.create(
-                    model="judge", messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}], temperature=1.0, top_p=0.95, max_tokens=24000,
+                    model="judge", messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}], temperature=1.0, top_p=0.95, max_tokens=20000,
                     extra_body={"top_k": 20, "min_p": 0.0, "chat_template_kwargs": {"enable_thinking": True, "reasoning_effort": effort}}).choices[0].message.content or ""
                 final = a.split("</think>")[-1]
                 m = re.findall(r"ANSWER:\s*(not artifact|artifact)", final, re.I)

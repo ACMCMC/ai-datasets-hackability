@@ -77,7 +77,6 @@ AI example 5:
 [EXAMPLE 5]
 ```"""
 
-# Not part of the prompt the annotators read: the answer format the LLM is told in its system message (humans click one of the two buttons).
 LABELS = {"artifact": "Artifact", "not_artifact": "Not an artifact"}
 
 
@@ -104,12 +103,12 @@ def build(name="round1", n=50):
             pool["gates" if gate["passes"][k] and gate["replicates"][k] else "rest"].append((k, r, h, a))
     drawn = {}
     for t, size in zip(pool, (n - n // 2, n // 2)):
-        drawn[t] = [(*c, t, size / len(pool[t])) for c in rng.sample(pool[t], size)]  # the last element is the inclusion probability
-    chosen = [c for pair in itertools.zip_longest(*drawn.values()) for c in pair if c]  # alternating, random order within each stratum
-    clean = lambda x: x["text"].replace("\\n", "\n")  # snippets are stored on one line with \n escaped
+        drawn[t] = [(*c, t, size / len(pool[t])) for c in rng.sample(pool[t], size)]
+    chosen = [c for pair in itertools.zip_longest(*drawn.values()) for c in pair if c]
+    clean = lambda x: x["text"].replace("\\n", "\n")
     items, key = [], {}
     for i, (k, r, h, a, t, pr) in enumerate(chosen, 1):
-        rng.shuffle(h), rng.shuffle(a)  # inside and outside snippets mixed, so the position says nothing
+        rng.shuffle(h), rng.shuffle(a)
         iid = f"i{i:02d}"
         items.append({"id": iid, "description": feats["terse"][k].strip(), "human": [clean(x) for x in h], "ai": [clean(x) for x in a]})
         key[iid] = {"row": r["row"], "layer": r["layer"], "feature": r["feature"], "qwen_tag": tags[k], "skew_val": gate["skew_val"][k], "stratum_sampled": t, "inclusion_prob": pr, "stratum": r["stratum"]}

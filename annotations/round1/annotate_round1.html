@@ -77,9 +77,13 @@ kbd { font: 500 .75rem var(--mono); border: 1px solid currentColor; padding: 0 .
       <h2 class="mono muted" id="count"></h2>
       <div class="desc" id="desc"></div>
     </section>
+    <section class="panel" id="procs" hidden>
+      <h2>Dataset names and generation processes</h2>
+      <div id="proclist"></div>
+    </section>
     <div class="cols"><div id="human"></div><div id="ai"></div></div>
     <section class="panel">
-      <h2>Is this feature a real AI or human feature, or a dataset generation artifact?</h2>
+      <h2 id="question">Is this feature a real AI or human feature, or a dataset generation artifact?</h2>
       <div class="answer" id="answer"></div>
       <p class="muted" style="margin:1rem 0 .5rem">Reason. Explain your answer in 1 or 2 sentences.</p>
       <textarea id="reason" rows="3"></textarea>
@@ -103,14 +107,17 @@ const $ = (id) => document.getElementById(id);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const say = (text, kind) => { const m = $("msg"); m.textContent = text; m.className = kind || ""; };
 
-$("intro").textContent = DATA.prompt.split("Description:")[0].trim();
+$("intro").textContent = DATA.intro || DATA.prompt.split("Description:")[0].trim();
+if (DATA.question) $("question").textContent = DATA.question;
 
-function snippet(kind, i, text) {
+function snippet(kind, i, ex) {
+  const text = typeof ex === "string" ? ex : ex.text;
   const box = document.createElement("div");
   box.className = "ex " + kind;
   const t = document.createElement("div");
   t.className = "t";
-  t.textContent = (kind === "human" ? "Human" : "AI") + " example " + (i + 1);
+  t.textContent = (kind === "human" ? "Human" : "AI") + " example " + (i + 1) +
+    (typeof ex === "string" ? "" : " (activation strength=" + ex.act.toFixed(2) + ", dataset=" + ex.dataset + ", skew in the dataset=" + ex.skew.toFixed(2) + ")");
   const pre = document.createElement("pre");
   text.split(/(<<[\s\S]*?>>)/).forEach((part) => {
     if (part.startsWith("<<") && part.endsWith(">>")) { const m = document.createElement("mark"); m.textContent = part; pre.append(m); }
@@ -123,7 +130,20 @@ function snippet(kind, i, text) {
 function render() {
   const it = items[st.idx], cur = st.labels[it.id] || {};
   $("count").textContent = "Item " + (st.idx + 1) + " of " + items.length;
-  $("desc").textContent = "Description: " + it.description;
+  $("desc").textContent = it.description ? "Description: " + it.description : "";
+  $("desc").hidden = !it.description;
+  $("procs").hidden = !it.processes;
+  $("proclist").replaceChildren(...(it.processes || []).map((p) => {
+    const d = document.createElement("details"), sm = document.createElement("summary"), body = document.createElement("p");
+    sm.textContent = p.name;
+    sm.style.cursor = "pointer";
+    sm.style.fontWeight = "600";
+    body.textContent = p.process;
+    body.style.whiteSpace = "pre-wrap";
+    d.style.margin = ".5rem 0";
+    d.append(sm, body);
+    return d;
+  }));
   ["human", "ai"].forEach((k) => { const c = $(k); c.replaceChildren(...it[k].map((x, i) => snippet(k, i, x))); });
   $("answer").replaceChildren(...Object.keys(DATA.labels).map((v, i) => {
     const b = document.createElement("button");
@@ -153,12 +173,12 @@ function render() {
 function go(i) { st.idx = Math.max(0, Math.min(items.length - 1, i)); save(); render(); }
 function choose(v) {
   const id = items[st.idx].id, cur = st.labels[id] || {};
-  st.labels[id] = { label: v, reason: cur.reason || "", time: new Date().toISOString() };
+  st.labels[id] = { label: v, reason: cur.reason || "" };
   save(); render();
 }
 $("reason").addEventListener("input", (e) => {
   const id = items[st.idx].id, cur = st.labels[id] || {};
-  st.labels[id] = Object.assign({ label: null, time: new Date().toISOString() }, cur, { reason: e.target.value });
+  st.labels[id] = Object.assign({ label: null }, cur, { reason: e.target.value });
   save();
 });
 $("name").addEventListener("input", (e) => { st.annotator = e.target.value; save(); });
@@ -175,7 +195,8 @@ document.addEventListener("keydown", (e) => {
 $("export").onclick = () => {
   const done = items.filter(ok).length;
   if (!st.annotator.trim()) { say("Enter your name before exporting.", "err"); return; }
-  const out = { format: FORMAT, hash: DATA.hash, annotator: st.annotator.trim(), exported_at: new Date().toISOString(), labels: st.labels };
+  const out = { format: FORMAT, hash: DATA.hash, annotator: st.annotator.trim(),
+    labels: Object.fromEntries(Object.entries(st.labels).map(([k, v]) => [k, { label: v.label, reason: v.reason || "" }])) };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
   a.download = "annotations_" + st.annotator.trim().replace(/\W+/g, "_") + "_" + DATA.hash + ".json";

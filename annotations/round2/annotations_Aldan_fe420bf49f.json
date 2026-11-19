@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "fe420bf49f",
+ "annotator": "Aldan",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "reason": "No shared pattern."
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "Appears to be an effect of OCR."
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "Appears to be a real writing trait."
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "Seems to just identify the word \"summary\". Perhaps a real trait."
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "The AI examples are always the same start-of-text empty line."
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "In the human examples, it appears to be about lists of names of people. Perhaps a real feature?"
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "In M4, some examples have prompt leakage, the activation strength is maximal there."
+  },
+  "i08": {
+   "label": "not_artifact",
+   "reason": "I don't see why it would be a human trait, but it might be. I can't see this being an artifact."
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "Appears to mostly be about empty lines."
+  },
+  "i10": {
+   "label": "artifact",
+   "reason": "The feature is a prompt leakage in the AI side in many cases."
+  },
+  "i11": {
+   "label": "not_artifact",
+   "reason": "Where there is a skew, it seems to be about typos. Probably a real feature."
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "Seems to be an AI trait."
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "The Dear itself does not seem like an artifact. However in the context on the right there's some artifacts."
+  },
+  "i14": {
+   "label": "artifact",
+   "reason": "Appears to be \"unexpected\" newlines."
+  },
+  "i15": {
+   "label": "not_artifact",
+   "reason": "Seems like a real AI feature."
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "Not an artifact because it's also in the AI examples, but I'd like to know what % of examples have that feature in each dataset. Maybe the AI examples are a minimal set which would tell me this is an artifact."
+  },
+  "i17": {
+   "label": "artifact",
+   "reason": "On the AI side, it appears like there is a prompt leakage in some of the examples."
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "I don't see a trend."
+  },
+  "i19": {
+   "label": "not_artifact",
+   "reason": "Could be a real human/AI trait."
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "Don't see a trend."
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "Empty lines where there shouldn't be."
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "Seems like a real trait."
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "Seems like a real trait."
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "Seems to be a \"human double space, typo\" trait."
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "A real AI trait."
+  }
+ }
+}

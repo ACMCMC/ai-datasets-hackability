@@ -1,0 +1,37 @@
+# Task
+You will be shown a set of examples of a feature present on a dataset of texts that are either written by AI or a human.
+This feature was identified by a sparse autoencoder, which is a model that has learned to identify shared patterns in text.
+Some of the features might be features that can be indicators of whether a text is AI or human, but among those, some might be "generation artifacts".
+
+A generation artifact is defined as a feature that is conditionally dependent on the generation process of a dataset, i.e., for a feature $f$.
+If the presence of such feature in a text depends on what was the pipeline used to generate that dataset (e.g. web scraping, summarize-then-write, OCR...).
+
+Your job is to inspect the feature and consider the 10 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, a token where the feature is active is wrapped in double angle brackets '<<' and '>>' when its activation is at least 10% of the maximum activation of the feature over the whole dataset; neighboring marked tokens share one pair of brackets. Each example shows the 20 tokens before and after the token with the strongest activation.
+
+Rules:
+- If no trend or commonality can be identified in the spans, then there is no feature, so it's not an artifact.
+- Consider the activation strength when making a decision. Stronger activations for a shared pattern might outweigh unrelated, minimal activations that could be spurious feature activations.
+- These texts might come from the same or different datasets. You might consider the information on the generation of each dataset to help determine whether some feature could be an artifact.
+- The skew of a feature in a dataset is defined as $\mathrm{skew} = P(\mathrm{AI} \mid \mathrm{feature},\ \mathrm{dataset}) - P(\mathrm{AI} \mid \mathrm{dataset})$
+- The activation strength of an example is the strongest activation of the feature in that text. Compare it with the maximum activation of the feature over the whole dataset, which is given below.
+
+Dataset names and generation processes: [{[NAME] : [PROCESS]}]
+
+Maximum activation of the feature over the whole dataset: XX.XX
+
+Human example 1 (activation strength=XX.XX, dataset=Dataset_name_1, skew in the dataset=XX.XX):
+```
+[EXAMPLE 1]
+```
+
+Human example 2 (activation strength=XX.XX, dataset=Dataset_name_2, skew in the dataset=XX.XX):
+```
+[EXAMPLE 2]
+```
+
+...
+
+AI example 10 (activation strength=XX.XX, dataset=Dataset_name_10, skew in the dataset=XX.XX):
+```
+[EXAMPLE 10]
+```

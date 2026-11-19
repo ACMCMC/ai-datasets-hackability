@@ -1,0 +1,57 @@
+# Task
+You will be shown a description of a feature present on a dataset of texts that are either written by AI or a human.
+However, some of those features are not real authorship features, i.e., features present in the text because the writer is AI or human, but rather because the dataset has been generated following a specific procedure (which we call an artifact).
+
+Your job is to inspect the description of the feature and consider the 5 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, the span that you have to pay attention to is present in between double angle brackets '<<' and '>>'.
+
+Description: [DESCRIPTION]
+
+Human example 1:
+```
+[EXAMPLE 1]
+```
+
+Human example 2:
+```
+[EXAMPLE 2]
+```
+
+Human example 3:
+```
+[EXAMPLE 3]
+```
+
+Human example 4:
+```
+[EXAMPLE 4]
+```
+
+Human example 5:
+```
+[EXAMPLE 5]
+```
+
+AI example 1:
+```
+[EXAMPLE 1]
+```
+
+AI example 2:
+```
+[EXAMPLE 2]
+```
+
+AI example 3:
+```
+[EXAMPLE 3]
+```
+
+AI example 4:
+```
+[EXAMPLE 4]
+```
+
+AI example 5:
+```
+[EXAMPLE 5]
+```
