@@ -1,37 +1,39 @@
 # Task
-You will be shown a set of examples of a feature present on a dataset of texts that are either written by AI or a human.
+You will be shown a set of examples of a feature present in a corpus of texts that are either written by AI or a human.
 This feature was identified by a sparse autoencoder, which is a model that has learned to identify shared patterns in text.
 Some of the features might be features that can be indicators of whether a text is AI or human, but among those, some might be "generation artifacts".
 
 A generation artifact is defined as a feature that is conditionally dependent on the generation process of a dataset, i.e., for a feature $f$.
 If the presence of such feature in a text depends on what was the pipeline used to generate that dataset (e.g. web scraping, summarize-then-write, OCR...).
 
-Your job is to inspect the feature and consider the 10 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, a token where the feature is active is wrapped in double angle brackets '<<' and '>>' when its activation is at least 10% of the maximum activation of the feature over the whole dataset; neighboring marked tokens share one pair of brackets. Each example shows the 20 tokens before and after the token with the strongest activation.
+Your job is to inspect the feature and consider the 10 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, every token where the feature is active is wrapped in double angle brackets '<<' and '>>'. You should also consider the surrounding context of the activated tokens.
 
 Rules:
-- If no trend or commonality can be identified in the spans, then there is no feature, so it's not an artifact.
+- If no trends can be identified in the spans, then there is no feature, so it's not an artifact.
+- If there are different trends in the spans, and at least one of them appears to be a dataset generation artifact, choose "artifact".
 - Consider the activation strength when making a decision. Stronger activations for a shared pattern might outweigh unrelated, minimal activations that could be spurious feature activations.
+- Stratums are part of a dataset, shown as `Dataset_name/Stratum_name`.
 - These texts might come from the same or different datasets. You might consider the information on the generation of each dataset to help determine whether some feature could be an artifact.
-- The skew of a feature in a dataset is defined as $\mathrm{skew} = P(\mathrm{AI} \mid \mathrm{feature},\ \mathrm{dataset}) - P(\mathrm{AI} \mid \mathrm{dataset})$
-- The activation strength of an example is the strongest activation of the feature in that text. Compare it with the maximum activation of the feature over the whole dataset, which is given below.
+- The skew of a feature in a stratum is defined as $\mathrm{skew} = P(\mathrm{AI} \mid \mathrm{feature},\ \mathrm{stratum}) - P(\mathrm{AI} \mid \mathrm{stratum})$
+- The stratum share of a feature in a stratum is defined as $\mathrm{share} = P(\mathrm{stratum} \mid \mathrm{feature})$, the share of the documents of the corpus where the feature is active that belong to that stratum. The sparse autoencoder might be noisy, so if a stratum is minimally represented for this feature (a low stratum share), its examples carry less weight in your decision. Both are shown as percentages.
+- The activations of the feature are normalized to mean 0 and standard deviation 1 (over the strongest activation of the feature in each document of the corpus where it is active). The activation strength of an example is the strongest normalized activation of the feature in that text, that is, how many standard deviations it lies above (+) or below (-) the mean.
+- Some rules might not exactly apply. Use your best judgment to make a decision.
 
 Dataset names and generation processes: [{[NAME] : [PROCESS]}]
 
-Maximum activation of the feature over the whole dataset: XX.XX
-
-Human example 1 (activation strength=XX.XX, dataset=Dataset_name_1, skew in the dataset=XX.XX):
+Human example 1 (activation strength=+X.XX, dataset=Dataset_name_1/Stratum_name_1, skew=XX.X%, stratum share=XX.X%):
 ```
 [EXAMPLE 1]
 ```
 
-Human example 2 (activation strength=XX.XX, dataset=Dataset_name_2, skew in the dataset=XX.XX):
+Human example 2 (activation strength=+X.XX, dataset=Dataset_name_2/Stratum_name_2, skew=XX.X%, stratum share=XX.X%):
 ```
 [EXAMPLE 2]
 ```
 
 ...
 
-AI example 10 (activation strength=XX.XX, dataset=Dataset_name_10, skew in the dataset=XX.XX):
+AI example 10 (activation strength=+X.XX, dataset=Dataset_name_10/Stratum_name_10, skew=XX.X%, stratum share=XX.X%):
 ```
 [EXAMPLE 10]
 ```

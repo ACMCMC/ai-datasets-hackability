@@ -1,0 +1,143 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "fe420bf49f",
+ "annotator": "SR",
+ "exported_at": "2026-11-20T00:00:50.997Z",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:44:08.385Z",
+   "reason": "This doesn't look like a single identifiable aritfact"
+  },
+  "i02": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:45:40.279Z",
+   "reason": "newline but doenst sepertae Ai and human written text"
+  },
+  "i03": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:46:04.211Z",
+   "reason": "present in both Ai and human"
+  },
+  "i04": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:46:35.568Z",
+   "reason": "Doesnt look like an artifact that seperates AI an human text"
+  },
+  "i05": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:48:35.971Z",
+   "reason": "Doesnt look like an artifact that seperates AI and human text"
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "Artifacts do not appear to be consistent with one another",
+   "time": "2026-11-19T23:49:52.676Z"
+  },
+  "i07": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:49:57.922Z",
+   "reason": "Artifacts do not appear to be consistent with one another"
+  },
+  "i08": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:50:46.486Z",
+   "reason": "Doesnt look like a feature that seperates AI an human text"
+  },
+  "i09": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:51:20.488Z",
+   "reason": "Doesnt look like a feature that seperates AI and human text"
+  },
+  "i10": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:51:52.854Z"
+  },
+  "i11": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:53:01.381Z",
+   "reason": "Doesnt look like a feature that seperates AI and human text"
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "Features do not appear to be consistent with one another",
+   "time": "2026-11-20T00:00:49.001Z"
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI an human text",
+   "time": "2026-11-19T23:54:09.689Z"
+  },
+  "i14": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:54:56.416Z"
+  },
+  "i15": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:55:10.116Z"
+  },
+  "i16": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:55:26.128Z",
+   "reason": "Doesnt look like a feature that seperates AI and human text"
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:55:49.190Z"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:55:59.897Z",
+   "reason": "Artifacts do not appear to be consistent with one another"
+  },
+  "i19": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:56:24.338Z",
+   "reason": "Doesnt look like a feature that seperates AI and human text"
+  },
+  "i20": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:56:34.537Z",
+   "reason": "Artifacts do not appear to be consistent with one another"
+  },
+  "i21": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:57:07.982Z"
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:57:27.406Z"
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:57:36.110Z"
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:57:50.426Z"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:58:00.476Z"
+  },
+  "i26": {
+   "label": "not_artifact",
+   "time": "2026-11-19T23:58:07.537Z",
+   "reason": "Artifacts do not appear to be consistent with one another"
+  },
+  "i27": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like a feature that seperates AI and human text",
+   "time": "2026-11-19T23:58:41.753Z"
+  }
+ }
+}

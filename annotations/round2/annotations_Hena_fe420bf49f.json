@@ -1,0 +1,133 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "fe420bf49f",
+ "annotator": "Hena",
+ "exported_at": "2026-11-19T22:11:59.184Z",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "time": "2026-11-19T20:20:32.505Z",
+   "reason": "low activation scores and skews"
+  },
+  "i02": {
+   "label": "artifact",
+   "time": "2026-11-19T20:22:01.370Z",
+   "reason": "strong activation strengths, line breaks indicating that multiple bodies of text were assembled into one"
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "\"paper\" is commonly used in abstracts, which is what most of these datasets are composed of",
+   "time": "2026-11-19T22:03:56.526Z"
+  },
+  "i04": {
+   "label": "not_artifact",
+   "time": "2026-11-19T20:28:14.154Z",
+   "reason": "words like \"summary\" are commonly used in written texts "
+  },
+  "i05": {
+   "label": "artifact",
+   "time": "2026-11-19T20:29:57.818Z",
+   "reason": "no common pattern, line breaks that indicate that texts were stacked together"
+  },
+  "i06": {
+   "label": "not_artifact",
+   "time": "2026-11-19T20:30:43.491Z",
+   "reason": "these are just words"
+  },
+  "i07": {
+   "label": "artifact",
+   "time": "2026-11-19T20:33:43.850Z",
+   "reason": "Line breaks between question/answer were likely learned from similar formats being included in the datasets."
+  },
+  "i08": {
+   "label": "not_artifact",
+   "time": "2026-11-19T20:32:47.769Z",
+   "reason": "also just words that could have ben used in any of the training datasets"
+  },
+  "i09": {
+   "label": "artifact",
+   "time": "2026-11-19T20:37:13.091Z",
+   "reason": "Formatting decisions like line breaks and hyphens indicate that the same textual style/structure would probably be found in the training datasets"
+  },
+  "i10": {
+   "label": "not_artifact",
+   "time": "2026-11-19T21:57:07.813Z",
+   "reason": "no pattern stands out"
+  },
+  "i11": {
+   "label": "artifact",
+   "time": "2026-11-19T21:58:42.611Z",
+   "reason": "\"Dear\" is being used in the way that a letter is written (for example, \"dear [name],\")"
+  },
+  "i12": {
+   "label": "artifact",
+   "reason": "paragraph breaks indicate that the original texts were written in a similar structure",
+   "time": "2026-11-19T22:01:43.320Z"
+  },
+  "i13": {
+   "label": "artifact",
+   "reason": "the structure consistently reflects letter writing",
+   "time": "2026-11-19T22:04:04.712Z"
+  },
+  "i14": {
+   "label": "artifact",
+   "time": "2026-11-19T22:02:58.354Z",
+   "reason": "line breaks, often similar to lists and poems"
+  },
+  "i15": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:03:24.318Z",
+   "reason": "words are being used as expected"
+  },
+  "i16": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:04:13.020Z",
+   "reason": "commas are normal punctuation"
+  },
+  "i17": {
+   "label": "artifact",
+   "time": "2026-11-19T22:04:38.389Z",
+   "reason": "essay-like structure"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:05:33.826Z",
+   "reason": "domain-specific often with high activation scores"
+  },
+  "i19": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:05:54.495Z",
+   "reason": "just normal words in text, low activation scores and skew"
+  },
+  "i20": {
+   "label": "artifact",
+   "time": "2026-11-19T22:09:04.441Z",
+   "reason": "no identifiable pattern, moderate activation scores and skews"
+  },
+  "i21": {
+   "label": "artifact",
+   "time": "2026-11-19T22:09:29.630Z",
+   "reason": "major structural inconsistencies, stronger than average activation scores "
+  },
+  "i22": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:10:06.557Z",
+   "reason": "consistent, low activation"
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "consistent, low activation",
+   "time": "2026-11-19T22:10:33.732Z"
+  },
+  "i24": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:11:05.441Z",
+   "reason": "The flagged features are consistent"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "time": "2026-11-19T22:11:39.518Z",
+   "reason": "consistent, low activation, consistent skew"
+  }
+ }
+}

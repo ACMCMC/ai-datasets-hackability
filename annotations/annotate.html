@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature annotation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -108,7 +111,16 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 const say = (text, kind) => { const m = $("msg"); m.textContent = text; m.className = kind || ""; };
 
 $("intro").textContent = DATA.intro || DATA.prompt.split("Description:")[0].trim();
+// only the instructions are typeset, the snippets contain literal $ signs
+const typeset = () => window.renderMathInElement && window.renderMathInElement($("intro"), { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }] });
+window.addEventListener("load", typeset);
 if (DATA.question) $("question").textContent = DATA.question;
+
+// round 3 shows dataset/domain, the skew and the stratum share as percents
+const pct = (v) => v.toFixed(1) + "%";
+const signed = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
+const details = (ex) => ex.stratum_share === undefined ? "skew in the dataset=" + ex.skew.toFixed(2) :
+  "skew=" + pct(ex.stratum_skew) + ", stratum share=" + pct(ex.stratum_share);
 
 function snippet(kind, i, ex) {
   const text = typeof ex === "string" ? ex : ex.text;
@@ -117,7 +129,7 @@ function snippet(kind, i, ex) {
   const t = document.createElement("div");
   t.className = "t";
   t.textContent = (kind === "human" ? "Human" : "AI") + " example " + (i + 1) +
-    (typeof ex === "string" ? "" : " (activation strength=" + ex.act.toFixed(2) + ", dataset=" + ex.dataset + ", skew in the dataset=" + ex.skew.toFixed(2) + ")");
+    (typeof ex === "string" ? "" : " (activation strength=" + (ex.act_z === undefined ? ex.act.toFixed(2) : signed(ex.act_z)) + ", dataset=" + ex.dataset + (ex.domain === undefined ? "" : "/" + ex.domain) + ", " + details(ex) + ")");
   const pre = document.createElement("pre");
   text.split(/(<<[\s\S]*?>>)/).forEach((part) => {
     if (part.startsWith("<<") && part.endsWith(">>")) { const m = document.createElement("mark"); m.textContent = part; pre.append(m); }

@@ -1,0 +1,502 @@
+{
+ "i01": {
+  "row": 603,
+  "layer": 7,
+  "feature": 7224,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.292,
+  "qwen_tag": "artifact"
+ },
+ "i02": {
+  "row": 230,
+  "layer": 7,
+  "feature": 8597,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.294,
+  "qwen_tag": "artifact"
+ },
+ "i03": {
+  "row": 5296,
+  "layer": 17,
+  "feature": 2224,
+  "stratum": "mage/cmv",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.331,
+  "qwen_tag": "disagree"
+ },
+ "i04": {
+  "row": 80,
+  "layer": 7,
+  "feature": 6719,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.291,
+  "qwen_tag": "artifact"
+ },
+ "i05": {
+  "row": 264,
+  "layer": 7,
+  "feature": 7288,
+  "stratum": "m4/arxiv",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.356,
+  "qwen_tag": "artifact"
+ },
+ "i06": {
+  "row": 3676,
+  "layer": 13,
+  "feature": 1121,
+  "stratum": "raid/recipes",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.284,
+  "qwen_tag": "artifact"
+ },
+ "i07": {
+  "row": 1284,
+  "layer": 7,
+  "feature": 8796,
+  "stratum": "hc3/wiki_csai",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.431,
+  "qwen_tag": "artifact"
+ },
+ "i08": {
+  "row": 1635,
+  "layer": 7,
+  "feature": 12560,
+  "stratum": "coling_m4gt/peerread",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.419,
+  "qwen_tag": "not artifact"
+ },
+ "i09": {
+  "row": 533,
+  "layer": 7,
+  "feature": 6498,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.341,
+  "qwen_tag": "artifact"
+ },
+ "i10": {
+  "row": 4532,
+  "layer": 17,
+  "feature": 2488,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.299,
+  "qwen_tag": "not artifact"
+ },
+ "i11": {
+  "row": 3477,
+  "layer": 13,
+  "feature": 1429,
+  "stratum": "outfox/essay",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.362,
+  "qwen_tag": "artifact"
+ },
+ "i12": {
+  "row": 253,
+  "layer": 7,
+  "feature": 12119,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.35,
+  "qwen_tag": "not artifact"
+ },
+ "i13": {
+  "row": 2947,
+  "layer": 13,
+  "feature": 4030,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.479,
+  "qwen_tag": "not artifact"
+ },
+ "i14": {
+  "row": 1681,
+  "layer": 7,
+  "feature": 7722,
+  "stratum": "coling_m4gt/peerread",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.303,
+  "qwen_tag": "artifact"
+ },
+ "i15": {
+  "row": 3279,
+  "layer": 13,
+  "feature": 9346,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.362,
+  "qwen_tag": "artifact"
+ },
+ "i16": {
+  "row": 4878,
+  "layer": 17,
+  "feature": 15770,
+  "stratum": "raid/recipes",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.284,
+  "qwen_tag": "not artifact"
+ },
+ "i17": {
+  "row": 1950,
+  "layer": 7,
+  "feature": 15865,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.347,
+  "qwen_tag": "not artifact"
+ },
+ "i18": {
+  "row": 6110,
+  "layer": 22,
+  "feature": 14537,
+  "stratum": "m4/wikipedia",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.3,
+  "qwen_tag": "not artifact"
+ },
+ "i19": {
+  "row": 1017,
+  "layer": 7,
+  "feature": 10860,
+  "stratum": "mage/eli5",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.35,
+  "qwen_tag": "artifact"
+ },
+ "i20": {
+  "row": 1793,
+  "layer": 7,
+  "feature": 3978,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.279,
+  "qwen_tag": "artifact"
+ },
+ "i21": {
+  "row": 436,
+  "layer": 7,
+  "feature": 14736,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.347,
+  "qwen_tag": "artifact"
+ },
+ "i22": {
+  "row": 3288,
+  "layer": 13,
+  "feature": 622,
+  "stratum": "raid/poetry",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.279,
+  "qwen_tag": "artifact"
+ },
+ "i23": {
+  "row": 3431,
+  "layer": 13,
+  "feature": 13732,
+  "stratum": "m4/reddit",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.559,
+  "qwen_tag": "artifact"
+ },
+ "i24": {
+  "row": 1785,
+  "layer": 7,
+  "feature": 8378,
+  "stratum": "m4/arxiv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.307,
+  "qwen_tag": "artifact"
+ },
+ "i25": {
+  "row": 157,
+  "layer": 7,
+  "feature": 8392,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.303,
+  "qwen_tag": "artifact"
+ },
+ "i26": {
+  "row": 1658,
+  "layer": 7,
+  "feature": 7464,
+  "stratum": "m4/arxiv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.356,
+  "qwen_tag": "artifact"
+ },
+ "i27": {
+  "row": 1989,
+  "layer": 7,
+  "feature": 7580,
+  "stratum": "coling_m4gt/peerread",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.44,
+  "qwen_tag": "not artifact"
+ },
+ "i28": {
+  "row": 5278,
+  "layer": 17,
+  "feature": 11997,
+  "stratum": "coling_m4gt/reddit",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.265,
+  "qwen_tag": "not artifact"
+ },
+ "i29": {
+  "row": 2676,
+  "layer": 13,
+  "feature": 5985,
+  "stratum": "mage/cmv",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.502,
+  "qwen_tag": "artifact"
+ },
+ "i30": {
+  "row": 2440,
+  "layer": 13,
+  "feature": 5285,
+  "stratum": "hc3/wiki_csai",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.44,
+  "qwen_tag": "artifact"
+ },
+ "i31": {
+  "row": 6790,
+  "layer": 22,
+  "feature": 13116,
+  "stratum": "hc3/reddit_eli5",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.499,
+  "qwen_tag": "artifact"
+ },
+ "i32": {
+  "row": 204,
+  "layer": 7,
+  "feature": 1540,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.383,
+  "qwen_tag": "artifact"
+ },
+ "i33": {
+  "row": 18,
+  "layer": 7,
+  "feature": 4887,
+  "stratum": "m4/reddit",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.356,
+  "qwen_tag": "artifact"
+ },
+ "i34": {
+  "row": 4295,
+  "layer": 17,
+  "feature": 9253,
+  "stratum": "raid/poetry",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.253,
+  "qwen_tag": "artifact"
+ },
+ "i35": {
+  "row": 2867,
+  "layer": 13,
+  "feature": 3499,
+  "stratum": "hc3/reddit_eli5",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.499,
+  "qwen_tag": "artifact"
+ },
+ "i36": {
+  "row": 779,
+  "layer": 7,
+  "feature": 989,
+  "stratum": "gpabenchmark/cs_written",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.369,
+  "qwen_tag": "not artifact"
+ },
+ "i37": {
+  "row": 1313,
+  "layer": 7,
+  "feature": 11774,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.333,
+  "qwen_tag": "artifact"
+ },
+ "i38": {
+  "row": 1374,
+  "layer": 7,
+  "feature": 4159,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.292,
+  "qwen_tag": "artifact"
+ },
+ "i39": {
+  "row": 1138,
+  "layer": 7,
+  "feature": 6579,
+  "stratum": "m4/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.31,
+  "qwen_tag": "artifact"
+ },
+ "i40": {
+  "row": 2619,
+  "layer": 13,
+  "feature": 5008,
+  "stratum": "m4/arxiv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.635,
+  "qwen_tag": "artifact"
+ },
+ "i41": {
+  "row": 6050,
+  "layer": 22,
+  "feature": 6410,
+  "stratum": "hc3/medicine",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.464,
+  "qwen_tag": "artifact"
+ },
+ "i42": {
+  "row": 904,
+  "layer": 7,
+  "feature": 5269,
+  "stratum": "coling_m4gt/wikipedia",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.278,
+  "qwen_tag": "disagree"
+ },
+ "i43": {
+  "row": 455,
+  "layer": 7,
+  "feature": 15498,
+  "stratum": "coling_m4gt/wikihow",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": -0.344,
+  "qwen_tag": "not artifact"
+ },
+ "i44": {
+  "row": 3090,
+  "layer": 13,
+  "feature": 4812,
+  "stratum": "hart/writing",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.3,
+  "qwen_tag": "disagree"
+ },
+ "i45": {
+  "row": 1612,
+  "layer": 7,
+  "feature": 7923,
+  "stratum": "hc3/wiki_csai",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.388,
+  "qwen_tag": "artifact"
+ },
+ "i46": {
+  "row": 6209,
+  "layer": 22,
+  "feature": 13408,
+  "stratum": "hart/arxiv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": 0.261,
+  "qwen_tag": "not artifact"
+ },
+ "i47": {
+  "row": 158,
+  "layer": 7,
+  "feature": 11183,
+  "stratum": "gpabenchmark/phx_written",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.495,
+  "qwen_tag": "artifact"
+ },
+ "i48": {
+  "row": 6483,
+  "layer": 22,
+  "feature": 10904,
+  "stratum": "raid/poetry",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.431,
+  "qwen_tag": "not artifact"
+ },
+ "i49": {
+  "row": 104,
+  "layer": 7,
+  "feature": 2086,
+  "stratum": "detectrl/arxiv",
+  "stratum_sampled": "gates",
+  "inclusion_prob": 0.07716049382716049,
+  "skew_val": 0.382,
+  "qwen_tag": "artifact"
+ },
+ "i50": {
+  "row": 1412,
+  "layer": 7,
+  "feature": 7221,
+  "stratum": "mage/cmv",
+  "stratum_sampled": "rest",
+  "inclusion_prob": 0.04672897196261682,
+  "skew_val": -0.304,
+  "qwen_tag": "artifact"
+ }
+}

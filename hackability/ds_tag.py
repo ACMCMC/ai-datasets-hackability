@@ -28,9 +28,11 @@ DEFINITION = ("An artifact is any feature of a text that is induced only by the 
               "would also separate human from AI text, or occur in either, outside this dataset's particular construction: ordinary style, wording, topic or structure.")
 
 
-def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, extra=False, multi=False):
+def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, extra=False, multi=False, window_tokens=None, random_state=None):
     """rows: only these features (indices of descriptions.parquet); ctx: characters of context on each side; n_in, n_out: snippets per class inside and outside; out: output path;
     multi: mark every active token inside the window (touching tokens, or separated only by whitespace, as one span) and not only the strongest one; the window is the same and `act` stays the maximum over the document;
+    random_state: choose the snippets at random among the firing documents of each side and class (seeded by this value and the feature) instead of the strongest ones;
+    window_tokens: with multi, the window is this many tokens on each side of the strongest token instead of ctx characters;
     extra: also each snippet's dataset code and, per dataset shown, the feature's skew there on val (AI share among the firing documents minus the AI share of the dataset)."""
     import datasets
     from transformers import AutoTokenizer
@@ -69,7 +71,11 @@ def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, e
         off = tok(text, max_length=1024, truncation=True, return_offsets_mapping=True)["offset_mapping"]
         a, b = off[int(t[k])]
         if multi:
-            w0, w1 = max(0, a - ctx), b + ctx
+            if window_tokens:
+                lo, hi = max(1, int(t[k]) - window_tokens), min(len(off) - 1, int(t[k]) + window_tokens)
+                w0, w1 = off[lo][0], off[hi][1]
+            else:
+                w0, w1 = max(0, a - ctx), b + ctx
             spans = sorted((max(x, w0), min(y, w1)) for x, y in (off[int(j)] for j in t) if y > x and x < w1 and y > w0)
             merged = [list(spans[0])]
             for x, y in spans[1:]:
@@ -107,7 +113,8 @@ def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, e
         for where, mask, n in (("inside", inside, n_in), ("outside", outside, n_out)):
             for lab in (0, 1):
                 idx = np.flatnonzero(mask & (y[docs] == lab))
-                for j in idx[np.argsort(-acts[idx])][:n]:
+                order = idx[np.argsort(-acts[idx])] if random_state is None else np.random.default_rng([random_state, int(r), lab, where == "inside"]).permutation(idx)
+                for j in order[:n]:
                     sn = snippet(L, int(f), docs[j])
                     if sn:
                         rec[where].append({"label": "AI" if lab else "human", "dataset": str(stratum[docs[j]]), "act": round(sn[1], 2), "text": sn[0]})
@@ -116,6 +123,9 @@ def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, e
         if extra:
             shown = {x["dset"] for w in ("inside", "outside") for x in rec[w]}
             rec["dataset_skew"] = {d: round(float(y[docs][dset[docs] == d].mean() - y[dset == d].mean()), 3) for d in shown if (dset[docs] == d).any()}
+            strata = {x["dataset"] for w in ("inside", "outside") for x in rec[w]}
+            rec["stratum_stats"] = {s: [float(y[docs][stratum[docs] == s].mean() - y[stratum == s].mean()), float((stratum[docs] == s).mean())] for s in strata}
+            rec["act_mean"], rec["act_std"] = float(acts.mean()), float(acts.std())
         fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
         if r % 500 == 0:
             print("examples", r, flush=True)

@@ -1,0 +1,21 @@
+"""Corpus dataset code: (name shown to annotators, start of its dataset_name in dataset_generation.json)."""
+DATASETS = {
+    "outfox"      : ("OUTFOX", "OUTFOX"),
+    "detectrl"    : ("DetectRL", "DetectRL"),
+    "ghostbuster" : ("Ghostbuster", "Ghostbuster"),
+    "m4"          : ("M4", "M4"),
+    "hc3"         : ("HC3", "HC3 ("),
+    "gpt2output"  : ("GPT-2 Output Dataset", "GPT-2"),
+    "mage"        : ("MAGE", "MAGE"),
+    "coling_m4gt" : ("COLING 2025 M4GT", "COLING 2025"),
+    "raid"        : ("RAID", "RAID"),
+    "turingbench" : ("TuringBench", "TuringBench"),
+    "mgtbench"    : ("MGTBench", "MGTBench"),
+    "pan24"       : ("PAN 2024", "PAN 2024"),
+    "cheat"       : ("CHEAT", "CHEAT"),
+    "gpabenchmark": ("GPABenchmark", "GPABenchmark"),
+    "beemo"       : ("Beemo", "Beemo"),
+    "seqxgpt"     : ("SeqXGPT-Bench", "SeqXGPT"),
+    "hart"        : ("HART", "HART"),
+    "hc3plus"     : ("HC3 Plus", "HC3 Plus"),
+}

@@ -102,10 +102,6 @@
   "i25": {
    "label": "not_artifact",
    "reason": "This is not an artifact as it is a part of the content"
-  },
-  "i26": {
-   "label": "not_artifact",
-   "reason": "This is not an artifact as it is a part of the content. Many examples dont match the desc too."
   }
  }
 }
