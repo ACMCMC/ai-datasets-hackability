@@ -14,6 +14,11 @@ contamination:         # the numeric tests applied to every concept, next to its
   min_fire: 20        # firing val documents inside the dominant stratum
   min_skew: 0.25      # (1) separates AI from human inside its stratum
   max_out_ratio: 0.5  # (2) does not generalize: the same-direction skew in the other strata where it fires (one-sided 95% lower bound) is at most this fraction of the skew inside
+filters:                # the likely-artifact filters of round 4 (ds_filters.py), on every val document
+  min_fire_rate: 0.001  # eligible: fires in at least this share of the documents
+  min_per_class: 10     # eligible: firing documents per class, the snippets shown
+  min_skew: 0.25        # filter 1: |skew| in the dominant stratum
+  half: 0.5             # filter 2: share of the activations that the strata counted must hold
 detective:
   db_per_class: 50000
   k: 5

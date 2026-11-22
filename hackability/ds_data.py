@@ -32,11 +32,11 @@ def main():
     os.makedirs(f"{OUT}/ours_sae_parquet", exist_ok=True)
     x[["text", "model", "doc"]].to_parquet(f"{OUT}/ours_sae_parquet/train.parquet", index=False)
     print("ours_sae", len(x))
-    # val and test samples for the later stages (stratified; every token of every document is stored, so not all of them): a few thousand documents each, DS_EVAL_DOCS
-    n = int(os.environ.get("DS_EVAL_DOCS", 20000))
+    # val and test for the later stages: every document of the split, or a stratified sample of DS_EVAL_DOCS (the 20k sample of the first rounds)
+    n = int(os.environ.get("DS_EVAL_DOCS", 10**9))
     for k, s_ in (("val", 1), ("test", 2)):
         y = d[d.split == s_]
-        y = y.groupby(["dataset", "domain", "label"], group_keys=False).sample(frac=n / len(y), random_state=CFG["seed"] + 2).sample(frac=1, random_state=CFG["seed"])
+        y = y.groupby(["dataset", "domain", "label"], group_keys=False).sample(frac=min(1.0, n / len(y)), random_state=CFG["seed"] + 2).sample(frac=1, random_state=CFG["seed"])
         os.makedirs(f"{OUT}/ours_{k}_parquet", exist_ok=True)
         y[["text", "model", "doc"]].to_parquet(f"{OUT}/ours_{k}_parquet/train.parquet", index=False)
         print(f"ours_{k}", len(y))

@@ -22,5 +22,6 @@ extract() {  # GPU, dataset name, output name
 }
 ONLY=${ONLY:-"train val test"}  # which parts to run (the val and test chain waits for nothing, so it can be rerun alone)
 case " $ONLY " in *" train "*) extract ${G[0]} ours_sae act_train & ;; esac
-( case " $ONLY " in *" val "*) extract ${G[1]} ours_val act_val ;; esac; case " $ONLY " in *" test "*) extract ${G[1]} ours_test act_test ;; esac ) &
+case " $ONLY " in *" val "*) extract ${G[1]} ours_val act_val & ;; esac
+case " $ONLY " in *" test "*) extract ${G[2]} ours_test act_test & ;; esac
 wait
