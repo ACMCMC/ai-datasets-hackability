@@ -1,0 +1,509 @@
+\documentclass[sigconf, nonacm]{acmart}
+\usepackage{pvldb}
+\usepackage{listings}
+\lstdefinestyle{prompt}{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, keepspaces=true, frame=single, framesep=4pt}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{URL_TO_YOUR_ARTIFACTS} 
+
+\begin{document}
+\title{Are AI-generated text detection datasets (secretly) contaminated?}
+% \title{How contaminated are AI-generated text detection datasets?}
+
+\author{Aldan Creo}
+\affiliation{%
+  \institution{Halıcıoğlu School of Data Science and Computing}
+  \institution{University of California, San Diego}
+  \city{La Jolla, CA}
+  \country{USA}
+}
+\email{acreomarino@ucsd.edu}
+
+\author{Hena Ahmed}
+\orcid{}
+\affiliation{%
+  \institution{Halıcıoğlu School of Data Science and Computing}
+  \institution{University of California, San Diego}
+  \city{La Jolla, CA}
+  \country{USA}
+}
+\email{h7ahmed@ucsd.edu}
+
+\author{Suraj Ranganath}
+\affiliation{%
+  \institution{Halıcıoğlu School of Data Science and Computing}
+  \institution{University of California, San Diego}
+  \city{La Jolla, CA}
+  \country{USA}
+}
+\email{suranganath@ucsd.edu}
+
+\author{Zida Jin}
+\affiliation{%
+  \institution{Halıcıoğlu School of Data Science and Computing}
+  \institution{University of California, San Diego}
+  \city{La Jolla, CA}
+  \country{USA}
+}
+\email{zij011@ucsd.edu}
+
+\begin{abstract}
+AI-generated text detection has garnered substantial attention over the past few years as large language models (LLMs) advance in quality and ability.
+As in other areas of science, researchers evaluate their systems and architectures using a trusted set of benchmarks and datasets for AI-generated text detection.
+However, there are open questions regarding quality of these datasets.
+We hypothesize in particular that these datasets may, in some instances, contain generation artifacts that act as ``shortcuts'' for inferring whether the author is AI or human. Detectors can exploit these shortcuts to achieve high classification accuracies without learning to distinguish the difference between AI--human text in practice.
+This can lead to degraded performance in out-of-distribution (OOD) domains, as well as reported performances that are inflated in-distribution.
+In this work, our aim is to 1) formalize a definition for a ``generation artifact'', and 2) reveal and quantify the presence of such generation artifacts, if any, on AI-generated text datasets, to provide a general view of the trustworthiness of the landscape of AI-generated text detection. We do this by utilizing tools from the areas of AI-generated text detection and mechanistic interpretability that can discover latent traits in texts that are highly specific to datasets and therefore likely generative artifacts. 
+%We also empirically show how a generic text encoder, when exposed to datasets with these artifacts, acquires a biased notion of AI/human-ness, and propose simple ways to cleanse existing datasets and reduce the presence of generation artifacts in the future.
+\end{abstract}
+
+\maketitle
+
+\section{Definitions}
+\label{sec:definitions}
+
+In the context of our work, three key concepts are \emph{features}, \emph{authorship traits}, and \emph{dataset generation artifacts}.
+
+Let $X \in \mathcal{X}$ be a text, generated from an author $A \in \{\mathrm{AI}, \mathrm{human}\}$, some background information $B \in \mathcal{B}$, and a dataset generation process $G$. For instance, an author could be ``GPT-5.5'' or ``William Shakespeare''; a background, ``encyclopedic article about travel in Spain''; a generation process, ``scrape HTML content from Wikipedia''.
+
+A feature $Z_i \in Z = \{Z_1, \dots, Z_n\}$ is a latent component whose value can influence the expression, as natural language, of some text $X \in \mathcal{X}$ (the set of all possible texts).
+We model the generation of $Z$ as drawn from a probability distribution over the feature configurations $\mathcal{Z}$:
+\begin{equation}
+Z \sim \Pr(Z \mid A, B, G)
+\end{equation}
+from which a text $X \in \mathcal{X}$ is the realization of $Z$, i.e., $X = h(Z)$, where $h: \mathcal{Z} \to \mathcal{X}$ is a deterministic function producing text out of a set of features.
+
+We differentiate three types of features: \emph{authorship traits}, \emph{background features} and \emph{dataset generation artifacts}.
+Authorship traits are those features $Z_i$ whose distribution depends on the author $A$, conditional on the background $B$ and generation procedure $G$:
+\begin{equation}
+Z_i \not \perp A \mid B, G
+\end{equation}
+
+Similarly, a background trait depends on $B$:
+\begin{equation}
+Z_i \not \perp B \mid A, G
+\end{equation}
+
+The features we are concerned with in the scope of our work are \textbf{dataset generation artifacts}, which are dependent on the dataset generation process $G$:
+\begin{equation}
+Z_i \not \perp G \mid A, B
+\end{equation}
+
+Equivalently, a feature $Z_i$ is a dataset generation artifact (``artifact'', for brevity) iff: 
+\begin{align}
+    \exists G_1 \neq G_2 \in \mathcal{G}, A \in \{\mathrm{AI}, \mathrm{human}\}, B \in \mathcal{B} \\
+    \Pr(Z_i \mid G_1, A, B) \neq \Pr(Z_i \mid G_2, A, B)
+\end{align}
+
+% Defnition of stratum
+
+% Authorship traits $t$ are the features in the text that can suggest information of the author (human or AI). For example, frequency of em dashes are possibly a feature to distinguish human from AI writings. These traits are subject to the definition of writing backgrounds and styles $b$, but may also be contaminated through the generating process of a dataset $g$, in which it is an artifact that we care about in this paper.
+
+% Formally speaking, for a real authorship trait $t \in T$ where $T$ is the set of all possible authorship traits, it should satisfy that 
+
+% \begin{equation}
+%     \forall g \in G, b \in B, \Pr(t \mid g, b) & = \Pr(t \mid b) \\
+% \end{equation}
+
+% where $G$ and $B$ are the set of all possible data generation process and writing backgrounds, and $g$ and $b$ are an instance.
+
+% From the definition, we can immediately find the equivalent determinant of an artifact.
+% An authorship trait is an artifact if and only if 
+
+% \begin{equation}
+%     \exists g_1 \neq g_2 \in G, b \in B, \Pr(t \mid g_1, b) & = \Pr(t \mid g_2, b) \\
+% \end{equation}
+
+% In real cases, datasets are used in building AI writing detectors. 
+
+\section{Methodology}
+
+To evaluate the features embedded in the text, we adopt a sparse autoencoder (SAE) for extraction. A SAE is a neural network with (typically) one hidden layer that reconstructs its input while forcing most neurons in the hidden layer to stay inactive for a given input (sparsity). We used a pretrained SAE, GemmaScope-2 (2B) \cite{lieberum2024gemmascopeopensparse} as our feature extractor. Specifically, for every piece of text, we feed it to the model and extract the activations of the hidden layer as the estimated feature vector. We define $\hat{\mathcal{Z}} = \{\hat{Z}_1, \cdots, \hat{Z}_n\}$ as the estimated feature set where $\hat{Z}_i (i \in [1, n])$ is the $i$-th neuron, and $n$ is the size of the hidden layer.
+
+To estimate the authorship traits, we need to select features that are useful for authorship identification. Formally speaking, we define the \emph{feature skew} of a feature $\hat{Z}_i$ in a stratum $S_j$ as
+\begin{equation}
+    \kappa_{i, j} \triangleq \Pr(A \mid \hat{Z}_i, S_j) - \Pr(A \mid S_j) \\
+\end{equation}
+i.e., feature skew describes the difference in probability for $\hat{Z}_i$ inside a stratum with respect to the probability of $A$ being the author in $S_j$ overall. A larger feature skew indicates a useful feature in AI detection, which can be a ``good'' authorship trait. We use a threshold $\theta_{\text{skew}} = 0.25$ and select all estimated features with a skew not less than the threshold to be candidate artifacts.
+Formally speaking, authorship trait candidates $\hat{T}$ are
+\begin{equation}
+    \hat{\mathcal{T}} \triangleq \{\hat{Z}_i : \hat{Z}_i \in \hat{\mathcal{Z}}, |\kappa_{i, j_0}| \geq \theta_{\text{skew}}\} \\
+\end{equation}
+
+Where $j_0$ is the index of the stratum which has the highest non-zero activation rate on $\hat{Z}_i$.
+
+% We chose $\theta_{\text{skew}} = 0.25$ in our preliminary study.
+
+After obtaining a set of estimated authorship traits, we need to further evaluate its potential of being a artifact. A typical artifact appears unevenly across strata. Therefore, we define the concentration $c_i$ of an authorship trait $\hat{T}_i$ as
+
+\begin{equation}
+    c_i \triangleq \min_{C_i \in 2^{S}} \left\{ \left| C_i \triangleq \left\{ S_j : \sum_{j} \Pr(S_j \mid \hat{T}_i) \geq \theta_{\text{conc}} \right\} \right| \right\}
+\end{equation}
+
+This definition finds the minimal set of strata having the authorship trait $\hat{T}_i$ in which the total appearance ratio exceeds a certain threshold $\theta_{\text{conc}}$. In our preliminary study we chose $\theta_{\text{conc}} = 0.5$.
+
+We finally filter a set of candidate of artifact $\hat{C}$ by selecting those authorship traits that are one of the most concentrated among others. Formally speaking,
+
+\begin{equation}
+    \hat{C} \triangleq \{ \hat{T}_i : \hat{T}_i \in \hat{\mathcal{T}},  c_i \leq \text{quantile}(\{c_i : i \in |\hat{\mathcal{T}}|\}, q_{\text{conc}})\} \\
+\end{equation}
+
+Here $q_{\text{conc}}$ is the lower quantile. Our preliminary study used $q_{\text{conc}} = 0.5$, i.e., the median.
+
+\subsection{Datasets and evaluation}
+
+
+Table~\ref{tab:datasets} shows the datasets we plan to use. We will focus on datasets that are widely cited in literature for AI-generated text detection. The final collection may vary as our project develops, depending on data availability and the identification of other relevant datasets. We aim to identify features that distinguish AI-generated from human-written text within datasets or domains, but are absent or less generalizable to others. These will be candidate dataset-specific features that we hypothesize are generation artifacts arising from pipeline-induced factors. To identify these features, we use a SAE \cite{bricken2023monosemanticity,cunningham2023sparseautoencodershighlyinterpretable} (specifically, a JumpReLU SAE \cite{rajamanoharan2025jumping}), initialized from the pretrained Gemma Scope SAE and fine-tuned on features generated using the same encoder across the training documents of all our datasets.
+SAEs on text documents have been effective for disentangling latent factors in data, making them a useful tool for identifying candidate features.
+
+\subsection{Qualitative evaluation}
+\label{sec:qualitative}
+
+We complement our quantitative metrics with a qualitative analysis~\cite{oliveira2023developing} of candidate features. The numerical filtering identifies features whose activations differ between human-written and AI-generated texts, but it cannot say why they differ. Deciding between them requires reading the texts. The qualitative evaluation therefore turns our formal definition in Section~\ref{sec:definitions} into a criteria that a human or LLM can use to determine whether a feature should be labeled an artifact. 
+
+An SAE feature is a latent dimension that fires on some texts and note others. Annotators first identify the trait or property of the text that the feature appears to detect (e.g., lines at the start of a document) and then judge whether that trait is an artifact. However, one feature may fire on several traits, and several features may encode the same trait. For each feature, annotators see excerpts of human-written and AI-generated texts in which the feature is active, with the activating tokens marked, along with surrounding context. Annotators are asked to use the information provided in the prompt and examples to identify traits that are possible generation artifacts.
+
+
+\paragraph{Codebook.} As of round 3, for an equal-count mixture of candidate and non-candidate features, the annotator is shown a set of examples (10 AI, 10 human) with skew, SAE activation strength, the share of all activations corresponding to that stratum, dataset construction context\footnote{We show a short description of the dataset construction process to aid annotators in understanding whether a feature could be an artifact. For example, if lines seem to break at unexpected locations, this might be intuitively an artifact if the annotator knows the dataset was generated extracting the text from PDF documents.}, as well as the activating tokens and surrounding context, and is asked to label the feature shown in the examples as ``artifact'' or ``non-artifact''
+% (Table~\ref{tab:codebook})
+with explanations for their assignments. The primary criterion, following our definition, is \textit{whether the trait would have still occurred under any other given construction pipeline}. If not, the feature is coded as an ``artifact'' and is further evaluated for likely origins, influence on detector bias, and exploitability. 
+The feature is coded as a ``non-artifact'' when the answer is plausibly yes, as indicated by the label skew direction across datasets, and a lack of evidence in the dataset construction methods. 
+
+\begin{comment}
+\begin{table}[h]
+\centering
+\small
+\caption{Codebook for qualitative review of the LLM judge's decisions.}
+\label{tab:codebook}
+\begin{tabular}{p{0.2\linewidth} p{0.72\linewidth}}
+\toprule
+Code & Description \\
+\midrule
+Artifact & Arises from dataset construction rather than authorship (e.g., moderator notes, generation residue). \\
+\addlinespace
+Non-Artifact & Any feature does not come up from dataset construction, e.g., a plausible authorship difference, or a feature that is dependent on background information (e.g., vocabulary or grammar choices, writing topics, etc.). \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{comment}
+
+\paragraph{Bias control.} Three annotators label each feature independently to avoid bias. Afterwards, they calculate their inter-rater reliability, and debate points of disagreement where the annotation prompt is ambiguous or incorrect, paying particular attention to the justifications written independently. These discussions guided the revisions described in Section~\ref{sec:iterative}.
+
+
+\subsection{Iterative annotation process}
+\label{sec:iterative}
+
+After the number-based filtering described above, an LLM judge decides whether each remaining feature is a dataset generation artifact. Before handing that judgment to a model, we wanted to know whether we, the people who wrote the definition, could apply it consistently ourselves. If three people reading the same evidence cannot agree on what counts as an artifact, there is little reason to expect a judge to agree with any of us, and no way to tell whether its mistakes are its own or the prompt's.
+
+We therefore develop our annotation guidelines through iterative refinement, following \citet{hahn-etal-2012-iterative}. In each iteration, the human annotators independently label a newly drawn set of features using the current guidelines. We then analyze the disagreements and revise the guidelines to resolve the ambiguities behind them, repeating the process until inter-annotator agreement is satisfactory, that is, until it reaches the levels conventionally required to draw conclusions from coded data ($\alpha \geq 0.667$ for tentative conclusions and $\alpha \geq 0.8$ for reliable ones~\cite{krippendorff2018content}). At that point we freeze the guidelines and give the same instructions, verbatim, to an LLM-based judge, following the human--LLM annotation methodology discussed by \citet{tornberg2024best} and \citet{huidrom-belz-2025-ask}. Because every round draws new features and its prompt is fixed before annotation starts, none of a round's features shaped the prompt they are labelled with. The features of the round in which we converge therefore already form a held-out set for the final prompt, and we measure human--LLM agreement on them to assess how reliable the automated judgments are.
+
+Each round is a standalone annotation page that shows one feature at a time, with its human and AI snippets and the tokens where the feature fires marked, and asks for a label (\emph{artifact} or \emph{not an artifact}) together with a one- or two-sentence reason; the page text is exactly the prompt the LLM judge receives. In each round, three of the authors independently labelled the same 25 features, drawn at random with a fixed seed and balanced between features that do and do not pass our numeric artifact tests. We measure reliability with Krippendorff's $\alpha$ for nominal labels~\cite{hayes2007answering}, with a 95\% bootstrap confidence interval over features. We prefer $\alpha$ to raw percentage agreement because most features are not artifacts: annotators who lean towards ``not an artifact'' agree often by chance alone, and $\alpha$ corrects for this. Table~\ref{tab:agreement} (Section~\ref{sec:prelim}) reports the agreement in each round. Appendix~\ref{app:iterative} describes each round in detail, what we learned from it and how we revised the guidelines, and Appendix~\ref{app:prompts} reproduces the prompts.
+
+
+
+
+\section{Preliminary Results \& Analysis}
+\label{sec:prelim}
+
+\paragraph{Annotator agreement.}
+Table~\ref{tab:agreement} reports Krippendorff's $\alpha$ for the three annotation rounds described in Section~\ref{sec:iterative}, in which three of the authors labeled the same 25 features. Agreement did not reach consensus after three rounds ($\alpha = -0.08$, $0.17$ and $0.21$), which warrants further iteration. Because each round used different features, these changes reflect both the interface revisions and difficulty variance. Initial disagreements during the annotation process centered around mixed patterns in the feature examples, and ambiguous traits that could reflect both authorship and generation process. 
+
+Agreement in round 1 was at chance level ($\alpha = -0.08$): without knowing where a snippet came from, annotators applied three different implicit notions of an artifact (a visible difference between the human and AI snippets, leftover formatting, or recurring AI style), and the feature's generated description anchored their reading. Round 2 added each snippet's dataset and generation process and defined artifacts by their origin. Two annotators then converged ($\alpha = 0.58$), while the third read an artifact as requiring a visible separation of the classes and labelled every feature as not an artifact, which kept the overall $\alpha$ at 0.17. Appendix~\ref{app:iterative} describes each round in detail.
+
+
+\begin{table}[t]
+\centering
+\caption{Inter-annotator reliability per annotation round. Three annotators (A1--A3) labelled the same 25 features in each round. $\alpha$: Krippendorff's alpha (nominal) with a 95\% bootstrap CI over features (2,000 resamples). Agreement: share of features on which every annotator in the group gives the same label.}
+\label{tab:agreement}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Round & & All three & A1--A2 & A1--A3 & A2--A3 \\
+\midrule
+1 & $\alpha$ & $-0.08$ & $-0.17$ & $-0.20$ & $0.08$ \\
+ & 95\% CI & [$-0.25$, $0.09$] & [$-0.48$, $0.16$] & [$-0.36$, $-0.09$] & [$-0.31$, $0.49$] \\
+ & Agreement & 40\% & 52\% & 64\% & 64\% \\
+\midrule
+2 & $\alpha$ & $0.17$ & $0.58$ & $-0.17$ & $-0.26$ \\
+ & 95\% CI & [$-0.01$, $0.32$] & [$0.21$, $0.87$] & [$-0.32$, $-0.07$] & [$-0.44$, $-0.14$] \\
+ & Agreement & 52\% & 80\% & 68\% & 56\% \\
+\midrule
+3 & $\alpha$ & $0.21$ & $0.36$ & $0.20$ & $0.05$ \\
+ & 95\% CI & [$-0.06$, $0.45$] & [$-0.03$, $0.69$] & [$-0.18$, $0.53$] & [$-0.34$, $0.42$] \\
+ & Agreement & 40\% & 68\% & 60\% & 52\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\paragraph{Annotator reasoning.}
+Annotators' written justifications revealed difficulties that motivated changes to the task prompt between rounds. In round 2, for instance, activation strength was not comparable across features; a low activation for one feature could be a high activation for another, which was resolved in round 3 by normalization. Additionally, the initial rule that a feature without a common pattern is not an artifact was applied inconsistently to features with mixed patterns, such as line breaks in AI-written examples (i.e., Fig.~\ref{fig:ambiguous-example} in Appendix~\ref{app:examples}) and unrelated words in human-written examples. Round 3 added a explicit rule for mixed patterns. Some traits also resembled AI-generation residues, e.g., whitespaces and unconventional punctuation. Finally, some of the hardest cases involved genre and domain: letter openings (e.g., ``Dear\ldots'') and jargon or domain-specific conventions (e.g., ``this paper examines\ldots'') are skewed within particular datasets, but whether they are artifacts depends on how each dataset sampled its texts, which annotators could only partly infer from the generation descriptions.
+
+
+
+
+\paragraph{Examples of artifacts.}
+Even in this small sample, annotators repeatedly identified features traceable to specific generation steps. The clearest cases of artifacts were obviously not reflections of authorship: for example, generation prompts left at the start of AI texts in M4 and MGTBench (e.g., Fig.~\ref{fig:artifact-example} in Appendix~\ref{app:examples}), chatbot preambles in DetectRL, and whitespace patterns introduced by scraping or preprocessing. Several features were also skewed in more than one dataset (e.g., blank lines at the top of the example), suggesting that some artifacts may arise from common generation pipeline choices rather than from a single dataset.
+
+
+
+
+
+
+
+
+
+\section{Next Steps}
+
+The round 3 human labels will serve as the reference for validating an LLM judge. We will run the judge on the same 25 features with the round 3 task prompt and measure its agreement with the human annotators. If the judge reaches comparable agreement, we will apply it to all the candidate features to estimate the artifact prevalence across datasets. If not, we will either (1) find another LLM that achieves higher IRR, or (2) revisit our annotation prompts to remove ambiguities and disagreements and re-iterate on a new round of annotation and debate until convergence at the human--human and human--AI levels.
+
+
+
+\clearpage
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{thebibliography}
+
+\newpage
+
+\appendix
+
+\begin{table}[htbp]
+\centering
+\caption{Datasets used, with the number of strata and the documents per split after capping each class at 4{,}500 per stratum.}
+\label{tab:datasets}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & \# strata & Train & Val & Test & Total \\
+\midrule
+MAGE \citep{liMAGEMachinegeneratedText2024}                            & 10 & 42,701 & 21,350 & 21,350 & 85,401 \\
+GPABenchmark                                                           & 9  & 40,047 & 20,022 & 20,024 & 80,093 \\
+COLING M4GT \citep{wang2024m4gtbenchevaluationbenchmarkblackbox}       & 6  & 26,004 & 13,002 & 13,002 & 52,008 \\
+RAID \citep{duganRAIDSharedBenchmark2024}                              & 8  & 24,632 & 12,311 & 12,316 & 49,259 \\
+DetectRL \citep{wuDetectRLBenchmarkingLLMGenerated2024}                & 4  & 14,487 & 7,242  & 7,244  & 28,973 \\
+M4 \citep{wang-etal-2024-m4}                                           & 4  & 14,045 & 7,023  & 7,022  & 28,090 \\
+HC3 \citep{guo-etal-2023-hc3}                                          & 5  & 13,068 & 6,535  & 6,533  & 26,136 \\
+MGTBench \citep{mgtbench}                                              & 3  & 8,248  & 4,123  & 4,124  & 16,495 \\
+HART \citep{bao2025decouplingcontentexpressiontwodimensional}          & 4  & 8,000  & 3,998  & 4,000  & 15,998 \\
+SeqXGPT \citep{wang2023seqxgpt}                                        & 3  & 5,611  & 2,804  & 2,805  & 11,220 \\
+Ghostbuster \citep{vermaGhostbusterDetectingText2023}                  & 3  & 4,997  & 2,499  & 2,498  & 9,994 \\
+CHEAT \citep{yu2024cheatlargescaledatasetdetecting}                    & 1  & 4,500  & 2,250  & 2,250  & 9,000 \\
+GPT-2 Output \citep{solaiman2019releasestrategiessocialimpacts}        & 1  & 4,500  & 2,249  & 2,250  & 8,999 \\
+HC3 Plus                                                               & 1  & 4,498  & 2,250  & 2,249  & 8,997 \\
+OUTFOX \citep{koikeOUTFOXLLMgeneratedEssay2023}                        & 1  & 4,496  & 2,248  & 2,248  & 8,992 \\
+TuringBench \citep{uchendu2021turingbenchbenchmarkenvironmentturing}   & 1  & 3,715  & 1,859  & 1,857  & 7,431 \\
+PAN24                                                                  & 1  & 2,794  & 1,396  & 1,397  & 5,587 \\
+Beemo \citep{artemova2024beemo}                                        & 5  & 2,183  & 1,097  & 1,091  & 4,371 \\
+\midrule
+Total                                                                  & 70 & 228,526 & 114,258 & 114,260 & 457,044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Iterative annotation: round-by-round details}
+\label{app:iterative}
+
+This appendix details the annotation rounds summarized in Section~\ref{sec:iterative} and Table~\ref{tab:agreement}: the setup, and for each round what annotators saw, what we learned from the disagreements, and how we revised the guidelines (Figure~\ref{fig:iterative}).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  rnd/.style={draw, rounded corners=3pt, align=left, text width=3.15cm, minimum height=2.75cm, inner sep=5pt, anchor=north},
+  judge/.style={draw, rounded corners=3pt, align=center, text width=2.1cm, minimum height=2.75cm, inner sep=5pt, anchor=north, fill=black!6},
+  lesson/.style={align=left, text width=3.3cm, font=\scriptsize, anchor=north, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick},
+]
+\node[rnd] (r1) at (0,0) {\textbf{Round 1}\\[3pt] feature's generated description\\ 5 + 5 strongest snippets\\ strongest token marked\\ no dataset information\\[5pt] $\alpha = -0.08$};
+\node[rnd] (r2) at (4.75,0) {\textbf{Round 2}\\[3pt] 10 + 10 strongest snippets\\ dataset, activation, skew\\ how each dataset was built\\ origin-based definition\\[5pt] $\alpha = 0.17$};
+\node[rnd] (r3) at (9.5,0) {\textbf{Round 3}\\[3pt] 10 + 10 random snippets\\ stratum skew and share\\ normalized activation\\ one-line generation processes\\[5pt] $\alpha = 0.21$};
+\node[judge] (j) at (13.75,0) {\textbf{Converged prompt}\\[6pt] passed verbatim\\ to the LLM judge};
+\draw[arr] (r1.east) -- (r2.west);
+\draw[arr] (r2.east) -- (r3.west);
+\draw[arr, dashed] (r3.east) -- node[above, font=\scriptsize, align=center] {once\\ $\alpha$ converges} (j.west);
+\node[lesson] (l1) at (2.375,-3.05) {\textbf{Debrief 1.} We were answering different questions. $\rightarrow$ Define artifacts by origin; show where each snippet comes from and how its dataset was built; drop the feature's generated description.};
+\node[lesson] (l2) at (7.125,-3.05) {\textbf{Debrief 2.} Mixed features, unreadable numbers, dataset-level skew. $\rightarrow$ Mixed-trend rule; per-stratum statistics; normalized activations; random snippets.};
+\draw[densely dotted] (2.375,-1.375) -- (l1.north);
+\draw[densely dotted] (7.125,-1.375) -- (l2.north);
+\end{tikzpicture}
+\caption{The iterative annotation process. In every round, three annotators label the same 25 features independently on a standalone web page, we compute Krippendorff's $\alpha$, discuss every disagreement, and revise the instructions and the evidence shown. The page text is exactly the prompt the LLM judge receives.}
+\label{fig:iterative}
+\end{figure*}
+
+\paragraph{Setup.} Each round is a self-contained web page, a single HTML file with the items embedded, so annotators could work offline, at their own pace, and without seeing each other's answers. The page shows the instructions and then one feature at a time: its human snippets in one column and its AI snippets in the other, with the tokens where the feature fires wrapped in \texttt{<{}<} and \texttt{>{}>}. For every feature the annotator chooses \emph{artifact} or \emph{not an artifact}, and must write a one- or two-sentence reason before the item counts as answered. Answers are exported as JSON stamped with a hash of the items and the prompt, so labels from different versions of a round cannot be mixed up. Crucially, the text on the page is exactly the prompt the LLM judge receives for that item, so humans and judge always see identical evidence.
+
+In each round we drew 50 features at random with a fixed seed, split equally between features that pass our numeric artifact tests and replicate on held-out test documents and features that do not. The two groups alternate, so any prefix of the list keeps the balance, and three of the authors independently labelled the first 25. We measure reliability with Krippendorff's $\alpha$ for nominal labels~\cite{hayes2007answering}, with a 95\% bootstrap confidence interval over features (2,000 resamples). We prefer $\alpha$ to raw percentage agreement because most features are not artifacts: annotators who lean towards ``not an artifact'' agree often by chance alone, and $\alpha$ corrects for this. Table~\ref{tab:agreement} in Section~\ref{sec:prelim} summarizes the rounds.
+
+\paragraph{Round 1: starting from the generated description.} Our first design was deliberately lean. Each feature came with its generated description, a one-line summary of what the feature responds to, written by an LLM in the automatic interpretation step of DetectorScope, and with the five human and five AI snippets where it fired most strongly (three from the dataset and domain where it is most frequent, two from other datasets), with only the strongest token marked. The instructions defined an artifact in a single sentence, as a feature present not because the writer is AI or human ``but rather because the dataset has been generated following a specific procedure''. Annotators saw no dataset names, no activation strengths, and nothing about how any dataset had been built.
+
+The result was sobering: $\alpha = -0.08$ (95\% CI $[-0.25, 0.09]$), no better than chance. We were unanimous on only 10 of the 25 features, and the best pair of annotators reached an $\alpha$ of just 0.08. Reading our reasons side by side in the debrief, we realized that we had not really been disagreeing about the features; we had been answering three different questions. One of us labelled a feature an artifact only when the human and AI snippets looked different (``I don't see a difference between AI and human cases'' was the reason given for 17 of the 25 features). Another treated leftover formatting, such as Markdown emphasis or line breaks inside the marked span, as an artifact to be cleaned regardless of which side it appeared on, and anything topical as content. The third flagged recurring habits of the AI side, such as capitalized titles, misplaced ellipses or unusual commas, which under our definition are authorship traits: exactly the kind of signal a detector \emph{should} learn. Two further problems compounded the confusion. The feature's generated description anchored us; in one case an annotator noticed that the snippets suggested an artifact the generated description did not mention, and chose to follow the description anyway. And the question that actually decides the label, whether the trait would still appear if human and AI text went through the same pipeline, could not be answered from what we were shown, because nothing told us where a snippet came from or how its dataset had been made.
+
+\paragraph{Round 2: showing where the text comes from.} The second round changed both how we defined an artifact and what annotators could see. We removed the feature's generated description, so that each annotator formed their own reading of the snippets instead of checking someone else's. We stated the definition in terms of origin: an artifact is a feature whose presence depends on the pipeline used to generate the dataset, with web scraping, summarize-then-write prompting and OCR as examples. The page described how each dataset shown had been generated, compiled only from the dataset's own paper and official dataset card, and every snippet now carried its dataset and two numbers. The first is the \emph{activation strength} of the feature $\hat{Z}_i$ in the snippet's text $X$, its strongest activation over the text's tokens,
+\begin{equation}
+a_i(X) = \max_{k} \, \hat{Z}_i^{(k)}(X),
+\label{eq:act}
+\end{equation}
+where $\hat{Z}_i^{(k)}(X) \geq 0$ is the activation of $\hat{Z}_i$ on the $k$-th token of $X$, and we say that $\hat{Z}_i$ \emph{fires} in $X$ when $a_i(X) > 0$. We showed it because SAE features also fire weakly on unrelated text, and a pattern carried only by weak activations deserves less trust than one that recurs at high strength. The second number is the feature skew $\kappa_i$ defined above, computed over the snippet's whole dataset rather than over a single stratum. Because it subtracts the base rate, it says how much more often (positive) or less often (negative) the feature fires on AI text than the dataset's mix of AI and human texts would predict, with 0 meaning no association. This tells annotators which side of a dataset a pattern belongs to, which is exactly what matters when, for example, only the human side of a dataset was scraped from the web. We doubled the evidence to ten snippets per class (five from the feature's dominant dataset and domain, five from elsewhere), widened the context, and marked every token where the feature fires instead of only the strongest. Two rules addressed the cases we had argued about most: if the marked spans share no pattern, there is no feature and therefore no artifact; and strong activations on a shared pattern outweigh weak, possibly spurious ones. Finally, we restricted the pool to features that actually separate the classes inside their dominant dataset and domain (at least 20 firing validation texts there and $|\kappa_i| \geq \theta_{\text{skew}}$ in that stratum, i.e., the estimated authorship traits $\hat{T}$ defined above), since those are the features the judge will eventually have to classify. Appendix~\ref{app:prompts} reproduces the prompts of all three rounds.
+
+Agreement improved, but unevenly: $\alpha = 0.17$ ($[-0.01, 0.32]$), with 13 of 25 features unanimous and mean pairwise agreement up from 60\% to 68\%. Behind that number were two very different stories. Two annotators converged strongly, with $\alpha = 0.58$ and 80\% raw agreement between them (Table~\ref{tab:agreement}): both now labelled as artifacts the features that fire on runs of empty lines, on a blank line at the very start of a text, and on leaked prompt words such as ``Question'' and ``Write''. The third labelled all 25 features as not artifacts, most often because a feature did not seem to separate AI from human text, or because its marked patterns were not consistent with one another. Their raw agreement with the other two annotators was 68\% and 56\%, yet both pairwise $\alpha$ values were negative ($-0.17$ and $-0.26$): with every feature given the same label, that agreement is no better than chance. With an interval that still includes zero, we read round 2 as a direction rather than a result, and the debrief focused on why one reading of the instructions had diverged so completely. Four lessons came out of it.
+First, separating the classes is not the same as originating in the pipeline. Our wording introduced artifacts as a subset of the features that indicate whether a text is AI or human, which invites the reading that a feature must visibly separate the classes in the snippets to count. Yet separation is precisely what our numeric tests already measure; what we need from annotators is a judgment about where the trait comes from.
+Second, features are often mixed: a single SAE feature may fire on runs of newlines in some snippets and on ordinary words in others, and we had no rule for the case where only one of several patterns is an artifact.
+Third, the numbers were hard to use. Raw activation strengths have no natural scale, so annotators had to guess what counted as strong (one set of reasons refers to ``low'', ``moderate'' and ``stronger than average'' activations with no reference point), and dataset-level skew blurs datasets such as M4 or RAID that span many domains; one annotator asked directly to know ``what \% of examples have that feature in each dataset''.
+Fourth, showing only the strongest activations can make a feature look cleaner and more extreme than it usually is.
+
+\paragraph{Round 3: making the evidence interpretable.} The third round responds to each of these lessons. A new rule settles mixed features: if the spans show different trends and at least one of them looks like a generation artifact, the feature is an artifact, since a feature that partly encodes an artifact is still a shortcut a detector can exploit. Statistics are now reported per stratum $S_j$, a dataset and domain shown as \texttt{Dataset/domain}, rather than per dataset, which also puts the separation in the numbers so that annotators no longer have to infer it from twenty snippets. A dataset often combines domains with different human sources and generation pipelines, and an artifact usually lives in only one of them, so a skew computed over the whole dataset can dilute it or even cancel it out. Each snippet therefore shows the feature skew $\kappa_i$ of its own stratum $S_j$, exactly as defined above, together with the \emph{stratum share} $\Pr(S_j \mid \hat{Z}_i)$, the fraction of the texts in which $\hat{Z}_i$ fires that belong to $S_j$ (the quantity that the concentration $c_i$ accumulates over strata), both shown as percentages. The share answers a question the skew cannot: whether this stratum is where the feature mostly lives, or a place where it fires only occasionally. A high share in a single stratum is the signature of a dataset-specific pattern. A stratum with a low share, by contrast, contributes few firing documents, so its skew rests on little data and its snippets may be stray activations; the instructions therefore ask annotators to give such strata less weight. Finally, activations are put on a common scale. The raw value $a_i(X)$ has no fixed scale across features, so on its own it says little about whether an activation is strong for that feature. Writing $\mathcal{F}_i$ for the set of validation texts in which $\hat{Z}_i$ fires, each snippet's activation is therefore standardized against the feature's activations on all of them,
+\begin{equation}
+\tilde{a}_i(X) = \frac{a_i(X) - \mu_i}{\sigma_i}, \qquad \mu_i = \frac{1}{|\mathcal{F}_i|} \sum_{X' \in \mathcal{F}_i} a_i(X'),
+\label{eq:act-z}
+\end{equation}
+where $\sigma_i$ is the standard deviation of $a_i(X')$ over $X' \in \mathcal{F}_i$. A value of $\tilde{a}_i(X) = +2$ thus reads as two standard deviations stronger than the feature typically fires, and negative values mark weaker than usual activations. Snippets are drawn at random among the feature's firing documents (still five inside and five outside its dominant stratum per class) instead of being its strongest activations, so the evidence shows how the feature typically behaves. Each snippet is cut to the 20 tokens on either side of its strongest activation, with every active token still marked and an explicit instruction to read the surrounding context. Because a single feature's snippets typically came from six or seven datasets, each with a paragraph-long description, we condensed every dataset's generation process to one line that covers its human sources, generators, prompting, decoding and post-processing, and states what its paper leaves unreported. A last rule admits that no rule set anticipates every case: when a rule does not quite apply, annotators use their best judgment. Round 3 also uses a fresh, independently drawn set of features, so that its agreement measures the prompt rather than our memory of the round-2 features.
+
+Round 3 reaches $\alpha = 0.21$ ($[-0.06, 0.45]$, Table~\ref{tab:agreement}). Beyond our own agreement, the process matters for the judge in a more direct way. Every refinement we made, from the origin-based definition to the stratum statistics and the condensed generation processes, is information we discovered we needed in order to decide, and the converged prompt passes all of it to the LLM judge verbatim.
+
+\section{Annotation examples}
+\label{app:examples}
+
+This appendix shows two items as annotators saw them on the annotation pages (Section~\ref{sec:iterative}): a feature on which annotators disagreed in round 2 (Figure~\ref{fig:ambiguous-example}) and a clear artifact from round 3 (Figure~\ref{fig:artifact-example}).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/ambiguous_example.png}
+    \caption{An ambiguous feature in round 2 characterized by line breaks, which was labeled as ``Artifact'' by some annotators and ``Not an artifact'' by others.}
+    \label{fig:ambiguous-example}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/artifact_example.png}
+    \caption{An artifact in round 3, characterized by a leftover generation prompt in the AI-written examples (``Write a long abstract of a scientific paper from arXiv.org\dots'').}
+    \label{fig:artifact-example}
+\end{figure}
+
+\FloatBarrier
+\section{Annotation prompts}
+\label{app:prompts}
+
+This appendix reproduces the instructions of each annotation round (Section~\ref{sec:iterative}). Annotators read them on the annotation page, and the LLM judge receives the same text as its user message, with an additional system message that only fixes the format of the answer. Placeholders are filled per feature: \texttt{[DESCRIPTION]} with the feature's generated description (round 1 only), \texttt{[EXAMPLE i]} with a snippet, the values in each example header with that snippet's statistics, and \texttt{[\{[NAME] : [PROCESS]\}]} with the generation process of every dataset shown (rounds 2 and 3). Repeated example blocks are abbreviated with ``\texttt{...}''.
+
+\subsection{Round 1}
+\label{app:prompt-round1}
+\begin{lstlisting}[style=prompt]
+# Task
+You will be shown a description of a feature present on a dataset of texts that are either written by AI or a human.
+However, some of those features are not real authorship features, i.e., features present in the text because the writer is AI or human, but rather because the dataset has been generated following a specific procedure (which we call an artifact).
+
+Your job is to inspect the description of the feature and consider the 5 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, the span that you have to pay attention to is present in between double angle brackets '<<' and '>>'.
+
+Description: [DESCRIPTION]
+
+Human example 1:
+```
+[EXAMPLE 1]
+```
+
+Human example 2:
+```
+[EXAMPLE 2]
+```
+
+...
+
+AI example 5:
+```
+[EXAMPLE 5]
+```
+\end{lstlisting}
+
+\subsection{Round 2}
+\label{app:prompt-round2}
+\begin{lstlisting}[style=prompt]
+# Task
+You will be shown a set of examples of a feature present on a dataset of texts that are either written by AI or a human.
+This feature was identified by a sparse autoencoder, which is a model that has learned to identify shared patterns in text.
+Some of the features might be features that can be indicators of whether a text is AI or human, but among those, some might be "generation artifacts".
+
+A generation artifact is defined as a feature that is conditionally dependent on the generation process of a dataset, i.e., for a feature $f$.
+If the presence of such feature in a text depends on what was the pipeline used to generate that dataset (e.g. web scraping, summarize-then-write, OCR...).
+
+Your job is to inspect the feature and consider the 10 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, the span that you have to pay attention to is present in between double angle brackets '<<' and '>>'.
+
+Rules:
+- If no trend or commonality can be identified in the spans, then there is no feature, so it's not an artifact.
+- Consider the activation strength when making a decision. Stronger activations for a shared pattern might outweigh unrelated, minimal activations that could be spurious feature activations.
+- These texts might come from the same or different datasets. You might consider the information on the generation of each dataset to help determine whether some feature could be an artifact.
+- The skew of a feature in a dataset is defined as $\mathrm{skew} = P(\mathrm{AI} \mid \mathrm{feature},\ \mathrm{dataset}) - P(\mathrm{AI} \mid \mathrm{dataset})$
+
+Dataset names and generation processes: [{[NAME] : [PROCESS]}]
+
+Human example 1 (activation strength=XX.XX, dataset=Dataset_name_1, skew in the dataset=XX.XX):
+```
+[EXAMPLE 1]
+```
+
+Human example 2 (activation strength=XX.XX, dataset=Dataset_name_2, skew in the dataset=XX.XX):
+```
+[EXAMPLE 2]
+```
+
+...
+
+AI example 10 (activation strength=XX.XX, dataset=Dataset_name_10, skew in the dataset=XX.XX):
+```
+[EXAMPLE 10]
+```
+\end{lstlisting}
+
+\subsection{Round 3}
+\label{app:prompt-round3}
+\begin{lstlisting}[style=prompt]
+# Task
+You will be shown a set of examples of a feature present in a corpus of texts that are either written by AI or a human.
+This feature was identified by a sparse autoencoder, which is a model that has learned to identify shared patterns in text.
+Some of the features might be features that can be indicators of whether a text is AI or human, but among those, some might be "generation artifacts".
+
+A generation artifact is defined as a feature that is conditionally dependent on the generation process of a dataset, i.e., for a feature $f$.
+If the presence of such feature in a text depends on what was the pipeline used to generate that dataset (e.g. web scraping, summarize-then-write, OCR...).
+
+Your job is to inspect the feature and consider the 10 human examples and AI examples shown below to determine whether the feature is a dataset generation artifact or not. In the examples, every token where the feature is active is wrapped in double angle brackets '<<' and '>>'. You should also consider the surrounding context of the activated tokens.
+
+Rules:
+- If no trends can be identified in the spans, then there is no feature, so it's not an artifact.
+- If there are different trends in the spans, and at least one of them appears to be a dataset generation artifact, choose "artifact".
+- Consider the activation strength when making a decision. Stronger activations for a shared pattern might outweigh unrelated, minimal activations that could be spurious feature activations.
+- Stratums are part of a dataset, shown as `Dataset_name/Stratum_name`.
+- These texts might come from the same or different datasets. You might consider the information on the generation of each dataset to help determine whether some feature could be an artifact.
+- The skew of a feature in a stratum is defined as $\mathrm{skew} = P(\mathrm{AI} \mid \mathrm{feature},\ \mathrm{stratum}) - P(\mathrm{AI} \mid \mathrm{stratum})$
+- The stratum share of a feature in a stratum is defined as $\mathrm{share} = P(\mathrm{stratum} \mid \mathrm{feature})$, the share of the documents of the corpus where the feature is active that belong to that stratum. The sparse autoencoder might be noisy, so if a stratum is minimally represented for this feature (a low stratum share), its examples carry less weight in your decision. Both are shown as percentages.
+- The activations of the feature are normalized to mean 0 and standard deviation 1 (over the strongest activation of the feature in each document of the corpus where it is active). The activation strength of an example is the strongest normalized activation of the feature in that text, that is, how many standard deviations it lies above (+) or below (-) the mean.
+- Some rules might not exactly apply. Use your best judgment to make a decision.
+
+Dataset names and generation processes: [{[NAME] : [PROCESS]}]
+
+Human example 1 (activation strength=+X.XX, dataset=Dataset_name_1/Stratum_name_1, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 1]
+```
+
+Human example 2 (activation strength=+X.XX, dataset=Dataset_name_2/Stratum_name_2, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 2]
+```
+
+...
+
+AI example 10 (activation strength=+X.XX, dataset=Dataset_name_10/Stratum_name_10, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 10]
+```
+\end{lstlisting}
+
+
+\end{document}
+\endinput

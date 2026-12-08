@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "07797d86d1",
+ "annotator": "ZJ",
+ "labels": {
+  "i01": {
+   "label": "artifact",
+   "reason": "Multiple new lines."
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "Multiple new lines."
+  },
+  "i03": {
+   "label": "artifact",
+   "reason": "Definite artefact where MAGE/cmv contains a fixed form of texts."
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "Mostly the word \"name\"."
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "AI-written texts share a same pattern here, but they are all from M4/arxiv. I suppose the comparison is not fair?"
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "Multiple new lines, but this appears in multiple datasets."
+  },
+  "i07": {
+   "label": "not_artifact",
+   "reason": "Cannot see a difference."
+  },
+  "i08": {
+   "label": "artifact",
+   "reason": "The AI examples look like prompts."
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "AI samples look like prompts."
+  },
+  "i10": {
+   "label": "not_artifact",
+   "reason": "Shattered words. No obvious pattern seen here."
+  },
+  "i11": {
+   "label": "not_artifact",
+   "reason": "Common whitespaces. No obvious patterns."
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "No obvious pattern."
+  },
+  "i13": {
+   "label": "artifact",
+   "reason": "Purely about \"papers\"."
+  },
+  "i14": {
+   "label": "not_artifact",
+   "reason": "Nothing specific."
+  },
+  "i15": {
+   "label": "not_artifact",
+   "reason": "Long whitespaces, but they may be genuine."
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "Conjunctive and other abstract words, but no weird pattern noticed."
+  },
+  "i17": {
+   "label": "artifact",
+   "reason": "AI texts are only focusing on new lines."
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "No specific pattern here."
+  },
+  "i19": {
+   "label": "not_artifact",
+   "reason": "URL? But nothing seems wrong."
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "Common multiple new lines."
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "AI texts only focus on new lines."
+  },
+  "i22": {
+   "label": "artifact",
+   "reason": "A new line. Although unsure why it can be a feature."
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "Formatting characters are fine."
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "Nothing specific."
+  },
+  "i25": {
+   "label": "artifact",
+   "reason": "Some AI text focus on new lines."
+  }
+ }
+}

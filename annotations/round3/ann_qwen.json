@@ -1,0 +1,907 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "07797d86d1",
+ "annotator": "qwen3.8-27b-medium",
+ "labels": {
+  "i01": {
+   "label": "artifact",
+   "reason": "The dominant activation pattern (newlines in M4/wikihow, the highest-represented stratum at 23.4%) reflects a systematic formatting difference caused by the data pipeline—human WikiHow texts retain original multi-line formatting while AI texts have bullet points removed—making it a generation artifact rather than a linguistic feature.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant activation pattern (newlines in M4/wikihow, the highest-represented stratum at 23.4%) reflects a systematic formatting difference caused by the data pipeline—human WikiHow texts retain original multi-line formatting while AI texts have bullet points removed—making it a generation artifact rather than a linguistic feature.",
+    "The dominant feature activation is on newline/whitespace tokens, which are a direct byproduct of the minimal cleaning process applied to WikiHow data (explicitly documented as \"extra newlines\" in the M4 dataset description) and the prompt format used for AI generation, making the feature conditionally dependent on the dataset generation pipeline.",
+    "The dominant activation pattern is extra newline/whitespace tokens at the start of text segments, which the M4 dataset documentation explicitly identifies as a data cleaning issue (\"extra newlines\" only minimally cleaned), making their presence dependent on the dataset's collection and processing pipeline.",
+    "The dominant activation pattern is newlines concentrated in M4/wikihow (23.4% stratum share), which are a direct structural consequence of the web-scraping and \"minimal cleaning\" data pipeline rather than a natural linguistic feature of the writing.",
+    "The dominant pattern is newline/empty token activations in M4/wikihow (23.4% stratum share), which the dataset description explicitly attributes to \"extra newlines\" from web scraping that were only minimally cleaned, making the feature's presence dependent on the data collection pipeline."
+   ]
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "The feature predominantly activates on leading newlines before titles/headings, a well-known byproduct of web scraping and HTML-to-text extraction pipelines that is not a natural writing convention but rather a structural artifact of how the documents were collected and processed.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature predominantly activates on leading newlines before titles/headings, a well-known byproduct of web scraping and HTML-to-text extraction pipelines that is not a natural writing convention but rather a structural artifact of how the documents were collected and processed.",
+    "The dominant strong-activation pattern (+0.84) across both human and AI examples is leading newlines at the start of a text, particularly in M4/wikihow (17.4% stratum share). The M4 dataset documentation explicitly mentions \"extra newlines\" as a known issue from minimal cleaning of scraped sources, indicating these newlines are a remnant of the web-scraping/extraction pipeline rather than a content-level linguistic feature. The same pattern appears in AI texts from the same stratum because the generation pipeline inherited the human text's formatting, making it conditionally dependent on the dataset generation process.",
+    "The dominant pattern is leading `\\n\\n` whitespace, which is a formatting artifact of the dataset construction pipeline (web scraping for human WikiHow texts preserving page structure, and prompting/formatting for AI texts), making it conditionally dependent on the generation process.",
+    "The dominant feature is blank lines/newlines whose specific count and pattern depend on the text extraction/cleaning pipeline (M4's \"extra newlines\" from web scraping for human texts, and format-mimicking generation for AI texts), making it a dataset generation artifact rather than a meaningful linguistic feature.",
+    "The dominant activated pattern is newline characters at text segment boundaries, which are a direct byproduct of the web-scraping and minimal-cleaning pipeline (explicitly noted in the M4 dataset description as \"extra newlines\"), not a natural text feature."
+   ]
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "The feature detects a semantic pattern of words related to sending/conveying messages (message, sent, send, warning, trigger, flag), which is natural vocabulary in both human and AI text and is not conditioned on any particular dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature detects a semantic pattern of words related to sending/conveying messages (message, sent, send, warning, trigger, flag), which is natural vocabulary in both human and AI text and is not conditioned on any particular dataset generation pipeline.",
+    "The feature activates on a diverse set of communication/conveyance vocabulary (message, sent, send, warning, trigger, flag) across varied genres and contexts in both human and AI texts, showing no dependence on any specific dataset generation pipeline; the repeated MAGE/cmv template is a data duplication issue, not a generation-process artifact.",
+    "The feature activates on common English words in the semantic field of messaging/sending (sent, message, send, warning, trigger, flag) that appear naturally across diverse text types and datasets, with no evidence of dependence on any specific generation pipeline.",
+    "The feature captures a general semantic cluster of communication/signal-related words (\"message,\" \"sent,\" \"warning,\" \"trigger\") that appear naturally in diverse contexts across both human and AI texts, with no dependence on any specific dataset generation pipeline.",
+    "The feature activates on a semantic cluster of words related to communication/signaling (\"sent,\" \"send,\" \"sends,\" \"message,\" \"messages,\" \"warning,\" \"trigger,\" \"flag\"), which are common English vocabulary appearing naturally across diverse text types. There is no pattern tying these activations to any specific dataset generation pipeline (e.g., OCR, scraping, summarization), so this is a natural linguistic feature, not a generation artifact."
+   ]
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "The feature primarily captures the common word \"name/Name\" with context-dependent strength, appearing in both human and AI texts across various datasets; the minor bracketed-placeholder pattern appears in both classes, and the overall activation pattern reflects general linguistic usage rather than a specific generation pipeline dependency.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature primarily captures the common word \"name/Name\" with context-dependent strength, appearing in both human and AI texts across various datasets; the minor bracketed-placeholder pattern appears in both classes, and the overall activation pattern reflects general linguistic usage rather than a specific generation pipeline dependency.",
+    "The feature predominantly activates on the common English word \"name\" in natural, contextually equivalent ways across both human and AI texts; there is no pattern indicating its presence depends on a specific generation pipeline, and the few placeholder instances (\"[Name]\") come from minimally represented strata.",
+    "The feature captures the word \"Name\" (capitalized) in natural instructional, technical, and template contexts that appear in both human and AI texts across multiple datasets, rather than being specific to any generation pipeline. The wikihow instructional uses (\"Computer Name\", \"Name the layer\") and letter templates (\"[Company Name]\") are domain-specific language, not pipeline-dependent patterns.",
+    "The feature predominantly captures the common word \"name/Name\" across varied natural contexts (instructions, placeholders, technical terms) in both human and AI texts, with no systematic pattern tied to any specific generation pipeline or dataset creation process.",
+    "The feature activates on the common word \"name\" (and a few other generic words) across diverse contexts (etymology, instructions, placeholders, idioms) in both human and AI texts, with no pattern that specifically depends on the generation pipeline. The usages that appear in AI text (imperative verbs in WikiHow, UI labels, placeholders) are equally present in human text and are inherent to the source material format rather than the generation process."
+   ]
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "The dominant pattern in AI examples is the presence of generation prompts (e.g., \"Write a long abstract of a scientific paper from arXiv.org. Use approximately 200-4...\") left in the text, which is a direct artifact of the generation pipeline where prompts were not stripped from the output.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant pattern in AI examples is the presence of generation prompts (e.g., \"Write a long abstract of a scientific paper from arXiv.org. Use approximately 200-4...\") left in the text, which is a direct artifact of the generation pipeline where prompts were not stripped from the output.",
+    "The repeated \"Write a...\" activations in AI examples (M4/arxiv and MGTBench/reuters) are prompt instructions that leaked into the generated text, directly resulting from the generation pipeline where the model's prompt was not stripped from the output.",
+    "The feature predominantly activates on the word \"Write\" at the start of generation prompts that leaked into AI-generated texts (identical +0.62 strength across 6 AI examples from M4/arxiv and MGTBench/reuters), which is a direct byproduct of the prompt-based generation pipeline.",
+    "The feature strongly activates on the word \"Write\" appearing as a generation prompt that leaked into AI outputs (e.g., \"Write a long abstract of a scientific paper...\"), which is a direct byproduct of the text generation pipeline failing to strip prompts from outputs, making it conditionally dependent on the generation process.",
+    "The strongest and most consistent activation pattern is the presence of generation prompts (e.g., \"Write a long abstract of a scientific paper...\") embedded in AI texts, which is purely a function of whether the pipeline strips prompts from outputs before saving—making it a clear generation pipeline artifact."
+   ]
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "The dominant feature is blank-line/paragraph-boundary activation, which is a natural text formatting element present equally across human and AI texts from diverse datasets, not dependent on any specific generation pipeline. The other activations (individual words, recipe headers) are either too varied or represent natural genre conventions rather than processing artifacts.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant feature is blank-line/paragraph-boundary activation, which is a natural text formatting element present equally across human and AI texts from diverse datasets, not dependent on any specific generation pipeline. The other activations (individual words, recipe headers) are either too varied or represent natural genre conventions rather than processing artifacts.",
+    "The feature primarily activates on newline/whitespace characters across diverse contexts and datasets in both human and AI texts, reflecting a universal text formatting element rather than a dependency on any specific generation pipeline.",
+    "The dominant pattern (structured recipe formatting in RAID) reflects natural LLM output style rather than a pipeline-specific step like OCR or scraping, and the human activations are too scattered to indicate a shared generation-process-dependent pattern.",
+    "The feature primarily detects newlines in structured text (after headers, between list items, paragraph breaks), which is a general formatting element present in both human and AI texts across diverse datasets, not conditionally dependent on any specific generation pipeline.",
+    "The feature strongly and consistently activates on structural formatting elements (section headers like \"Ingredients:\"/\"Directions:\", bullet-point markers, specific newline patterns) in LLM-generated recipes, which are a direct consequence of the zero-shot LLM prompting process that produces uniformly structured output — a pattern not matched by the scattered, diverse activations in human texts."
+   ]
+  },
+  "i07": {
+   "label": "not_artifact",
+   "reason": "The feature primarily detects blank lines/paragraph breaks, which are a universal text formatting element present in both human and AI text across all generation pipelines (web scraping, LLM generation, manual writing, etc.), not a byproduct of any specific generation process.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature primarily detects blank lines/paragraph breaks, which are a universal text formatting element present in both human and AI text across all generation pipelines (web scraping, LLM generation, manual writing, etc.), not a byproduct of any specific generation process.",
+    "The feature predominantly activates on blank lines/paragraph breaks that are natural formatting elements present in the source texts (Reddit, Wikipedia, reviews, recipes) regardless of whether the text is human or AI-generated, with no systematic pattern tied to any specific generation pipeline.",
+    "The feature predominantly activates on blank lines/newlines between paragraphs and sections, which is a universal text formatting feature present in both human and AI texts across all datasets, not conditionally dependent on any specific generation pipeline.",
+    "The feature captures general blank-line/paragraph-break formatting present in both human and AI texts across all datasets, rather than being conditionally dependent on a specific generation pipeline like web scraping or PDF extraction.",
+    "The dominant feature is blank lines/paragraph breaks, which are a natural formatting element present in both human and AI texts across many diverse source types (Wikipedia, Reddit, peer reviews, recipes, etc.) and are not conditionally dependent on any specific generation pipeline. The few non-blank-line activations (\"authors\", \"title\") are either natural domain words or extremely weak (−0.18) that don't outweigh the strong shared blank-line pattern."
+   ]
+  },
+  "i08": {
+   "label": "artifact",
+   "reason": "The \"Write a/an...\" pattern in AI examples is the generation prompt text (e.g., \"Write a WikiHow article...\") that was included in the M4 and MGTBench AI-generated outputs, making it conditionally dependent on the prompting pipeline used to create those datasets.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant feature (strong positive activations) is the word \"addresses\" in academic contexts (\"This paper addresses the problem of...\"), which is a natural linguistic convention in scholarly writing present in both human and AI texts, not dependent on any generation pipeline. The weak \"Write\" activations (-0.11) that could reflect prompting artifacts are negligible in comparison.",
+    "The \"Write a/an...\" pattern in AI examples is the generation prompt text (e.g., \"Write a WikiHow article...\") that was included in the M4 and MGTBench AI-generated outputs, making it conditionally dependent on the prompting pipeline used to create those datasets.",
+    "The dominant pattern (strong activations up to +3.11) is the academic word \"addresses\" in peer-review/abstract contexts, shared by both human and AI texts; the \"Write\" prompt remnants that could be generation artifacts have only -0.11 activation, which is at the distribution mean and constitutes spurious noise rather than a meaningful signal for this feature.",
+    "The \"Write a/an [instruction]\" pattern in AI examples (e.g., \"Write a WikiHow article content given a title and a headline. Use approximately 300 words.\") represents prompt text from the generation pipeline that leaked into the output, a feature that is conditionally dependent on how the AI text was generated and never appears in human texts.",
+    "The \"Write\" activations appear exclusively in AI texts (5/10 AI, 0/10 human) and correspond exactly to the generation prompts documented in the M4 and MGTBench datasets, making them directly dependent on the generation pipeline rather than on natural language use."
+   ]
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "The M4/wikihow AI examples activate on prompt template text (\"given a title... 300 words\") that is a direct product of the generation pipeline, as the AI texts were generated using prompts referencing these exact parameters, making this a clear generation artifact.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The M4/wikihow AI examples activate on prompt template text (\"given a title... 300 words\") that is a direct product of the generation pipeline, as the AI texts were generated using prompts referencing these exact parameters, making this a clear generation artifact.",
+    "The M4/wikihow AI examples show the generation prompt (\"given a title and a headline. Use approximately 300 words\") included in the text, making the activation of \"title\" and \"words\" tokens directly dependent on the prompt-based generation pipeline, which fits the definition of a generation artifact.",
+    "The M4/wikihow AI examples contain the generation prompt (\"given a title and a headline. Use approximately 300 words\") as part of the output text, which is directly conditionally dependent on the prompt-based generation pipeline used to create those samples, making it a clear generation artifact.",
+    "The M4/wikihow AI examples (28.4% stratum share) contain the generation prompt template words \"title\" and \"words\" leaked into the text, which is a direct dependency on the generation pipeline; additionally, the leading-newline and empty-token activations reflect text-cleaning/splitting decisions made during dataset construction.",
+    "The M4/wikihow AI examples contain the generation prompt (\"Write a WikiHow article content given a title and a headline. Use approximately 300 words\") left in the text, which is a direct product of the dataset's generation pipeline and would not appear in naturally written human text."
+   ]
+  },
+  "i10": {
+   "label": "not_artifact",
+   "reason": "The feature activates broadly on common function words and predictable phrases across all domains, with no consistent pipeline-specific pattern (e.g., template text, line breaks, OCR errors); the stronger activation in AI texts reflects a genuine stylistic difference in vocabulary frequency rather than a dependency on the data generation process.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature activates broadly on common function words and predictable phrases across all domains, with no consistent pipeline-specific pattern (e.g., template text, line breaks, OCR errors); the stronger activation in AI texts reflects a genuine stylistic difference in vocabulary frequency rather than a dependency on the data generation process.",
+    "The feature primarily captures the density of short function words (prepositions, articles, conjunctions) in text, which is a linguistic/stylistic pattern rather than a product of a specific data generation pipeline step. The \"->\" tokens from PDF extraction appear in both human and AI texts, making them a shared source characteristic rather than a differentiating generation artifact.",
+    "The activated tokens are scattered across diverse word types (function words, math notation, content words, fragments) with no coherent pattern differentiating AI from human examples or linking to any specific generation pipeline, indicating no identifiable feature.",
+    "The feature activates on common high-frequency tokens and mathematical notation across both human and AI texts; the difference in activation density between AI and human wikiHow text reflects genuine stylistic differences (uniform common-word usage in AI) rather than a specific pipeline artifact like bullet-point removal or OCR processing.",
+    "The feature densely activates on common function words across nearly every token in AI-generated texts while only sparsely activating in human texts, reflecting the predictable, formulaic placement of function words that is a systematic byproduct of LLM text generation (conditionally dependent on the generation pipeline)."
+   ]
+  },
+  "i11": {
+   "label": "not_artifact",
+   "reason": "The feature activates almost exclusively on ordinary space/whitespace tokens, which are present in all text regardless of generation method and do not depend on any specific pipeline (scraping, OCR, LLM generation, etc.).",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates almost exclusively on ordinary space/whitespace tokens, which are present in all text regardless of generation method and do not depend on any specific pipeline (scraping, OCR, LLM generation, etc.).",
+    "The feature predominantly activates on natural whitespace (one or two spaces) at sentence boundaries, which is a typographical property of the source text rather than a byproduct of the dataset generation pipeline (scraping, LLM decoding, OCR, etc.). The slight human skew reflects writer/platform conventions, not a conditional dependency on the generation process.",
+    "The feature activates on double spaces, a general text formatting pattern that appears across both human and AI texts in many different datasets with diverse generation pipelines (web scraping, student essays, LLM generation, arXiv abstracts), indicating it is not conditionally dependent on any specific data generation process.",
+    "The feature activates on whitespace characters (spaces, newlines) and occasional single characters at token boundaries, which are universal properties of any written text and not conditionally dependent on any specific dataset generation pipeline.",
+    "The feature activates almost exclusively on single space characters (and a few isolated characters like newlines, \"i\", \"$\") with no coherent linguistic or stylistic pattern across examples. This is a noisy, low-level spurious activation on extremely common tokens, not tied to any specific generation pipeline."
+   ]
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "The activated tokens are an incoherent mix of unrelated common words across different domains and word classes, with no consistent linguistic or structural pattern that would indicate dependency on any particular dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The activated tokens are an incoherent mix of unrelated common words across different domains and word classes, with no consistent linguistic or structural pattern that would indicate dependency on any particular dataset generation pipeline.",
+    "Two M4/wikihow examples (stratum share 14.8%) show clear generation-pipeline artifacts: extra whitespace from minimal cleaning (Human ex 3) and a generation prompt leaking into the output text (AI ex 4), both directly dependent on the dataset's creation process.",
+    "The activated tokens are too diverse (abstract nouns, common verbs, generic words, whitespace) to represent a coherent linguistic or formatting pattern; no consistent feature tied to a specific generation pipeline is identifiable across the 20 examples.",
+    "The feature activates on a wide, unstructured set of common high-frequency words (nouns, verbs, adjectives) across diverse text types and datasets, with no pattern tied to any specific generation pipeline step, indicating it captures generic common-word usage rather than a dataset generation artifact.",
+    "The activated tokens are extremely diverse common words and standard academic phrasings that appear naturally in both human and AI texts across multiple domains, with no consistent pattern linking them to any specific generation pipeline or process."
+   ]
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "The feature simply captures the standard academic phrase \"This paper\" / \"In this paper,\" a genre convention used naturally by both human researchers and AI systems writing abstracts, with no conditional dependence on any dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature simply captures the standard academic phrase \"This paper\" / \"In this paper,\" a genre convention used naturally by both human researchers and AI systems writing abstracts, with no conditional dependence on any dataset generation pipeline.",
+    "The feature activates on the standard academic phrase \"this paper\" / \"in this paper,\" which is a natural linguistic convention in academic abstracts used by both human and AI authors. It is not dependent on any specific data generation pipeline (scraping, OCR, synthesis, etc.)—it simply reflects common academic discourse conventions.",
+    "The feature simply captures the word \"paper\" in standard academic phrases (\"This paper,\" \"In this paper\"), which is a natural domain-specific convention of academic writing that appears regardless of whether text is human-written or LLM-generated, and is not conditionally dependent on any specific generation pipeline.",
+    "The feature detects the standard academic phrase \"In this paper\" / \"This paper,\" which is a universal convention in scholarly writing present in both human-authored and AI-generated texts regardless of generation pipeline, making it a domain-linguistic feature rather than a dataset generation artifact.",
+    "The feature detects the standard academic phrase \"this paper\" / \"in this paper,\" a natural genre convention in research abstracts that appears identically in human and AI texts across all generation pipelines, with no dependency on a specific dataset generation process."
+   ]
+  },
+  "i14": {
+   "label": "artifact",
+   "reason": "The feature captures, among other patterns, prompt/instruction text (e.g., \"Write a detailed response... Use approximately 430 tokens.\") that leaked into AI-generated outputs from the generation pipeline. This text is inherently a product of the dataset generation process and would not appear in human-written content, making it a clear generation artifact.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature captures, among other patterns, prompt/instruction text (e.g., \"Write a detailed response... Use approximately 430 tokens.\") that leaked into AI-generated outputs from the generation pipeline. This text is inherently a product of the dataset generation process and would not appear in human-written content, making it a clear generation artifact.",
+    "The \"Write\" prompt instructions in AI examples 2 and 4, and the \"Here is a 9 sentence abstract for the...title:\" text in AI example 3, are clearly generation-process artifacts—prompt text that was included in the dataset due to how the AI texts were produced—making this feature conditionally dependent on the generation pipeline.",
+    "The \"Write\" activations in AI examples 2 and 4 represent prompt text that leaked into the generated output, which is a direct artifact of the M4 dataset's prompting pipeline where instruction text was not stripped from the stored AI-generated documents.",
+    "AI examples 2, 3, and 4 contain generation prompts and meta-text (e.g., \"Write a detailed response...\", \"Here is a 9 sentence abstract...\") that are clearly conditionally dependent on the generation pipeline, satisfying the definition of a generation artifact even though the more frequent \"novel\"/\"authors\" pattern is not.",
+    "The feature captures prompt instructions (e.g., \"Write a detailed response for the question. Use approximately 430 tokens.\") and template text (\"Here is a 9 sentence abstract for the given article title:\") that are direct artifacts of the M4 and DetectRL generation pipelines leaking into the output text, which is conditionally dependent on the generation process."
+   ]
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "The feature (multiple consecutive whitespace) is predominantly driven by pipeline-specific processing: M4's bullet-point removal from WikiHow texts (the top stratum at 21.1% share) and RAID's explicit whitespace attacks both directly produce the extra-space pattern, making it conditionally dependent on dataset generation pipelines.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature (multiple consecutive whitespace) is predominantly driven by pipeline-specific processing: M4's bullet-point removal from WikiHow texts (the top stratum at 21.1% share) and RAID's explicit whitespace attacks both directly produce the extra-space pattern, making it conditionally dependent on dataset generation pipelines.",
+    "The consistent 4-space runs in M4/wikihow (the highest-share stratum at 21.1%) are a byproduct of minimal cleaning and bullet-point removal in the generation pipeline, and the RAID/DetectRL examples show whitespace explicitly introduced by attack perturbations, making at least one trend pipeline-dependent.",
+    "The extra whitespace feature is conditionally dependent on dataset generation pipelines—M4's \"minimal cleaning\" leaves whitespace intact, RAID explicitly applies \"whitespace\" attacks, and the feature appears equally in both human and AI texts from the same strata, indicating it's a byproduct of the text processing pipeline rather than an inherent property of AI vs. human text.",
+    "The feature activates on whitespace sequences (4 spaces, tabs) whose presence depends on specific pipeline choices: M4's \"minimal cleaning\" preserves WikiHow's native indentation, RAID explicitly applies whitespace attacks, and other datasets' multi-step processing introduces whitespace anomalies. This makes the feature conditionally dependent on the generation/cleaning pipeline.",
+    "The feature activates exclusively on extraneous whitespace (spaces, tabs, zero-width characters) introduced by dataset-specific pipelines such as PDF extraction, web-scraping with minimal cleaning, bullet-point removal, and explicit whitespace attacks—making its presence conditionally dependent on the generation process rather than on content or authorship."
+   ]
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "The feature activates on common function words and short connective phrases (a, the, and, for, in, to) across diverse human and AI texts in many different genres and datasets, indicating a general linguistic pattern rather than a pattern conditionally dependent on a specific generation process.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates on common function words and short connective phrases (a, the, and, for, in, to) across diverse human and AI texts in many different genres and datasets, indicating a general linguistic pattern rather than a pattern conditionally dependent on a specific generation process.",
+    "The feature activates on extremely common function words (articles, prepositions, conjunctions) in both human and AI texts across many different datasets and generation pipelines, indicating it captures general text structure rather than a specific generation-process dependency.",
+    "The feature activates on the most basic English function words (articles, prepositions, conjunctions like \"and,\" \"the,\" \"for,\" \"in\") uniformly across both human and AI texts from many different datasets, showing no systematic dependence on any particular text generation or data collection pipeline.",
+    "The feature predominantly activates on common English function words and connectives across both human and AI examples, which is a generic linguistic pattern rather than a conditionally dependent property of any specific dataset generation pipeline. The few domain-specific activations (recipe instructions in RAID) reflect natural AI output for that genre, not a processing artifact.",
+    "The feature predominantly activates on ubiquitous function words (\"and,\" \"the,\" \"a,\" \"for,\" \"in\") across all datasets and both human/AI texts, with no pattern that depends on a specific generation pipeline; the single instance of character corruption in one RAID example is too isolated to define the overall feature."
+   ]
+  },
+  "i17": {
+   "label": "artifact",
+   "reason": "The dominant pattern in AI examples is a leading \"\\n\\n\" at the start of texts from M4/wikihow and RAID datasets, which corresponds directly to the \"extra newlines\" mentioned in M4's minimal-cleaning pipeline and the text-extraction methods in RAID, making it conditionally dependent on the dataset generation process.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant pattern in AI examples is a leading \"\\n\\n\" at the start of texts from M4/wikihow and RAID datasets, which corresponds directly to the \"extra newlines\" mentioned in M4's minimal-cleaning pipeline and the text-extraction methods in RAID, making it conditionally dependent on the dataset generation process.",
+    "The dominant high-activation pattern is a leading blank line at the start of documents, which is a formatting remnant from the web-scraping and minimal-cleaning pipelines used to build these datasets (e.g., M4/wikihow with \"minimal cleaning,\" RAID with character filters), making it conditionally dependent on the data preparation process.",
+    "The leading whitespace/newline pattern (`<<\\n\\n>>`) that dominates the activations is directly caused by documented pipeline steps — RAID's explicit \"whitespace\" adversarial attack on AI texts and M4's bullet-point removal from machine WikiHow texts — making it conditionally dependent on the generation process rather than a natural linguistic feature.",
+    "The dominant \"\\n\\n\" pattern in AI examples (8/10) reflects a formatting artifact of the generation/capture pipeline (e.g., bullet-point removal in M4/wikihow, API output formatting in RAID), as it appears systematically at paragraph starts in AI text but not in human text, making it conditionally dependent on the generation process.",
+    "The dominant activation pattern is empty paragraph breaks (<<\\n\\n>>) which are a formatting byproduct of web-scraping and minimal text-cleaning pipelines (e.g., M4's \"minimal cleaning\" of WikiHow), making their presence dependent on the dataset generation process rather than linguistic content."
+   ]
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "The feature activates on entity-like words (nationalities, proper names) across both human and AI texts from multiple different generation pipelines, with no consistent pattern tied to a specific dataset creation process; the scattered inclusion of unrelated words (important, tartar, atoms) further indicates a noisy content-based feature rather than a pipeline-dependent artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates on entity-like words (nationalities, proper names) across both human and AI texts from multiple different generation pipelines, with no consistent pattern tied to a specific dataset creation process; the scattered inclusion of unrelated words (important, tartar, atoms) further indicates a noisy content-based feature rather than a pipeline-dependent artifact.",
+    "The feature captures proper nouns, nationality descriptors, and geopolitical terms whose presence depends on the text's topic (international affairs, history) rather than on any generation pipeline such as scraping, rephrasing, or summarization.",
+    "The feature consistently activates on proper nouns, nationalities, and personal names (especially Russian/Eastern European terms) across both human and AI texts, which is a linguistic/content feature rather than one conditionally dependent on the dataset generation pipeline.",
+    "The feature activates on Slavic/Russian proper nouns and nationalities (Russian, Soviet, Vladimir, etc.) with a consistent semantic pattern across both human and AI texts, indicating it captures a linguistic/content feature rather than a pipeline-dependent generation artifact.",
+    "The feature activates on a scattered mix of proper nouns, names, country references, and some common words without any consistent pattern tied to a specific generation pipeline, making it a general linguistic/noisy feature rather than a generation artifact."
+   ]
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "The strong, consistent `<<URL>>` activations in MAGE/eli5 (stratum share 20%) are URL placeholder tokens (URL0, URL1) created by the dataset's preprocessing/cleaning pipeline that replaces actual Reddit URLs with numbered placeholders, making this a clear dataset generation artifact.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The strong, consistent `<<URL>>` activations in MAGE/eli5 (stratum share 20%) are URL placeholder tokens (URL0, URL1) created by the dataset's preprocessing/cleaning pipeline that replaces actual Reddit URLs with numbered placeholders, making this a clear dataset generation artifact.",
+    "The dominant pattern is Reddit's URL reference format (e.g., `(URL0)`) in MAGE/eli5, which is a direct artifact of the web scraping pipeline used to collect ELI5 posts from Reddit; this format would not appear if the data were sourced or processed differently.",
+    "The dominant pattern (URL references in MAGE/eli5) is a natural characteristic of the Reddit ELI5 source format, not a byproduct of any generation pipeline; it appears identically in human and AI texts because AI continuations inherit the human prefix containing the URLs.",
+    "The dominant \"URL\" pattern in MAGE/eli5 AI texts is a direct consequence of the continuation-based generation process, where AI texts include a 30-word human prefix that naturally contains URLs from Reddit ELI5 posts, making the feature's activation in AI texts conditionally dependent on the pipeline.",
+    "The dominant pattern is \"URL\" reference markers native to the ELI5 (Reddit) source format, appearing naturally in both human and AI texts as a content feature of the original posts rather than something introduced by the generation pipeline; the remaining activations are too scattered and weak to constitute a separate meaningful trend."
+   ]
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "The feature activates predominantly on structural newlines (paragraph/section breaks) that are inherent to the document formats (wikihow steps, news paragraphs, recipe ingredients) and appear in both human and AI texts for the same formatting reasons, not because of a specific dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature activates predominantly on structural newlines (paragraph/section breaks) that are inherent to the document formats (wikihow steps, news paragraphs, recipe ingredients) and appear in both human and AI texts for the same formatting reasons, not because of a specific dataset generation pipeline.",
+    "The feature detects standard paragraph-break newlines, which are a universal formatting element in text and not conditionally dependent on any specific generation pipeline (scraping, summarization, OCR, etc.); they appear naturally in both human-authored and AI-generated text across all datasets.",
+    "The feature activates on leading blank lines/newlines at the start of passages, which is a formatting artifact introduced by text scraping, PDF extraction, or prompt/generation formatting rather than a meaningful linguistic property of the writing.",
+    "The feature predominantly activates on blank lines/newlines, which are natural text formatting elements present in both human and AI texts across multiple datasets with different generation processes (scraping, model generation, summarization), indicating it is not conditionally dependent on any specific generation pipeline.",
+    "The feature activates on newline/whitespace sequences that differ between human texts (variable newlines from web scraping with \"minimal cleaning\") and AI texts (consistent `\\n\\n` from LLM generation), making it directly dependent on the data generation pipeline rather than content."
+   ]
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "The leading blank line/newline pattern at text boundaries (present in all AI examples and one human example) is a formatting byproduct of the dataset creation pipeline (scraping, cleaning, processing), not a natural linguistic feature, and its consistent appearance across multiple datasets at the same position and activation strength indicates dependence on the generation process.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The leading blank line/newline pattern at text boundaries (present in all AI examples and one human example) is a formatting byproduct of the dataset creation pipeline (scraping, cleaning, processing), not a natural linguistic feature, and its consistent appearance across multiple datasets at the same position and activation strength indicates dependence on the generation process.",
+    "The strongest activations correspond to natural month names in date references (not pipeline-dependent), and the weaker newline activations appear in both human and AI texts within the same datasets (e.g., WikiHow, Wikipedia markdown), indicating standard formatting rather than a generation-pipeline-specific artifact.",
+    "The feature consistently detects leading newline characters at the start of AI-generated texts across multiple independent datasets (M4, HC3 Plus, RAID, COLING 2025 M4GT), which is a byproduct of the text generation/post-processing pipeline (e.g., prompt removal, bullet point removal, model output formatting) rather than a natural linguistic pattern.",
+    "The feature consistently activates on a leading double newline at the start of AI-generated texts across multiple unrelated datasets and generators, which is a clear formatting remnant from data processing pipelines (prompt removal, API output extraction, text cleaning) rather than a natural linguistic property.",
+    "The leading-newline activations (the positive component of the feature) appear at the very start of texts across multiple datasets whose generation pipelines involve text post-processing steps (prompt removal in RAID, bullet-point removal in M4), making them a byproduct of the dataset generation process rather than a natural linguistic feature."
+   ]
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "The feature consistently marks the first token of a new sentence, line, or structural unit (header, bullet, track entry), a general property of formatted text present in both human and AI examples across many genres and datasets, with no pattern tied to a specific generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature consistently marks the first token of a new sentence, line, or structural unit (header, bullet, track entry), a general property of formatted text present in both human and AI examples across many genres and datasets, with no pattern tied to a specific generation pipeline.",
+    "The feature predominantly activates on newline/sentence-boundary tokens, which are a universal structural element of text present in both human and AI writing regardless of the generation pipeline used, and the activation strengths show no systematic AI-vs-human bias.",
+    "The feature captures the start of new lines, sentences, or sections, which is a universal structural property of text formatting present regardless of generation method. No specific pipeline (LLM generation, web scraping, etc.) would cause this positional pattern.",
+    "The feature predominantly marks the beginning of new lines, sentences, or paragraphs, which is a universal text-structural property present in both human and AI texts regardless of how the dataset was generated. The secondary \"effectiveness\" activation is a common domain word in academic abstracts, not tied to any specific generation pipeline.",
+    "The feature primarily detects line breaks and sentence/paragraph boundaries, which are universal structural elements of formatted text present in both human and AI writing across all source types, and the secondary \"effectiveness\" pattern is simply a common academic word — neither is tied to any specific dataset generation pipeline."
+   ]
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "The feature activates on special characters (asterisks, tildes, plus signs, spaces) that appear naturally in both human and AI texts for emphasis, scientific notation, bullet points, and formatting; no consistent pattern ties these activations to a specific dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates on special characters (asterisks, tildes, plus signs, spaces) that appear naturally in both human and AI texts for emphasis, scientific notation, bullet points, and formatting; no consistent pattern ties these activations to a specific dataset generation pipeline.",
+    "The feature broadly detects special characters and formatting markers (asterisks, tildes, brackets, extra spaces) that appear naturally in both human texts (Reddit markdown, scientific notation, medical terms) and AI texts (bullet points, list formatting) across many different strata, with no concentration in any single generation pipeline.",
+    "The feature primarily activates on special characters and markdown formatting (asterisks, tildes, bullet points), which are natural text-domain features present in both human and AI texts independently of any generation pipeline; the scattered secondary activations (encoding remnants, censored text, spaces) are too weak and inconsistent to constitute a pipeline-specific artifact.",
+    "The feature activates on special formatting characters (primarily asterisks for bold, bullets, and math) that appear naturally in both human and AI texts as a content/stylistic choice, with no clear dependency on a specific generation pipeline step.\n\nANSWER: not artifact\nREASON: The feature captures special formatting characters (asterisks for bold/bullets, tildes, etc.) that arise from natural text content and styling in both human and AI examples, not from a specific generation pipeline step.",
+    "The feature activates on a heterogeneous set of special characters (asterisks, tildes, extra spaces, plus signs, parentheses) in both human and AI texts, with no single pattern consistently tied to a specific dataset generation pipeline; the dominant asterisk activations reflect content-level formatting choices (Reddit markdown vs. AI bullet points) rather than a processing artifact."
+   ]
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "The dominant pattern is the common academic verb \"present\" in \"We present...\" constructions across arXiv abstracts, which is a natural linguistic feature shared by both human and AI texts rather than a byproduct of any specific data generation pipeline. The few potential processing artifacts (URL placeholders, markdown \"##\") are minimally represented with low stratum shares and weak activations.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The dominant pattern is the common academic verb \"present\" in \"We present...\" constructions across arXiv abstracts, which is a natural linguistic feature shared by both human and AI texts rather than a byproduct of any specific data generation pipeline. The few potential processing artifacts (URL placeholders, markdown \"##\") are minimally represented with low stratum shares and weak activations.",
+    "The dominant pattern is the common academic word \"present\" appearing naturally in both human and AI arxiv abstracts, which is a standard linguistic feature of academic writing rather than a byproduct of any specific generation pipeline; the remaining activations are too scattered and diverse to indicate a generation-dependent process.",
+    "The strongest pattern (\"present/presents\" in academic abstracts) is a natural linguistic convention shared by both human and AI arXiv texts, not tied to any generation pipeline; all other activations are scattered and incoherent, showing no systematic pattern linked to a specific dataset generation process.",
+    "The activated tokens are a diverse collection of common words, name fragments, and formatting markers with no coherent pattern tied to any specific generation pipeline; the \"present\" cluster in arxiv is simply standard academic vocabulary, not a generation artifact.",
+    "The dominant activation pattern is the word \"present/presents\" in arxiv abstracts, a standard scientific phrase appearing naturally in both human and AI texts; the remaining scattered activations (URL placeholders, partial words, markdown) are too few and weak to constitute a consistent generation artifact."
+   ]
+  },
+  "i25": {
+   "label": "artifact",
+   "reason": "The recurring newline character activations in M4/wikihow (both human and AI examples) are directly caused by the dataset's cleaning pipeline (removing bullet points left orphaned newlines), making this feature conditionally dependent on the data generation process.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The recurring newline character activations in M4/wikihow (both human and AI examples) are directly caused by the dataset's cleaning pipeline (removing bullet points left orphaned newlines), making this feature conditionally dependent on the data generation process.",
+    "The dominant pattern is the blank-line formatting before WikiHow section headings, which is a structural product of the dataset generation pipeline (web scraping for human texts, format-matching prompts/post-processing for AI texts) rather than a natural linguistic feature.\n\nREASON: The consistent blank-line-before-heading pattern in M4/wikihow (highest stratum share at 14%, uniform AI activations at -0.43) is a structural formatting element produced by the generation pipeline—scraping for human texts and format-matching/rephrasing prompts plus post-processing for AI texts—making it a dataset generation artifact.",
+    "The leading newline at the start of WikiHow texts is a formatting remnant of the web scraping pipeline, appearing consistently across 5 examples in M4/wikihow with identical activation strength, making it a clear dataset generation artifact tied to the scraping process rather than a linguistic feature.",
+    "The activations are too diverse (sentence-initial words, common verbs, adjectives, and WikiHow paragraph breaks) to be attributed to a specific generation pipeline; the \"\\n\\n\" in WikiHow is a source formatting feature present in both human and AI texts, not a pipeline-dependent artifact.",
+    "The dominant and most consistent activation pattern is the \"\\n\\n\" (blank newlines) in M4/wikihow texts, which is a direct product of the dataset construction pipeline—retained from WikiHow scraping in human texts and reproduced by the generation process in AI texts—making it conditionally dependent on the generation process."
+   ]
+  },
+  "i26": {
+   "label": "artifact",
+   "reason": "The repeated activation on \"Write a long abstract of a scientific paper from arXiv.org...\" in three M4/arxiv AI examples is clearly a generation prompt left in the output text, which is a direct consequence of the dataset generation pipeline and therefore a generation artifact.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The repeated activation on \"Write a long abstract of a scientific paper from arXiv.org...\" in three M4/arxiv AI examples is clearly a generation prompt left in the output text, which is a direct consequence of the dataset generation pipeline and therefore a generation artifact.",
+    "The strong, repeated activation on the word \"Write\" (M4/arxiv AI examples) marks a leaked generation prompt (\"Write a long abstract of a scientific paper...\") that was not stripped from the AI text, making it directly dependent on the dataset's generation pipeline (prompt removal step).",
+    "The dominant pattern in M4/arxiv (18.3% stratum share) shows the prompt instruction \"Write a long abstract of a scientific paper from arXiv.org...\" included verbatim in AI-generated texts, which is a clear generation pipeline artifact where the prompt was not stripped from the output.",
+    "The strongest and most consistent activations (M4/arxiv, stratum share 18.3%) highlight a leaked prompt instruction (\"Write a long abstract...\") that was part of the text generation pipeline and not removed from the AI output, making this a clear generation artifact tied to the dataset creation process.",
+    "The strongest and most consistent activation pattern is the M4/arxiv prompt text (\"Write a long abstract...\") leaking into AI-generated outputs, which is directly dependent on whether the generation pipeline strips prompts before saving—a clear dataset generation artifact."
+   ]
+  },
+  "i27": {
+   "label": "not_artifact",
+   "reason": "\"This paper addresses...\" is a standard academic convention used by both human and AI writers in abstracts and peer reviews; it is not conditionally dependent on any particular generation pipeline (scraping, OCR, prompt template) but rather reflects natural academic register.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"This paper addresses...\" is a standard academic convention used by both human and AI writers in abstracts and peer reviews; it is not conditionally dependent on any particular generation pipeline (scraping, OCR, prompt template) but rather reflects natural academic register.",
+    "The feature simply captures the common English word \"addresses\" (both as a verb in the standard academic phrase \"This paper addresses the problem/issue of...\" and occasionally as a noun meaning \"mailing addresses\"). This phrasing is a natural part of academic writing and peer review language that appears equally in human and AI texts regardless of generation pipeline, with no dependence on how the data was produced.",
+    "The feature simply detects the common academic phrase \"This paper addresses the problem/issue of...\", which is standard scholarly language appearing naturally in both human and AI-written texts across all datasets, with no dependence on any specific generation pipeline.",
+    "The feature captures the standard academic collocation \"This paper addresses the problem/issue of,\" which is a natural writing convention used by both human authors and AI models in abstracts and peer reviews, not a product of any specific generation pipeline.",
+    "The feature captures the common academic verb \"addresses\" (meaning \"deals with\") in phrases like \"This paper addresses the problem of...,\" which is a natural writing convention in both human and AI academic texts, not a byproduct of any specific data generation pipeline."
+   ]
+  },
+  "i28": {
+   "label": "not_artifact",
+   "reason": "The activated tokens are diverse discourse markers, emphasis adverbs, and clarification words (e.g., \"basically,\" \"essentially,\" \"literally,\" \"namely\") that represent a natural linguistic pattern of hedging and qualification in both human and AI text, with no dependence on any specific data generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The activated tokens are diverse discourse markers, emphasis adverbs, and clarification words (e.g., \"basically,\" \"essentially,\" \"literally,\" \"namely\") that represent a natural linguistic pattern of hedging and qualification in both human and AI text, with no dependence on any specific data generation pipeline.",
+    "The feature activates on a consistent set of natural English discourse markers, hedges, and semantic-clarifying words (e.g., \"basically,\" \"essentially,\" \"literally,\" \"meaning\") that occur organically in both human and AI text across all datasets, with no evidence tying their presence to any specific generation pipeline step.",
+    "The feature captures natural discourse markers and qualifying words whose distribution across registers (informal vs. formal) and between human/AI text reflects ordinary linguistic variation, not any dependency on a data-generation pipeline such as scraping, summarization, or LLM prompting.",
+    "The activated tokens are a heterogeneous and inconsistent mix of discourse markers, emphasis words, and common vocabulary that appear naturally in both human and AI text regardless of generation pipeline; no pattern is conditionally dependent on any specific dataset generation process.",
+    "The feature captures a general linguistic pattern of discourse markers and explanatory vocabulary (e.g., \"basically,\" \"essentially,\" \"literally,\" \"meaning\") that appears naturally across diverse datasets and generation pipelines, with no dependency on any specific generation process."
+   ]
+  },
+  "i29": {
+   "label": "not_artifact",
+   "reason": "The feature activates broadly on punctuation, whitespace, and occasional special characters across many different datasets and both human/AI texts, showing no conditional dependence on a specific generation pipeline; it appears to be a general non-content-token pattern rather than a dataset generation artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature activates broadly on punctuation, whitespace, and occasional special characters across many different datasets and both human/AI texts, showing no conditional dependence on a specific generation pipeline; it appears to be a general non-content-token pattern rather than a dataset generation artifact.",
+    "The feature predominantly activates on ordinary punctuation marks and whitespace tokens that appear naturally in both human and AI texts across diverse datasets, rather than on patterns specifically introduced by a generation or preprocessing pipeline.",
+    "The feature consistently activates on punctuation marks, whitespace, and special characters—fundamental text properties present in both human and AI text regardless of generation pipeline. While a few individual instances (zero-width space, wiki markup) could be loosely tied to processing, the overall pattern is too generic and not conditionally dependent on any specific dataset generation process.",
+    "The feature activates on common punctuation, whitespace, and formatting characters that are inherent to all written text regardless of how it was generated, making it a natural linguistic property rather than a pipeline-dependent artifact.",
+    "The feature primarily activates on whitespace tokens, zero-width spaces, wiki markup, and space-before-punctuation patterns, all of which are directly introduced or preserved by specific text processing pipelines (line-break removal, bullet-point stripping, zero-width space attacks, minimal cleaning), making their presence conditionally dependent on the dataset generation process."
+   ]
+  },
+  "i30": {
+   "label": "artifact",
+   "reason": "The strongest activation (+3.65) in AI example 9 clearly shows a prompt instruction (\"a 7 sentence academic-style abstract for the provided article\") leaking into the generated text, which is a classic generation artifact conditionally dependent on the LLM prompting pipeline.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The strongest activation (+3.65) in AI example 9 clearly shows a prompt instruction (\"a 7 sentence academic-style abstract for the provided article\") leaking into the generated text, which is a classic generation artifact conditionally dependent on the LLM prompting pipeline.",
+    "The strongest activation (+3.65) in AI example 9 shows a generation prompt leaking into the text (\"Here is a 7 sentence academic-style abstract for the provided article:\"), which is a direct artifact of the DetectRL generation pipeline where the model echoed its instruction into the output.",
+    "The feature activates on a highly diverse and scattered set of common words, technical terms, and short phrases across both human and AI texts without a consistent pattern tied to any specific generation pipeline; the single high-activation case of apparent prompt leakage in AI example 9 is an isolated outlier rather than a representative trend of the feature.",
+    "The strongest activation (+3.65) in DetectRL/arxiv shows prompt text (\"sentence academic-style abstract for the provided article:\") leaking into the generated output, which is directly caused by the prompting pipeline used to generate that dataset — a textbook generation artifact.",
+    "AI example 9 (activation +3.65) contains leaked prompt text (\"Here is a 7 sentence academic-style abstract for the provided article:\") that is a direct byproduct of the DetectRL generation pipeline, where models were given specific sentence-count instructions; this is a classic generation artifact with no human counterpart."
+   ]
+  },
+  "i31": {
+   "label": "not_artifact",
+   "reason": "The feature activates almost exclusively on period characters at sentence boundaries, which is a universal linguistic element of written English independent of any generation pipeline. The single non-period activation (\"Birds\" in a proper noun) is an outlier with minimal stratum share and likely represents sparse autoencoder noise.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates almost exclusively on period characters at sentence boundaries, which is a universal linguistic element of written English independent of any generation pipeline. The single non-period activation (\"Birds\" in a proper noun) is an outlier with minimal stratum share and likely represents sparse autoencoder noise.",
+    "The feature consistently activates on sentence-ending periods across both human and AI examples from all datasets, which is a universal linguistic feature of written English not dependent on any generation process.",
+    "The feature activates almost exclusively on sentence-ending periods, which is a universal element of English writing produced by both humans and AI regardless of generation pipeline, making it a generic linguistic feature rather than a dataset generation artifact.",
+    "The feature consistently activates on period characters (and one comma), which are universal punctuation marks present in all English text regardless of generation method; the pattern does not depend on any specific dataset generation pipeline.",
+    "The feature activates on sentence-ending periods, which are a universal element of written English present in all texts regardless of generation pipeline (human writing, LLM continuation, zero-shot generation, post-processing), making it a general linguistic property rather than a dataset generation artifact."
+   ]
+  },
+  "i32": {
+   "label": "not_artifact",
+   "reason": "The feature activates on universally common punctuation marks (periods, commas) and whitespace across diverse datasets and domains in both human and AI texts, showing no pattern dependent on any specific generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates on universally common punctuation marks (periods, commas) and whitespace across diverse datasets and domains in both human and AI texts, showing no pattern dependent on any specific generation pipeline.",
+    "The feature activates on basic punctuation (periods, commas) and spaces, which are universal elements of all text regardless of generation pipeline; no pattern links the activations to any specific dataset generation process.",
+    "The activations are scattered across varied punctuation, whitespace, and occasional words without a consistent pattern tied to any specific generation pipeline; they appear similarly across both human and AI texts from multiple datasets with no identifiable trend linking them to a particular data generation process.",
+    "The feature activates on basic punctuation (periods, commas) and spaces, which are universal elements of all coherent text and show no pattern conditional on any specific dataset generation pipeline.",
+    "The feature activates on standard punctuation (periods, commas) and whitespace tokens that are inherent to any written text regardless of generation pipeline; there is no systematic pattern linking the activations to a specific dataset generation process."
+   ]
+  },
+  "i33": {
+   "label": "artifact",
+   "reason": "The AI examples show \"Write\" from an included generation prompt (M4/reddit) and \"]: \" from a chat format marker (DetectRL), both of which are structural remnants of the LLM generation pipeline that would not appear in naturally written human text.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The AI examples show \"Write\" from an included generation prompt (M4/reddit) and \"]: \" from a chat format marker (DetectRL), both of which are structural remnants of the LLM generation pipeline that would not appear in naturally written human text.",
+    "The AI examples show repeated, identical prompt text (\"Write a detailed response...\") and chat format tokens (\"[assistant]\") leaking into outputs, which are direct products of the generation pipeline (prompt not stripped, chat format not cleaned), while human examples show no coherent pattern.",
+    "The AI examples show two consistent pipeline artifacts: (1) the M4/reddit texts include the LLM prompt verbatim (\"Write a detailed response... Use approximately 430 tokens\"), and (2) the DetectRL texts retain chat-format markers (\"[assistant]:\") — both depend on the specific generation/cleaning pipeline rather than being a linguistic property of AI vs. human text.",
+    "The feature strongly activates on the M4 prompt template \"Write a detailed response...\" (5 identical instances, 23.8% stratum share) and the DetectRL chat-format marker \"[assistant]:\" (3 identical instances), both of which are direct products of the dataset generation pipeline rather than natural linguistic properties.",
+    "The AI examples show two clear generation artifacts — a leaked generation prompt (\"Write a detailed response for the question. Use approximately 430 tokens.\") in M4/reddit texts and an unstripped chat template marker (\"[assistant]:\") in DetectRL texts — both of which are conditionally dependent on the data generation pipeline rather than being natural linguistic features."
+   ]
+  },
+  "i34": {
+   "label": "not_artifact",
+   "reason": "The feature consistently activates at line/sentence beginnings across both human and AI texts in diverse datasets, reflecting a natural structural formatting property of written text rather than a dependency on any specific generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature consistently activates at line/sentence beginnings across both human and AI texts in diverse datasets, reflecting a natural structural formatting property of written text rather than a dependency on any specific generation pipeline.",
+    "The feature activates on structural text boundaries (poem line breaks, paragraph breaks, section labels) that are inherent to each text genre's format and appear consistently in both human and AI examples, rather than being introduced by any specific dataset generation pipeline.",
+    "The feature detects line breaks/newlines, which are a natural formatting feature present across many text types (especially poetry where they are intrinsic to the form), not specifically dependent on any generation pipeline.",
+    "The feature detects the first token after a line break, which is a natural structural property of text formatting (poetry line breaks, paragraph breaks, section breaks) present in both human and AI texts regardless of generation pipeline.",
+    "The feature captures line-initial tokens, a universal text formatting property present across all text types (poetry, academic, prose) in both human and AI texts, not conditionally dependent on any specific generation pipeline."
+   ]
+  },
+  "i35": {
+   "label": "not_artifact",
+   "reason": "The feature activates on the standard period character (`.`) in normal punctuation positions across both human and AI texts; periods are a universal element of written language and are not introduced, removed, or altered by any specific dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates on the standard period character (`.`) in normal punctuation positions across both human and AI texts; periods are a universal element of written language and are not introduced, removed, or altered by any specific dataset generation pipeline.",
+    "The feature detects the period character in its various normal typographic uses (sentence ends, decimals, file extensions, ellipses), which is a universal writing element not conditionally dependent on any text generation or collection pipeline.",
+    "The feature detects the period character as a token, which is a fundamental element of written text present regardless of generation pipeline; it activates consistently across diverse contexts (sentence endings, numbers, file extensions, ellipses) in both human and AI texts from many different datasets, with no dependence on a specific data generation process.",
+    "The feature simply detects the period character, a universal punctuation mark present in all written text regardless of generation method; no systematic pattern ties its activation to any specific dataset generation pipeline.",
+    "The feature activates on period tokens across diverse contexts (sentence endings, decimal points, file extensions) in both human and AI texts with no systematic pattern tied to any specific generation pipeline, indicating it is a general punctuation feature rather than a dataset generation artifact."
+   ]
+  },
+  "i36": {
+   "label": "not_artifact",
+   "reason": "The feature predominantly activates on the word \"results\" (and close variants like \"findings,\" \"study\") in standard academic phrasing (\"Our results show/suggest...\"), which is a natural linguistic element of research papers used by both human authors and AI generators alike, not dependent on any specific generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature predominantly activates on the word \"results\" (and close variants like \"findings,\" \"study\") in standard academic phrasing (\"Our results show/suggest...\"), which is a natural linguistic element of research papers used by both human authors and AI generators alike, not dependent on any specific generation pipeline.",
+    "The feature primarily detects the word \"results\" in standard academic writing constructions (\"Our results suggest,\" \"The results show\"), which is a natural domain convention in scientific abstracts that appears equally in human and AI texts and is not dependent on any specific generation pipeline.",
+    "The feature predominantly activates on the common academic word \"results/result\" in research writing contexts, which is a natural linguistic feature of the academic register rather than something dependent on any specific dataset generation pipeline.",
+    "The feature activates on the standard academic phrase \"Our results show/suggest/indicate that...\" which appears naturally in both human-written and AI-generated academic abstracts, making it a genuine linguistic convention rather than a byproduct of any specific data generation pipeline.",
+    "The feature captures the common academic word \"results/result\" which appears naturally in both human and AI-written abstracts as part of standard academic discourse, and its presence is not dependent on any specific dataset generation pipeline."
+   ]
+  },
+  "i37": {
+   "label": "not_artifact",
+   "reason": "The dominant pattern (paragraph-break newlines at +0.25) appears identically in both human and AI texts across multiple datasets, reflecting a natural text-structure feature rather than a differential generation artifact; remaining activations are on common words with no consistent trend.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant pattern (paragraph-break newlines at +0.25) appears identically in both human and AI texts across multiple datasets, reflecting a natural text-structure feature rather than a differential generation artifact; remaining activations are on common words with no consistent trend.",
+    "The feature primarily captures standard paragraph/section break formatting (\"\\n\\n\") that is a natural characteristic of the source text genres (WikiHow sections, news paragraphs, wiki entries) and is present in both human and AI texts for the same structural reason, not because a specific generation pipeline introduced it.",
+    "The consistent leading-newline activation in 8/10 AI examples (vs 1/10 human) is directly caused by generation pipeline steps—prompt removal (RAID) and bullet-point removal (M4/wikihow)—that introduce leading whitespace only in AI-generated texts, making it a dataset generation artifact.",
+    "The dominant pattern is line/paragraph breaks that appear identically in both human and AI texts with the same weak activation strength, reflecting the natural formatting of the source material (WikiHow, Wikipedia, news) rather than a pipeline-specific transformation; the remaining word-level activations are too scattered to indicate a coherent generation-related pattern.",
+    "The dominant pattern is `\\n\\n` paragraph breaks concentrated in M4/wikihow (26.9% share), where the dataset generation process applied different cleaning to human texts (\"extra newlines\" removed) versus AI texts (\"bullet points removed\"), making the residual newline pattern conditionally dependent on the generation pipeline."
+   ]
+  },
+  "i38": {
+   "label": "artifact",
+   "reason": "The feature consistently activates on leading newlines or empty delimiter characters at the very start of documents, which are residual formatting remnants from dataset scraping/cleaning pipelines (e.g., WikiHow \"minimal cleaning,\" prompt removal in RAID) and appear in both human and AI texts from the same source, making them conditionally dependent on the data-generation process.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature consistently activates on leading newlines or empty delimiter characters at the very start of documents, which are residual formatting remnants from dataset scraping/cleaning pipelines (e.g., WikiHow \"minimal cleaning,\" prompt removal in RAID) and appear in both human and AI texts from the same source, making them conditionally dependent on the data-generation process.",
+    "The feature captures leading whitespace/newlines at text boundaries, which are entirely determined by the data pipeline (web scraping, PDF extraction, generation post-processing) rather than by any linguistic or stylistic property of the text, making it a dataset generation artifact.",
+    "The feature activates exclusively on leading whitespace/newlines at the very start of a text block, and the specific form (spaces, single/double/triple newlines) is directly determined by the scraping, cleaning, and generation pipeline used to produce each dataset (e.g., M4 explicitly documents cleaning \"extra newlines\" and \"PDF line breaks\"), making it a data-processing artifact rather than a linguistic property.",
+    "The feature activates on leading newlines/whitespace at the start of documents, which is a direct product of the text-scraping and cleaning pipeline (e.g., M4's \"minimal cleaning\" and \"extra newlines\"), not a property of authorship.",
+    "The leading newlines (1-3 `\\n`) at the start of text passages are a formatting remnant of the data generation pipeline, as the M4 dataset explicitly documents \"extra newlines\" as a cleaning concern and \"bullet points removed from machine WikiHow texts\" as a processing step, making their presence conditionally dependent on the dataset's generation process."
+   ]
+  },
+  "i39": {
+   "label": "artifact",
+   "reason": "The dominant pattern (M4/wikihow at 34.3% share) shows corrupted punctuation from minimal scraping/cleaning in human texts and inclusion of the generation prompt template in AI texts, while the \"nn\" newline artifacts in yelp reviews similarly reflect incomplete data cleaning — all conditionally dependent on the dataset generation pipeline.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant pattern (M4/wikihow at 34.3% share) shows corrupted punctuation from minimal scraping/cleaning in human texts and inclusion of the generation prompt template in AI texts, while the \"nn\" newline artifacts in yelp reviews similarly reflect incomplete data cleaning — all conditionally dependent on the dataset generation pipeline.",
+    "The \"Use approximately 300 words\" text in M4 WikiHow AI examples is a prompt instruction that leaked into the generated output, making it directly dependent on the generation pipeline. Additional data-cleaning artifacts (\"nn\" in Yelp, \",,.\" in WikiHow) further support that this feature captures generation/process artifacts rather than a genuine stylistic feature.",
+    "The dominant activations in M4/wikihow (34.3% share) show comma sequences from bullet-point removal in human texts and prompt text (\"Use approximately 300 words\") leaking into AI-generated texts, while DetectRL/yelp_review shows \"nn\" newline artifacts — all conditionally dependent on the data collection/generation pipeline.",
+    "The feature predominantly activates on tokens that are direct byproducts of dataset processing pipelines—newline artifacts in Yelp reviews (\" nn\"), uncleaned bullet-point formatting in WikiHow (\",,,\"), and prompt-text leakage in M4's AI-generated texts (\"Use approximately 300 words\")—all of which are conditionally dependent on the generation/processing pipeline rather than being intrinsic linguistic properties.",
+    "The AI examples show clear prompt leakage (\"Use\" from the instruction \"Use approximately 300 words\" appearing in generated M4 WikiHow texts), which is directly dependent on the prompting pipeline. The human examples show mangled newlines and residual bullet formatting from the scraping/cleaning pipeline. Both are conditionally dependent on how the data was generated/processed."
+   ]
+  },
+  "i40": {
+   "label": "artifact",
+   "reason": "The consistent leading whitespace tokens (<<  >>) in M4/arxiv (6 instances, identical activation) are a byproduct of PDF-to-text extraction, and the <br /> tag fragments in SeqXGPT-Bench are web scraping remnants—both are conditionally dependent on the data generation pipeline.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The consistent leading whitespace tokens (<<  >>) in M4/arxiv (6 instances, identical activation) are a byproduct of PDF-to-text extraction, and the <br /> tag fragments in SeqXGPT-Bench are web scraping remnants—both are conditionally dependent on the data generation pipeline.",
+    "The dominant pattern—leading whitespace tokens at the start of arXiv abstracts in M4—is a direct artifact of the PDF-to-text extraction pipeline (documented as \"arXiv PDF line breaks\" in the M4 dataset description), and the HTML `<br />` tags in SeqXGPT-Bench are web-scraping artifacts, both conditionally dependent on dataset generation processes.",
+    "The double spaces in M4/arxiv abstracts are PDF extraction artifacts (explicitly noted in the dataset description as \"arXiv PDF line breaks\" with only minimal cleaning), and the HTML `<br />` fragments in SeqXGPT-Bench are web-scraping remnants—both are conditionally dependent on the data generation pipeline.",
+    "The dominant pattern is leading whitespace at line starts in M4/arxiv, which directly results from the dataset's \"arXiv PDF line breaks\" preprocessing (minimal cleaning), making it a dataset generation artifact rather than a true AI/human distinction.",
+    "The activations are extremely diverse (whitespace, random words, HTML fragments, punctuation, separators) with no coherent pattern tied to any specific generation pipeline; the consistent M4/arxiv whitespace appears in both human and AI texts equally as a property of the source PDF formatting, not the generation process."
+   ]
+  },
+  "i41": {
+   "label": "not_artifact",
+   "reason": "The feature activates on a coherent set of \"inquiry/investigation\" words (query, probe, inquire, investigate, consult) across diverse contexts and datasets, with the strongest activations in HC3/medicine reflecting natural domain-specific medical consultation language used by both humans and AI, not a pipeline-dependent artifact.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature activates on a coherent set of \"inquiry/investigation\" words (query, probe, inquire, investigate, consult) across diverse contexts and datasets, with the strongest activations in HC3/medicine reflecting natural domain-specific medical consultation language used by both humans and AI, not a pipeline-dependent artifact.",
+    "The strongest activations are dominated by the fixed medical-chatbot template \"your query / answered your query\" from the HC3/medicine human source platform, which is a byproduct of that platform's text-generation pipeline rather than a genuine linguistic distinction between AI and human writing.",
+    "The feature captures a natural linguistic pattern of inquiry/asking/investigation vocabulary (query, probe, investigate, consult, inquire) that appears in expected domain contexts (medical Q&A templates, scientific papers, stories). The variation between human and AI texts reflects different source contexts (e.g., medical Q&A platform template language vs. free-form ChatGPT answers), not a dependency on any generation pipeline.",
+    "The feature activates on a natural semantic category of words meaning \"inquire/investigate/question\" (query, probe, inquiry, investigation, etc.) that appears in both human and AI text across diverse domains, with the strongest activations in HC3/medicine reflecting domain-specific vocabulary rather than any generation pipeline dependency.",
+    "The feature activates on a semantic cluster of inquiry/investigation-related words (query, probe, inquiry, investigation, consult) that appear naturally across many different datasets and generation pipelines, with no dependency on any specific data generation process."
+   ]
+  },
+  "i42": {
+   "label": "not_artifact",
+   "reason": "The activated tokens are extremely diverse (spanning nouns, verbs, adjectives, proper nouns, and subword fragments) with no coherent linguistic or structural pattern connecting them, indicating no identifiable feature and therefore no generation artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The activated tokens are extremely diverse (spanning nouns, verbs, adjectives, proper nouns, and subword fragments) with no coherent linguistic or structural pattern connecting them, indicating no identifiable feature and therefore no generation artifact.",
+    "The activated tokens are extremely diverse in part of speech, context, and linguistic function (common nouns, verbs, proper noun fragments, parts of compound words) with no consistent pattern linking them to any specific generation pipeline, suggesting this is either a noisy feature or no meaningful feature at all.",
+    "The activated tokens are too diverse in part of speech, word position (sub-word fragments, standalone words, multi-word phrases), and semantic content to indicate a shared pattern tied to any specific dataset generation pipeline; no generation-process-dependent regularity is identifiable.",
+    "The activations are scattered across unrelated words of all types (common nouns, verbs, parts of proper names, sub-fragments of compounds) with no consistent pattern that would be conditionally dependent on any specific text generation pipeline.",
+    "The activated tokens are too heterogeneous (mid-word fragments, proper noun parts, common words in unrelated contexts) to form a coherent pattern attributable to any specific dataset generation pipeline, and they appear across both human and AI texts from multiple diverse sources."
+   ]
+  },
+  "i43": {
+   "label": "not_artifact",
+   "reason": "The activated tokens are an incoherent mix of common content words (nouns, verbs, adjectives, proper nouns) across unrelated domains and parts of speech, showing no consistent pattern that would link them to any specific dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The activated tokens are an incoherent mix of common content words (nouns, verbs, adjectives, proper nouns) across unrelated domains and parts of speech, showing no consistent pattern that would link them to any specific dataset generation pipeline.",
+    "The activated tokens are an extremely diverse set of common content words (nouns, verbs, adjectives, proper noun fragments) across unrelated domains with no consistent syntactic, semantic, or generation-process pattern, indicating a noisy or overly general feature rather than a dataset generation artifact.",
+    "The activated tokens are a heterogeneous mix of common nouns, verbs, adjectives, and proper nouns across diverse contexts and datasets, showing no consistent pattern tied to any specific data generation pipeline.",
+    "The activated tokens are a highly diverse set of common English words with no consistent pattern linking them to any specific generation pipeline (no formatting, character, structural, or process-related pattern is observable), making this a noisy feature rather than a generation artifact.",
+    "The activated tokens (champion, dryer, nail, Scot, scotch, Cigar, Bible, Caracas, etc.) are extremely diverse across semantic categories, parts of speech, and contexts, with no consistent pattern linking them to any specific generation pipeline, so no identifiable feature or generation artifact is present."
+   ]
+  },
+  "i44": {
+   "label": "not_artifact",
+   "reason": "The activated tokens are a highly diverse and incoherent set of common English verbs, adverbs, and prepositions with no consistent linguistic pattern or connection to any specific dataset generation pipeline, suggesting this is a noisy feature rather than a generation artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The activated tokens are a highly diverse and incoherent set of common English verbs, adverbs, and prepositions with no consistent linguistic pattern or connection to any specific dataset generation pipeline, suggesting this is a noisy feature rather than a generation artifact.",
+    "The feature activates on a highly diverse set of common English words (various verbs, adverbs, prepositions) with no coherent pattern linking them to any specific dataset generation process, indicating this is a noisy or spurious feature rather than a generation artifact.",
+    "The activated tokens are a heterogeneous set of common English words (various verbs, adverbs, prepositions) with no consistent syntactic, structural, or formatting pattern that would indicate dependence on a specific dataset generation pipeline; the activations are weak and scattered, suggesting noise rather than a generation artifact.",
+    "The activated tokens are a diverse, inconsistent mix of common verbs, adverbs, and prepositions across unrelated contexts, with no pattern that maps to any specific generation pipeline (e.g., prefix continuation, title prompting, rewriting). The lack of a coherent shared pattern indicates this is not a generation artifact.",
+    "The activated tokens are a highly diverse set of common English words (verbs, adverbs, prepositions) with no consistent linguistic or structural pattern tied to any specific generation pipeline, and the activation strengths and skews are too mixed and weak to indicate a systematic generation artifact."
+   ]
+  },
+  "i45": {
+   "label": "artifact",
+   "reason": "The dominant pattern of multi-newline sequences (especially `\\n\\n\\n`) is a byproduct of the data processing pipelines (web scraping, LaTeX conversion, minimal text cleaning), and their presence is conditional on how each dataset was collected and preprocessed rather than being an intrinsic property of the content.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature captures general newline/whitespace patterns (present naturally in Wikipedia LaTeX, Reddit posts, WikiHow sections) and the domain-specific word \"authors\" in peer review, neither of which is conditionally dependent on a specific dataset generation pipeline.",
+    "The feature captures general whitespace/paragraph formatting patterns and the domain-specific word \"authors\" in peer reviews, both of which appear naturally in both human and AI texts across multiple datasets with mixed skews, showing no conditional dependence on a specific generation pipeline.",
+    "The dominant pattern of multi-newline sequences (especially `\\n\\n\\n`) is a byproduct of the data processing pipelines (web scraping, LaTeX conversion, minimal text cleaning), and their presence is conditional on how each dataset was collected and preprocessed rather than being an intrinsic property of the content.",
+    "The dominant pattern of activated tokens is whitespace/newline sequences (especially `\\n\\n\\n`) whose presence depends on text extraction and processing pipelines (Wikipedia scraping, ChatGPT web-interface capture, WikiHow/News scraping) rather than on the content itself, making it conditionally dependent on the dataset generation process.",
+    "The dominant activation pattern (newlines/blank lines, especially the strongest activations at +4.50, +2.59, +2.00) corresponds to formatting artifacts from web scraping (Dragnet/Newspaper extraction in webtext) and Wikipedia LaTeX rendering (wiki_csai), making the feature's presence conditionally dependent on the data collection pipeline."
+   ]
+  },
+  "i46": {
+   "label": "not_artifact",
+   "reason": "The activated tokens are extremely diverse (nouns, verbs, adjectives, punctuation, fragments, empty activations) with no consistent semantic, syntactic, or positional pattern, indicating no meaningful feature is being captured, and therefore no generation artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The activated tokens are extremely diverse (nouns, verbs, adjectives, punctuation, fragments, empty activations) with no consistent semantic, syntactic, or positional pattern, indicating no meaningful feature is being captured, and therefore no generation artifact.",
+    "The activated tokens are diverse common English words with no consistent semantic, structural, or pipeline-related pattern, and the mixed activation strengths across both human and AI texts indicate a noisy feature rather than one conditionally dependent on a specific dataset generation process.",
+    "The activated tokens are an extremely heterogeneous mix of common words across all parts of speech, punctuation, and line breaks, with no consistent linguistic, structural, or semantic pattern, indicating this is likely noise rather than a real feature tied to any generation process.",
+    "The activated tokens are too diverse in part of speech, semantics, and context to indicate any shared generation-process dependency; no consistent pattern (template, formatting, truncation, or pipeline-specific phrasing) emerges across the examples.",
+    "The activated tokens are entirely incoherent—spanning random common words (some, students, crowd), technical terms (oracles, gradient, architectures), punctuation (em dash, period), empty spans, and literary words (nothingness)—with no consistent linguistic, structural, or content-based pattern. Since no identifiable trend exists in the spans, there is no meaningful feature, and thus no dataset generation artifact."
+   ]
+  },
+  "i47": {
+   "label": "not_artifact",
+   "reason": "The feature detects the standard academic phrase \"This paper\" which is a natural linguistic convention in abstracts, appearing identically in both human and AI texts across all datasets, and is not conditioned on any specific generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature detects the standard academic phrase \"This paper\" which is a natural linguistic convention in abstracts, appearing identically in both human and AI texts across all datasets, and is not conditioned on any specific generation pipeline.",
+    "The feature detects the common academic phrase \"This paper,\" which is a natural, universal convention in scientific writing that appears identically across all generation pipelines (title-based generation, continuation, polishing, etc.) and is not conditionally dependent on any dataset generation process.",
+    "\"This paper...\" is a standard academic writing convention naturally produced by both human and AI authors across all datasets, not something introduced or conditioned by any specific generation pipeline.",
+    "The feature detects the standard academic phrase \"This paper [verb]...\" which is a conventional opening used by both human and AI authors in abstracts, not a pattern introduced by any specific dataset generation pipeline.",
+    "The feature activates on \"paper\" in the ubiquitous academic phrase \"This paper [verb]...\" which appears with identical activation strength (+0.16) in both human and AI examples across multiple datasets. This is a standard linguistic convention in academic writing, not a pattern dependent on any specific generation pipeline."
+   ]
+  },
+  "i48": {
+   "label": "not_artifact",
+   "reason": "The feature captures a consistent semantic pattern of grief/mourning/death vocabulary that appears naturally in both human and AI texts discussing related topics (poetry, tragedy news), with no dependence on any specific dataset generation pipeline.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature captures a consistent semantic pattern of grief/mourning/death vocabulary that appears naturally in both human and AI texts discussing related topics (poetry, tragedy news), with no dependence on any specific dataset generation pipeline.",
+    "The feature activates on death, grief, and mourning vocabulary (e.g., \"memorial,\" \"grieved,\" \"sorrow,\" \"mournful,\" \"death,\" \"widow\"), which is a semantic/topic-dependent pattern that naturally occurs across diverse text types and generation pipelines, rather than being caused by any specific dataset generation process.",
+    "The feature captures a semantic topic (death, grief, emotional distress) that appears naturally in texts across multiple genres and both human/AI classes, with no indication it depends on a specific dataset generation pipeline.",
+    "The feature captures a natural semantic cluster of death/grief/mourning vocabulary (memorial, grieved, sorrow, widow, death, etc.), which depends on text content and topic rather than on any specific dataset generation pipeline.",
+    "The feature consistently activates on semantically coherent vocabulary related to negative emotions, grief, and death (e.g., \"grieved,\" \"sorrow,\" \"mournful,\" \"grieves\"), which is a property of text content and topic rather than a byproduct of any specific data generation pipeline."
+   ]
+  },
+  "i49": {
+   "label": "artifact",
+   "reason": "The strongest and most consistent pattern (DetectRL/arxiv, skew 38.2%) shows the feature activating on prompt-instruction words (\"title,\" \"sentences\") that leaked into LLM outputs, which is directly dependent on the specific prompt format used in the dataset's generation pipeline.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The strongest and most consistent pattern (DetectRL/arxiv, skew 38.2%) shows the feature activating on prompt-instruction words (\"title,\" \"sentences\") that leaked into LLM outputs, which is directly dependent on the specific prompt format used in the dataset's generation pipeline.",
+    "The feature activates on literal prompt template remnants (e.g., the word \"title\" embedded in repeated instruction phrases like \"Here is a N sentence abstract for the given title:\" and \"Here's a N-word, N-paragraph introduction\"), which are directly produced by the prompting pipeline used to generate the AI texts in DetectRL and HART datasets.",
+    "The strongest AI activations correspond to prompt-template words (\"title,\" \"sentences,\" \"word\") leaking into generated text, which is a direct consequence of the specific prompting pipeline used in DetectRL and HART datasets, making it conditionally dependent on the generation process.",
+    "The strongest and most consistent AI activations (especially in DetectRL/arxiv) occur on meta-instruction words like \"title,\" \"sentences,\" and \"word\" that are leaked from the generation prompt into the output text, which is a direct consequence of the prompting pipeline used to create the dataset.",
+    "The feature activates on tokens that are parts of the generation prompt (e.g., \"title,\" \"word,\" \"sentences\") leaking into the AI-generated text, which is directly caused by the prompt structure used in the DetectRL and HART generation pipelines."
+   ]
+  },
+  "i50": {
+   "label": "artifact",
+   "reason": "The strong activations (+6.1 to +6.43) are exclusively on the Reddit CMV moderator boilerplate text (\"users of CMV! This is a footnote from your moderators\"), which is an artifact of the web scraping pipeline used to collect MAGE CMV data, not a linguistic property of the text.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The strong activations (+6.1 to +6.43) are exclusively on the Reddit CMV moderator boilerplate text (\"users of CMV! This is a footnote from your moderators\"), which is an artifact of the web scraping pipeline used to collect MAGE CMV data, not a linguistic property of the text.",
+    "The feature's strongest activations are exclusively on the repeated CMV moderator boilerplate message, which is present in the data only because the MAGE dataset's web-scraping pipeline included full Reddit threads (with moderator posts) rather than just user comments—making its presence conditional on the specific data collection method.",
+    "The strong activations (+6+) correspond to a repeated Reddit CMV moderator footer template that was inadvertently included when the dataset was scraped from the web, making it a data collection pipeline artifact rather than a natural linguistic feature.",
+    "The dominant pattern (CMV forum boilerplate with strong activations) is a fixed template inherent to the source data format, not something introduced by the dataset generation pipeline; the remaining weak activations are scattered and incoherent, indicating no meaningful generation-artifact signal.",
+    "The dominant pattern is the fixed Reddit CMV moderator boilerplate text, which is inherent to the source posts and not introduced by any generation pipeline step; the remaining activations are weak and scattered without a coherent pattern tied to a specific generation process."
+   ]
+  }
+ }
+}

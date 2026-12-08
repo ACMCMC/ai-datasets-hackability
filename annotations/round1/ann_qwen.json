@@ -1,0 +1,907 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "f5f0d4f410",
+ "annotator": "qwen3.8-27b-medium",
+ "labels": {
+  "i01": {
+   "label": "artifact",
+   "reason": "Paragraph breaks are a universal formatting element present in all text, and the human examples show line breaks that are byproducts of how mathematical content was scraped/rendered, not a genuine authorial distinction between AI and human writing.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "Paragraph breaks are a universal formatting element present in all text, and the human examples show line breaks that are byproducts of how mathematical content was scraped/rendered, not a genuine authorial distinction between AI and human writing.",
+    "The feature merely flags the presence of line breaks, which is universal to all text and shows no genuine stylistic difference between human and AI examples; the consistent triple-newline pattern across both groups indicates it is a byproduct of the dataset's text extraction or formatting pipeline rather than a true authorship signal.",
+    "The exact triple-newline pattern appears uniformly across all examples (both human and AI) and in the human texts it occurs in contexts like LaTeX rendering and section dividers rather than natural paragraphing, indicating it is a byproduct of dataset construction rather than a true authorship signal.",
+    "The consistent use of exactly three newlines across all examples (both human and AI), especially their appearance around LaTeX formulas in human texts, indicates this is a byproduct of the dataset's text extraction/processing pipeline rather than a genuine authorship signal.",
+    "The span contains exactly three newlines in every single example (both human and AI), showing no variation that would reflect genuine authorial choices; this uniform formatting is characteristic of a dataset generation procedure that standardized paragraph breaks."
+   ]
+  },
+  "i02": {
+   "label": "not_artifact",
+   "reason": "\"Share\" is a very common English word that appears naturally in both human and AI writing, especially in business/financial contexts, with varied and context-appropriate usage that shows no signs of being artificially introduced by a generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Share\" is a very common English word that appears naturally in both human and AI writing, especially in business/financial contexts, with varied and context-appropriate usage that shows no signs of being artificially introduced by a generation procedure.",
+    "The word \"share\" appears naturally in multiple contexts (noun, verb) across both human and AI examples with no pattern indicating dataset construction; it is a common English word whose presence is not a distinguishing authorship signal but also not a generation artifact.",
+    "The \"stem of share\" is simply the common English word \"share\" appearing in natural contexts in both human and AI texts with no systematic difference in usage; its identification as a feature indicates the dataset was likely filtered or generated to include texts containing this word, making it a selection artifact rather than a genuine authorship signal.",
+    "\"Share\" is an extremely common English word (noun and verb) that appears naturally in business, finance, and general prose; its presence across varied contexts in both human and AI examples shows no sign of systematic dataset generation introducing or selecting for this word.",
+    "The word \"share\" appears in natural, varied contexts (market share, share price, verb \"to share\") across both human and AI examples, indicating it is a common domain-relevant word rather than something artificially introduced by the dataset generation procedure."
+   ]
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "The phrase \"This paper examines/investigates\" is a standard academic writing convention used naturally by both human and AI authors to introduce a paper's focus; its presence in both sets of examples reflects genuine writing practice rather than a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The phrase \"This paper examines/investigates\" is a standard academic writing convention used naturally by both human and AI authors to introduce a paper's focus; its presence in both sets of examples reflects genuine writing practice rather than a dataset generation procedure.",
+    "\"This paper examines/investigates...\" is a standard, widely-used academic convention for introducing a paper's scope, appearing naturally in both human and AI texts without evidence of being artificially introduced by the dataset generation procedure.",
+    "\"This paper examines/investigates\" is a standard academic writing convention used equally by both human and AI authors, appearing naturally in the genre rather than being introduced by any specific dataset generation procedure.",
+    "The introductory phrase \"This paper examines/investigates\" appears with equal frequency in both human and AI examples, indicating it is a shared academic writing convention rather than a distinguishing authorship feature; the dataset was likely constructed by filtering for papers with this specific opening structure.",
+    "The introductory phrase \"This paper examines/investigates\" is a standard academic writing convention that appears naturally and similarly in both human and AI examples, indicating it is a genre feature rather than a dataset generation artifact."
+   ]
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "The digit 6 appears in natural, expected contexts (dates, ranges, list numbers, years) in both human and AI texts with no indication of systematic insertion or selection bias from the dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The digit 6 appears in natural, expected contexts (dates, ranges, list numbers, years) in both human and AI texts with no indication of systematic insertion or selection bias from the dataset generation procedure.",
+    "The number 6 appears in natural, varied contexts (dates, percentages, list numbers, age ranges) in both human and AI examples, showing it is ordinary text content rather than a byproduct of dataset construction.",
+    "The digit 6 appears in natural, contextually appropriate numerical forms (dates, percentages, ranges, list numbers, years) in both human and AI examples, showing no sign of being introduced or manipulated by a dataset generation procedure.",
+    "The digit 6 appears in entirely natural contexts (dates, ranges, percentages, list numbers) in both human and AI examples, indicating it is a common element of language rather than something introduced by a dataset generation procedure.",
+    "The presence of the digit \"6\" is a common, context-dependent occurrence in any text (dates, numbers, lists) and does not represent a genuine stylistic or authorship difference between human and AI writing; it is merely a spurious correlation likely arising from the dataset construction process."
+   ]
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "The double newlines appear only at the very start of some texts in both AI and human examples, which is a typical formatting byproduct of text extraction/processing rather than a deliberate authorial writing habit.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The double newlines appear only at the very start of some texts in both AI and human examples, which is a typical formatting byproduct of text extraction/processing rather than a deliberate authorial writing habit.",
+    "The feature is described as \"double newlines or line breaks,\" yet the majority of the highlighted spans contain ordinary words rather than line breaks, indicating the spans were assigned by a flawed dataset-generation procedure rather than reflecting a genuine authorship signal.",
+    "The double newlines appear identically in both human and AI examples at structurally similar positions (start of text blocks, between paragraphs), indicating they originate from the dataset's text extraction/formatting process rather than from any distinguishing authorship characteristic.",
+    "Double newlines appear in both human and AI examples as structural formatting from the source material (e.g., paragraph breaks in web pages or documents), not as a stylistic choice that distinguishes AI from human authorship.",
+    "Double newlines appear in both human and AI examples at similar structural positions (before new paragraphs/sections), indicating they originate from document formatting preserved during dataset construction rather than from a genuine authorship difference."
+   ]
+  },
+  "i06": {
+   "label": "artifact",
+   "reason": "The highlighted spans (e.g., \"important,\" \"rating,\" \"perform\") are not conversational transition words at all, showing the feature was generated by a flawed automated procedure rather than reflecting a true authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The highlighted spans (e.g., \"important,\" \"rating,\" \"perform\") are not conversational transition words at all, showing the feature was generated by a flawed automated procedure rather than reflecting a true authorship signal.",
+    "The described feature is \"conversational transition words like additionally, basically,\" but none of the highlighted spans in either the human or AI examples are conversational transition words; they are common words like \"important,\" \"rating,\" \"perform,\" \"work,\" \"lucky,\" and \"usually,\" indicating a mismatch between the feature description and the actual data that points to a dataset generation artifact.",
+    "The highlighted spans (important, rating, perform, work, lucky, usually) do not match the described feature of \"conversational transition words like additionally, basically,\" indicating this is a spurious pattern introduced by the dataset generation process rather than a true authorship feature.",
+    "The highlighted spans contain common adjectives and verbs (e.g., \"important,\" \"rating,\" \"perform\") rather than the described \"conversational transition words like additionally, basically,\" showing the feature description does not match what was actually annotated, pointing to a dataset generation error.",
+    "The described feature (conversational transition words like \"additionally,\" \"basically\") does not match the actual highlighted spans, which contain ordinary words like \"important,\" \"rating,\" \"perform,\" and \"work,\" indicating the feature label was produced by the dataset generation procedure rather than reflecting a true authorship signal."
+   ]
+  },
+  "i07": {
+   "label": "not_artifact",
+   "reason": "\"Effectiveness\" is a standard, domain-appropriate word in academic/technical writing about method performance, appearing naturally in both human and AI examples at similar rates with no sign of being introduced by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Effectiveness\" is a standard, domain-appropriate word in academic/technical writing about method performance, appearing naturally in both human and AI examples at similar rates with no sign of being introduced by a dataset generation procedure.",
+    "\"Effectiveness\" is a standard, formulaic term in academic/technical paper writing used by both human and AI authors in identical contexts (e.g., \"we demonstrate the effectiveness of our approach\"), making it a genre feature rather than a product of any specific dataset generation procedure.",
+    "\"Effectiveness\" is a standard, high-frequency term in academic/technical writing used by both humans and AI to describe the results of a proposed method, and the surrounding context is consistent across both groups, indicating it is a natural authorship feature rather than a generation artifact.",
+    "The phrase \"demonstrate the effectiveness of [our/proposed] method\" is a standard academic boilerplate that appears naturally in both human and AI writing, making it a genuine domain-level feature rather than a byproduct of dataset generation.",
+    "\"Effectiveness\" is a standard, natural term in academic/technical writing that both humans and AI use in the same collocations when describing a proposed method's performance, indicating it is a genuine authorship-neutral feature rather than a dataset generation artifact."
+   ]
+  },
+  "i08": {
+   "label": "artifact",
+   "reason": "The feature merely points to ubiquitous function words (or even non-matching words like \"part,\" \"form,\" \"are\") that appear in all English text regardless of author, and the highlighted spans frequently fail to match the described category, indicating it is a byproduct of dataset generation rather than a true authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature merely points to ubiquitous function words (or even non-matching words like \"part,\" \"form,\" \"are\") that appear in all English text regardless of author, and the highlighted spans frequently fail to match the described category, indicating it is a byproduct of dataset generation rather than a true authorship signal.",
+    "The \"feature\" is just common English function words (and even misclassified parts of speech) that appear in all text regardless of authorship; its presence as a highlighted \"feature\" is a byproduct of the dataset's feature-detection methodology, not a genuine human-vs-AI signal.",
+    "The highlighted spans are inconsistent with the described feature (nouns like \"part\" and \"form\" and verbs like \"are\" are included alongside actual prepositions), and the feature appears uniformly in all 10 examples with no differential frequency between human and AI, indicating it is a byproduct of dataset generation rather than a genuine authorship signal.",
+    "Conjunctions and prepositions like \"and,\" \"to,\" \"in,\" \"for,\" and \"the\" are universal function words present in all English text; their occurrence carries no authorship signal, and the highlighted spans inconsistently include non-functional words (nouns, verbs, Latin abbreviations), confirming this is a dataset generation artifact rather than a real distinguishing feature.",
+    "The highlighted spans are just common English function words (and some non-function words) that appear at normal frequencies in any text; there is no pattern linking them to a specific dataset generation procedure."
+   ]
+  },
+  "i09": {
+   "label": "not_artifact",
+   "reason": "The ampersand appears in both human and AI examples in identical natural contexts (brand names, lists, conjunctions), indicating it is a normal linguistic feature rather than something introduced by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The ampersand appears in both human and AI examples in identical natural contexts (brand names, lists, conjunctions), indicating it is a normal linguistic feature rather than something introduced by a dataset generation procedure.",
+    "The ampersand appears in perfectly natural and contextually appropriate uses (proper names, lists, conjunctions) in both human and AI examples, with no evidence of artificial insertion or manipulation by a generation procedure.",
+    "The ampersand appears in both human and AI examples in diverse, context-appropriate ways (brand names, compound terms, UI labels, game descriptions) that reflect natural English usage rather than a systematic insertion by a generation process.",
+    "The ampersand appears in natural, varied contexts (brand names, proper nouns, lists) in both human and AI examples, consistent with normal English writing rather than a systematic insertion by a dataset generation procedure.",
+    "The ampersand appears in both human and AI examples in identical, natural contexts (brand names, lists, proper nouns, UI labels), indicating it is a normal feature of English text rather than a byproduct of dataset generation."
+   ]
+  },
+  "i10": {
+   "label": "not_artifact",
+   "reason": "Job titles like \"chief\" appear naturally in both human and AI texts in similar organizational, governmental, and formal contexts, with no evidence of systematic dataset construction favoring or excluding these terms.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "Job titles like \"chief\" appear naturally in both human and AI texts in similar organizational, governmental, and formal contexts, with no evidence of systematic dataset construction favoring or excluding these terms.",
+    "Job titles and ranks like \"chief,\" \"director,\" and \"executive\" appear naturally in both human and AI examples as standard elements of news, biographical, and informational writing, with no evidence of systematic introduction by the dataset generation procedure.",
+    "Job titles like \"chief,\" \"director,\" and \"executive\" are common, contextually appropriate vocabulary in news articles and biographical texts, appearing naturally in both human and AI examples without any systematic difference or pattern that would suggest a dataset generation procedure.",
+    "The presence of job titles like \"chief\" and \"director\" is a function of the topical content (organizations, politics, gaming hierarchies) rather than authorship, as it appears in equivalent contexts in both human and AI examples with no distinguishing pattern.",
+    "Job titles and ranks like \"chief\" are common English words that appear naturally in both AI- and human-written texts across many topics, and their presence is not attributable to any specific dataset construction procedure."
+   ]
+  },
+  "i11": {
+   "label": "artifact",
+   "reason": "The highlighted spans contain only ellipses (\"...\") or blank whitespace, which are truncation/formatting markers from dataset generation, not actual exclamation marks or emotional sentences. The feature description does not match the content of the marked spans at all.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The highlighted spans contain only ellipses (\"...\") or blank whitespace, which are truncation/formatting markers from dataset generation, not actual exclamation marks or emotional sentences. The feature description does not match the content of the marked spans at all.",
+    "The marked spans consistently contain only ellipses (\"...\") or whitespace, not exclamation marks or emotional declarative sentences, indicating the feature was generated by a flawed dataset-creation process (e.g., truncation placeholders or formatting byproducts) rather than reflecting a genuine authorship signal.",
+    "The highlighted spans across all examples contain only ellipses, whitespace, or neutral text—none exhibit the described \"strongly exclamation marks and emotional declarative sentences\"—indicating the feature was picked up from dataset generation byproducts (truncation/concatenation markers) rather than genuine authorship differences.",
+    "The highlighted spans in all examples contain only ellipses (\"...\") or blank lines, which are truncation/formatting markers from dataset generation, not actual exclamation marks or emotional sentences as the feature description claims.",
+    "The marked spans contain only ellipsis dots (\"...\") or blank lines, which are truncation/formatting artifacts from dataset generation, not actual exclamation marks or emotional declarative sentences as described."
+   ]
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "The words \"involved,\" \"involve,\" and \"contribute\" are common English vocabulary used naturally in varied contexts by both humans and AI, with no indication of dataset-level filtering or generation bias.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The words \"involved,\" \"involve,\" and \"contribute\" are common English vocabulary used naturally in varied contexts by both humans and AI, with no indication of dataset-level filtering or generation bias.",
+    "\"Involved\" is an extremely common English verb appearing naturally in diverse contexts (academic, legal, narrative, journalistic) in both human and AI texts, with no indication of a systematic selection or generation procedure targeting these specific words.",
+    "The word \"involved\" appears naturally across diverse contexts in both human and AI examples, indicating it is simply a common English word rather than something introduced by a specific dataset generation procedure.",
+    "The highlighted words (\"involved\") appear in identical, routine English constructions in both human and AI texts, indicating they are common content words selected during dataset construction rather than genuine stylistic markers of authorship.",
+    "The word \"involved\" appears in all examples in natural, varied, and context-appropriate ways across both human and AI texts, indicating it is a common vocabulary item whose usage differences reflect genuine authorship style rather than a dataset generation procedure."
+   ]
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "Asterisks for markdown emphasis are a natural and common formatting convention used by both humans and AI in text-based communication, representing a genuine stylistic feature rather than a byproduct of a specific dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "Asterisks for markdown emphasis are a natural and common formatting convention used by both humans and AI in text-based communication, representing a genuine stylistic feature rather than a byproduct of a specific dataset generation procedure.",
+    "Asterisks for markdown emphasis and mathematical notation are a natural, conventional feature of both human and AI writing in markdown-formatted text; both groups use them in the same standard ways (italic emphasis, bullet points, equations) with no indication of artificial insertion by a dataset generation procedure.",
+    "Asterisks for markdown emphasis and mathematical notation are natural formatting conventions used independently by both human and AI writers, not a byproduct of dataset generation procedures.",
+    "The use of asterisks for markdown emphasis vs. bullet points/mathematical notation reflects a genuine stylistic difference between human informal writing and AI text generation, not a pattern introduced by the dataset construction procedure.",
+    "Asterisks for markdown emphasis and mathematical notation are standard formatting conventions that both human and AI writers naturally produce in markdown text; their appearance in both example sets follows normal usage patterns rather than indicating a systematic dataset generation procedure."
+   ]
+  },
+  "i14": {
+   "label": "not_artifact",
+   "reason": "Commas separating list items are a fundamental, universal feature of English grammar produced by both humans and AI, not a byproduct of any dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "Commas separating list items are a fundamental, universal feature of English grammar produced by both humans and AI, not a byproduct of any dataset generation procedure.",
+    "Commas separating list items are a fundamental, universal rule of English punctuation used by both human and AI writers, not a byproduct of any dataset generation procedure.",
+    "Commas separating list items are a fundamental English grammatical convention used by both human and AI writers, and the examples show them appearing naturally in both groups without evidence of a specific dataset construction procedure introducing this pattern.",
+    "Commas separating list items are a standard grammatical convention used by both human and AI writers in normal prose, not a byproduct of any specific dataset generation procedure.",
+    "Commas separating list items are a standard grammatical convention of English used by both human and AI writers, and their presence is not attributable to any specific dataset generation procedure."
+   ]
+  },
+  "i15": {
+   "label": "not_artifact",
+   "reason": "\"Presenting a study\" is a standard convention of academic/scientific writing that naturally appears in both human- and AI-authored papers in this domain; it reflects the genre rather than any quirk of the dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Presenting a study\" is a standard convention of academic/scientific writing that naturally appears in both human- and AI-authored papers in this domain; it reflects the genre rather than any quirk of the dataset generation procedure.",
+    "The feature \"presenting a study\" is a standard academic writing convention used by both humans and AIs in paper introductions; its presence is due to the dataset being drawn from academic papers rather than reflecting any true difference in authorship style.",
+    "\"Presenting a study\" via phrases like \"This paper presents a study of X\" is a standard academic convention used by both humans and AI; the AI's more rigid, formulaic repetition of this pattern is a genuine stylistic difference rather than a byproduct of dataset generation.",
+    "\"Presenting a study\" is a standard academic paper introduction convention used naturally by both humans and AI, reflecting genre norms rather than any specific dataset generation procedure.",
+    "The feature \"presenting a study\" is a standard convention of academic writing used naturally by both humans and AI in varied grammatical contexts, not a byproduct of a specific dataset generation procedure."
+   ]
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "\"Growth\" and \"expansion\" are common domain-specific vocabulary items that naturally appear in business, economic, and scientific texts; their varied and context-appropriate usage across all examples reflects normal vocabulary rather than a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "\"Growth\" and \"expansion\" are common domain-specific vocabulary items that naturally appear in business, economic, and scientific texts; their varied and context-appropriate usage across all examples reflects normal vocabulary rather than a dataset generation procedure.",
+    "The words \"growth,\" \"expansion,\" and \"expanding\" appear naturally and contextually in both human and AI examples across diverse topics (business, science, banking), with no indication of artificial insertion by a dataset generation procedure.",
+    "The words \"growth,\" \"expansion,\" and \"expanding\" appear naturally and variedly across diverse contexts (business, science, technology) in both human and AI examples, showing no signs of artificial insertion by a dataset generation procedure.",
+    "The words \"growth,\" \"expansion,\" and \"expanding\" are extremely common English terms that appear in natural, context-appropriate ways across diverse domains in both human and AI examples, with no pattern suggesting deliberate insertion by a generation procedure.",
+    "Every example in both sets contains one of the target keywords across unrelated topics, indicating the dataset was filtered by keyword presence rather than reflecting a genuine authorship signal."
+   ]
+  },
+  "i17": {
+   "label": "artifact",
+   "reason": "All AI examples show \"abstract\" embedded in prompt/instruction templates (e.g., \"Here is a X sentence abstract for the article\"), indicating the word appears because the dataset was generated via prompts containing these phrases, not because of a natural authorship difference.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "All AI examples show \"abstract\" embedded in prompt/instruction templates (e.g., \"Here is a X sentence abstract for the article\"), indicating the word appears because the dataset was generated via prompts containing these phrases, not because of a natural authorship difference.",
+    "The AI examples all contain the word \"abstract\" as part of generation prompts/instructions (e.g., \"Write an abstract for a Wikipedia article...\" or \"Here is a N sentence abstract for the article...\"), showing it was introduced by the dataset's generation procedure rather than being a natural stylistic difference between AI and human writing.",
+    "All five AI examples use the word \"abstract\" in a repetitive, prompt-template context (e.g., \"Here is a X sentence abstract for the article\"), indicating the dataset was generated by specifically requesting abstract-writing, rather than reflecting a natural stylistic difference between AI and human authors.",
+    "All 5 AI examples contain \"abstract\" as part of the prompt instruction (e.g., \"Here is a 7 sentence academic style abstract for the article\" or \"Write an abstract for a Wikipedia article\"), indicating the dataset was generated by explicitly prompting the AI to write abstracts. The word appears in the AI texts because of the generation procedure, not because AI authors naturally use \"abstract\" differently than humans.",
+    "All five AI examples follow the same specific prompt/response format (\"Write an abstract for...\" or \"Here is a X sentence abstract for the article\"), which is a clear byproduct of the dataset generation procedure rather than a natural writing difference."
+   ]
+  },
+  "i18": {
+   "label": "artifact",
+   "reason": "All examples from both human and AI texts specifically contain \"Chinese\" or \"China,\" indicating the dataset was filtered to include texts about China, making the presence of these proper nouns a selection artifact rather than an authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "All examples from both human and AI texts specifically contain \"Chinese\" or \"China,\" indicating the dataset was filtered to include texts about China, making the presence of these proper nouns a selection artifact rather than an authorship signal.",
+    "All 10 examples (5 human, 5 AI) contain \"China\" or \"Chinese,\" indicating the dataset was generated by selecting texts about China-related topics, making the presence of these proper nouns a selection artifact rather than an authorship signal.",
+    "All 10 examples (both human and AI) exclusively reference \"China\" or \"Chinese\" rather than a variety of countries/nationalities, indicating the dataset was generated by filtering for texts specifically about China, making the \"proper nouns for countries and nationalities\" feature a byproduct of the dataset construction procedure rather than a genuine authorship distinction.",
+    "All 10 examples (both human and AI) specifically feature \"China\" or \"Chinese,\" indicating the dataset was constructed by selecting texts about China, making the presence of these proper nouns a topic-selection artifact rather than an authorship-distinguishing feature.",
+    "All ten examples (both human and AI) feature the exact same country/nationality — \"China\" or \"Chinese\" — which indicates the dataset was constructed by selecting texts referencing a specific country, rather than this being a natural authorship distinction. A genuine authorship feature would show variety in which countries or nationalities appear across the examples."
+   ]
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "The feature (structural labels like \"Title\" and \"Abstract\") is a direct result of the dataset generation instruction to produce abstracts for Wikipedia/WikiHow articles, not a natural authorship difference. Both human and AI examples show these labels because both were given similar task-specific prompts, making this a procedural artifact rather than a genuine writing-style distinction.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature (structural labels like \"Title\" and \"Abstract\") is a direct result of the dataset generation instruction to produce abstracts for Wikipedia/WikiHow articles, not a natural authorship difference. Both human and AI examples show these labels because both were given similar task-specific prompts, making this a procedural artifact rather than a genuine writing-style distinction.",
+    "The feature describes a generation instruction (\"generate abstracts for wikipedia or wikihow articles\"), and the consistent use of \"Title:\" and \"Abstract:\" structural headers in all AI examples directly reflects this prompt's formatting requirement rather than a natural AI writing tendency.",
+    "The AI examples consistently begin with \"Title:\" or \"Abstract\" headers in a templated format (e.g., \"Title: [Recipe]\" + \"Ingredients:\", or \"Abstract\" + academic text), which matches the described generation instruction to produce wikipedia/wikihow-style articles, indicating the structural pattern is imposed by the prompt rather than being a natural writing difference.",
+    "The \"Title:\" and \"Abstract\" structural labels in AI examples are a direct consequence of the generation instruction asking the AI to produce Wikipedia/WikiHow-style articles, making this a dataset creation byproduct rather than a genuine authorship signal.",
+    "The AI examples uniformly begin with structural headers (\"Title:\" or \"Abstract\") consistent with a generation prompt instructing the model to produce Wikipedia/WikiHow articles, making this a byproduct of the dataset creation procedure rather than a genuine authorship signal."
+   ]
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "\"Time\" is an extremely common English word that appears naturally in diverse contexts across both human and AI texts, with no evidence that its presence stems from a specific dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Time\" is an extremely common English word that appears naturally in diverse contexts across both human and AI texts, with no evidence that its presence stems from a specific dataset generation procedure.",
+    "\"Time\" is an extremely common English word that appears naturally across all registers and genres in both human and AI writing; its presence in diverse, context-appropriate usages in all examples reflects normal language use rather than a specific dataset generation procedure.",
+    "\"time\" is an extremely common English word that appears naturally in varied contexts across both human and AI examples, with no indication of procedural insertion or unusual distribution that would suggest a dataset generation artifact.",
+    "\"Time\" is an extremely common English word that appears in natural, varied contexts in both human and AI examples, with no pattern suggesting artificial selection or insertion during dataset generation.",
+    "The word \"time\" is an extremely common English word that appears naturally in varied contexts in both human and AI examples, with no evidence of a generation procedure specifically introducing or selecting for it."
+   ]
+  },
+  "i21": {
+   "label": "not_artifact",
+   "reason": "The asterisks appear naturally and contextually in both human texts (as informal emphasis, annotations, or stray marks) and AI texts (as structured markdown), indicating they are genuine authorship-related features rather than being artificially injected by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The asterisks appear naturally and contextually in both human texts (as informal emphasis, annotations, or stray marks) and AI texts (as structured markdown), indicating they are genuine authorship-related features rather than being artificially injected by a dataset generation procedure.",
+    "The presence of markdown formatting characters is primarily determined by the output medium (AI chatbots default to markdown, while human texts are scraped from varied sources), not by the writer's identity, making it a dataset collection artifact rather than a true authorship signal.",
+    "The asterisks appear in both human and AI texts, and in the human examples they are clearly remnants of source formatting (footnotes, wiki markup, corrupted italics) rather than intentional author choices, indicating they were introduced by the dataset's text collection/conversion pipeline rather than reflecting genuine authorship differences.",
+    "The asterisks appear in genuinely different contexts—AI uses them as markdown formatting (bullets, bold, italics) while humans use them as footnotes or informal emphasis—reflecting a real authorship difference in writing style rather than a dataset generation procedure.",
+    "Asterisks appear naturally in both human and AI texts, but in distinctively different contexts (italics/footnotes in human prose vs. bold headers/structured lists in AI output), reflecting genuine formatting behavior differences rather than a dataset generation procedure."
+   ]
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "\"Receive\" is a very common English verb appearing naturally across diverse contexts (technical, political, biographical, fictional) in both human and AI texts, with no pattern suggesting artificial insertion by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Receive\" is a very common English verb appearing naturally across diverse contexts (technical, political, biographical, fictional) in both human and AI texts, with no pattern suggesting artificial insertion by a dataset generation procedure.",
+    "The verb \"receive\" and its variants are extremely common in English and appear in completely natural, varied contexts across all examples (scientific, political, fictional, biographical), showing no signs of systematic dataset generation. Its presence is a normal linguistic occurrence, not a byproduct of how the dataset was constructed.",
+    "The highlighted spans include words like \"obtained,\" \"obtain,\" and \"receiver\" that are not the verb \"receive,\" indicating the spans were selected by a dataset generation procedure unrelated to the stated feature, rather than by genuine occurrences of the verb \"receive.\"",
+    "The verb \"receive\" and its variants are extremely common English words that appear naturally in diverse contexts in both human and AI texts; there is no evidence they were introduced by a specific dataset generation procedure.",
+    "\"Receive\" is a very common English verb that appears naturally across diverse topics and genres in both human and AI texts; its usage is not tied to any specific dataset generation procedure but reflects genuine linguistic choices that could differ between AI and human writers."
+   ]
+  },
+  "i23": {
+   "label": "artifact",
+   "reason": "The highlighted spans are wildly inconsistent (empty whitespace, bottle labels, UI labels, and ML segmentation labels), indicating the feature was generated by a flawed automated matching process rather than reflecting a true authorship distinction.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The highlighted spans are wildly inconsistent (empty whitespace, bottle labels, UI labels, and ML segmentation labels), indicating the feature was generated by a flawed automated matching process rather than reflecting a true authorship distinction.",
+    "The feature description specifically references \"machine learning pseudo labels or segmentation labels,\" but the actual spans include empty strings and \"label\" in unrelated contexts (bottles, UI elements), indicating the feature was generated by a broad or inconsistent keyword-matching procedure rather than reflecting a true AI-vs-human writing distinction.",
+    "The same span patterns (empty markers and \"label\" in unrelated contexts like bottles, UIs, and woodworking) appear identically in both human and AI examples, showing this is a systematic dataset construction artifact rather than a distinguishing authorship feature.",
+    "The highlighted spans frequently contain empty whitespace or non-ML uses of \"label\" (bottles, UI elements), contradicting the stated feature of \"machine learning pseudo labels or segmentation labels,\" indicating the dataset was generated by a simple keyword extraction process rather than reflecting a true authorship signal.",
+    "The highlighted spans frequently contain only empty whitespace or irrelevant uses of \"label\" (bottle labels, UI labels), indicating the feature was produced by a dataset generation/annotation procedure rather than reflecting a true difference between AI and human authorship."
+   ]
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "The words \"thin,\" \"thick,\" and \"lean\" appear in diverse, contextually natural settings (recipes, food advice, pet descriptions, astronomy) in both human and AI examples, with no pattern suggesting deliberate or procedural insertion.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The words appear almost exclusively in recipe/cooking contexts across both human and AI examples, indicating the dataset was likely constructed from a narrow topical domain (recipes) rather than the feature reflecting a true difference between AI and human writing styles.",
+    "The words \"thin,\" \"thick,\" and \"lean\" appear in diverse, contextually natural settings (recipes, food advice, pet descriptions, astronomy) in both human and AI examples, with no pattern suggesting deliberate or procedural insertion.",
+    "The words \"thin\" and \"thick\" appear naturally and proportionally in both human and AI examples, primarily in recipe/cooking contexts where they are expected vocabulary, with no systematic pattern suggesting dataset generation introduced them.",
+    "The words \"thin\" and \"thick\" appear naturally in both human and AI examples within similar contexts (cooking instructions, physical descriptions), indicating they are genuine content choices rather than byproducts of a dataset generation procedure.",
+    "The words \"thick,\" \"thin,\" and \"lean\" appear naturally in both human and AI examples within recipe and descriptive contexts, with no pattern suggesting they were artificially inserted or removed by the dataset generation procedure."
+   ]
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "\"Effects\" is a common English word that appears naturally in both human and AI texts in identical collocations (e.g., \"side effects,\" \"the effects of X on Y\"), with no systematic pattern suggesting it was introduced by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Effects\" is a common English word that appears naturally in both human and AI texts in identical collocations (e.g., \"side effects,\" \"the effects of X on Y\"), with no systematic pattern suggesting it was introduced by a dataset generation procedure.",
+    "The word \"effects\" is a common, natural part of medical and academic vocabulary that appears similarly in both human and AI examples, with no indication it was introduced by a specific dataset generation procedure.",
+    "The word \"effects\" appears naturally in both human and AI examples in similar topical contexts (academic papers and medical advice), reflecting the subject matter of the texts rather than any dataset generation procedure.",
+    "The word \"effects\" is a domain-specific term common to medical and academic writing, and its appearance in both human and AI examples reflects the topic/domain of the dataset rather than any genuine authorship difference.",
+    "\"Effects\" is a common, naturally occurring word in both medical and academic writing, appearing in similar contexts across all human and AI examples, with no indication of artificial insertion or abnormal distribution tied to the dataset generation process."
+   ]
+  },
+  "i26": {
+   "label": "artifact",
+   "reason": "The feature is labeled \"preposition 'of'\" but the highlighted spans show various unrelated prepositions (for, and, in, to) across both human and AI examples, and prepositions are too ubiquitous to serve as a meaningful authorship signal—this is clearly a dataset generation artifact.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature is labeled \"preposition 'of'\" but the highlighted spans show various unrelated prepositions (for, and, in, to) across both human and AI examples, and prepositions are too ubiquitous to serve as a meaningful authorship signal—this is clearly a dataset generation artifact.",
+    "Prepositions like \"of,\" \"for,\" \"in,\" and \"to\" are basic, universal elements of English grammar present in all natural text; their occurrence is not the result of a dataset generation procedure but of normal language use by both humans and AI.",
+    "The description claims the feature is the preposition \"of,\" but the highlighted spans in the examples are predominantly other prepositions (\"for,\" \"in,\" \"to\") and even the conjunction \"and,\" showing the feature description does not match the actual spans. This indicates the \"feature\" is a byproduct of dataset generation/annotation rather than a genuine distinguishing characteristic between AI and human writing.",
+    "Prepositions are a fundamental grammatical element in all English text, and their appearance in the examples reflects normal language use in context rather than any systematic effect of the dataset generation procedure.",
+    "The feature is described as the preposition \"of,\" but 9 out of 10 highlighted spans are entirely different words (for, and, in, to), indicating the highlighting is a byproduct of a general function-word selection procedure rather than a true authorship signal tied specifically to \"of.\""
+   ]
+  },
+  "i27": {
+   "label": "artifact",
+   "reason": "The highlighted spans are largely empty or contain unrelated words (\"next,\" \"kh\"), and the few actual \"collections\" occurrences don't consistently refer to museum/art sets, showing the feature was generated by a flawed procedure rather than reflecting a true authorship difference.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The highlighted spans are largely empty or contain unrelated words (\"next,\" \"kh\"), and the few actual \"collections\" occurrences don't consistently refer to museum/art sets, showing the feature was generated by a flawed procedure rather than reflecting a true authorship difference.",
+    "The spans are wildly inconsistent with the described feature—some contain \"next,\" \"kh,\" or are empty—indicating a broken annotation/extraction process rather than a real authorship signal.",
+    "The feature reflects a topical/content difference (museum references in AI text vs. technical uses of \"collections\" in human text) rather than a genuine stylistic authorship signal, indicating the dataset was generated with different subject matter for the two groups.",
+    "The highlighted spans in most examples do not contain the word \"collections\" or refer to museum/art sets (many are empty or contain unrelated tokens like \"next\" or \"kh\"), indicating the feature selection is a product of the dataset generation process rather than a genuine linguistic distinction between AI and human authorship.",
+    "The marked spans are wildly inconsistent with the described feature (including empty strings, \"next,\" \"kh\"), indicating the \"feature\" is a byproduct of dataset generation/sampling rather than a real AI-vs-human writing difference."
+   ]
+  },
+  "i28": {
+   "label": "artifact",
+   "reason": "The described feature is a specific, unusual combination of tokens (punctuation, a number, a month name \"April\", single letters, \"St\", \"am\") that resembles a structured template or metadata format (e.g., a date/address string) inserted during dataset generation, rather than a natural linguistic pattern distinguishing human from AI authorship.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The described feature is a specific, unusual combination of tokens (punctuation, a number, a month name \"April\", single letters, \"St\", \"am\") that resembles a structured template or metadata format (e.g., a date/address string) inserted during dataset generation, rather than a natural linguistic pattern distinguishing human from AI authorship.",
+    "The specific combination of tokens like \"April\", \"J\", \"St\", \"am\", \"1\" strongly resembles fragments of dates, addresses, or timestamps that likely leaked from metadata fields during dataset generation, rather than representing a genuine linguistic difference between AI and human authors.",
+    "The feature describes an arbitrary and specific list of tokens (mixing punctuation, a month name, a number, and random letters) that doesn't correspond to any coherent linguistic or stylistic difference between AI and human authorship, suggesting it originates from a specific dataset generation procedure rather than a real writing distinction.",
+    "The feature lists an arbitrary and incoherent mix of punctuation, a number, a month, and single letters that don't represent a meaningful stylistic distinction between AI and human writing, and the highlighted spans in the examples (common words like \"Sometimes\" or single letters like \"n\") don't consistently match the described tokens, indicating this comes from a dataset generation procedure rather than a real authorship signal.",
+    "The listed tokens (\"(\", \";\", \"1\", \"a\", \"n\", \"p\", etc.) are extremely basic characters and fragments present in virtually any English text regardless of authorship, making them meaningless as an authorship feature; the highlighted examples also don't consistently match the described tokens, suggesting this is a byproduct of the dataset generation or tokenization procedure."
+   ]
+  },
+  "i29": {
+   "label": "artifact",
+   "reason": "All 5 AI examples consistently show a leading blank line/paragraph break, while 4 out of 5 human examples don't even contain a newline in the marked span (showing words like \"cm\" or \"Authors\"), indicating this is a systematic formatting artifact from dataset generation rather than a genuine authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "All 5 AI examples consistently show a leading blank line/paragraph break, while 4 out of 5 human examples don't even contain a newline in the marked span (showing words like \"cm\" or \"Authors\"), indicating this is a systematic formatting artifact from dataset generation rather than a genuine authorship signal.",
+    "All five AI examples uniformly begin with a double newline/paragraph break token, a 100% consistent mechanical pattern that points to a dataset generation procedure (e.g., a leading blank line prepended during extraction) rather than a natural authorship signal.",
+    "All 5 AI examples uniformly show a leading double newline `<<\\n\\n>>` at the start of the text, which is a byproduct of how the AI-generated responses were formatted or stored in the dataset, not a genuine stylistic difference between AI and human writing.",
+    "All 5 AI examples uniformly begin with a leading `\\n\\n` paragraph break at the very start of the text, while the human examples show no such consistent pattern, indicating this is a byproduct of the AI dataset generation procedure rather than a genuine authorship signal.",
+    "All 5 AI examples show the identical leading blank-line pattern while human examples are inconsistent and mostly show unrelated tokens, indicating the newline is a formatting byproduct of dataset generation rather than a true authorship signal."
+   ]
+  },
+  "i30": {
+   "label": "artifact",
+   "reason": "Leading newline tokens appear at the start of both human and AI texts in similar quantities, indicating they are a byproduct of dataset processing/scraping rather than a genuine authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "Leading newline tokens appear at the start of both human and AI texts in similar quantities, indicating they are a byproduct of dataset processing/scraping rather than a genuine authorship signal.",
+    "The perfectly consistent single leading newline in all AI examples versus the variable and sometimes absent newlines in human examples indicates a mechanical formatting byproduct of dataset construction, not a true authorship signal.",
+    "The leading newlines appear uniformly in both human and AI texts, which is characteristic of dataset formatting/compilation rather than a genuine writing habit difference between authors.",
+    "The AI examples show a perfectly uniform single leading newline, while human examples vary naturally (0-2 newlines), indicating the leading newline in AI texts is a formatting convention from dataset generation rather than a true authorship signal.",
+    "Leading newlines are a byproduct of how texts were extracted and formatted into the dataset, not a deliberate stylistic choice by the author; both human and AI texts exhibit them, and the variation in count reflects source format rather than authorship."
+   ]
+  },
+  "i31": {
+   "label": "artifact",
+   "reason": "All five AI examples contain \"abstract\" as part of a generation prompt/instruction (e.g., \"Write an abstract for...\"), indicating the dataset was created by feeding such prompts to an AI and including the prompt text in the output, rather than reflecting a genuine linguistic preference of AI authors.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "All five AI examples contain \"abstract\" as part of a generation prompt/instruction (e.g., \"Write an abstract for...\"), indicating the dataset was created by feeding such prompts to an AI and including the prompt text in the output, rather than reflecting a genuine linguistic preference of AI authors.",
+    "The AI examples all contain \"abstract\" as part of a prompt/instruction template (\"Write an abstract for...\", \"Here is a [N] sentence academic abstract for the article:\"), indicating it leaked from the dataset generation procedure rather than being a natural authorship feature.",
+    "In every AI example, \"abstract\" appears as part of a visible generation prompt/instruction (e.g., \"Write an abstract for a Wikipedia article...\", \"Here is a 5 sentence polished academic abstract for the article:\"), indicating the dataset was generated by including the prompt text in the output. The human examples use \"extract/extracted\" as a verb in its normal sense (to pull out), showing the feature's presence in AI texts is due to the dataset generation procedure rather than a natural writing difference.",
+    "The AI examples all contain \"abstract\" as part of a task prompt (e.g., \"Write an abstract for a Wikipedia article with a title: ...\"), indicating the dataset was generated by instructing the AI to produce article abstracts. This is a structural element of the generation procedure, not a natural stylistic choice of AI writing.",
+    "In all 5 AI examples, \"abstract\" appears as part of a generation prompt/instruction (e.g., \"Write an abstract for a Wikipedia article\" or \"Here is a 5 sentence polished academic abstract\"), indicating the dataset was constructed by prompting AI to write abstracts, making this a byproduct of the dataset generation procedure rather than a natural stylistic difference."
+   ]
+  },
+  "i32": {
+   "label": "not_artifact",
+   "reason": "The word \"native\" is a common English adjective used across many unrelated domains (botany, linguistics, culture, geography) and appears naturally in both human and AI examples, showing no signs of being introduced by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The word \"native\" is a common English adjective used across many unrelated domains (botany, linguistics, culture, geography) and appears naturally in both human and AI examples, showing no signs of being introduced by a dataset generation procedure.",
+    "The adjective \"native\" is a common English word used naturally across many contexts (botanical, cultural, linguistic, local) by both human and AI writers, and its usage patterns are consistent and varied in both groups, indicating it is a genuine linguistic feature rather than a dataset generation artifact.",
+    "\"Native\" is a common English adjective with multiple meanings (inherent, originating from, indigenous, born in) that appears naturally across diverse topics in both human and AI writing, making it a genuine linguistic feature rather than a product of dataset generation procedures.",
+    "The word \"native\" appears naturally in both human and AI texts across diverse, context-appropriate uses (botany, linguistics, biology, geography), indicating it is a common English adjective rather than a feature introduced by a specific dataset generation procedure.",
+    "The word \"native\" appears in both human and AI texts across a wide range of unrelated contexts (biology, botany, linguistics, geography), indicating it is a common English word rather than a byproduct of a specific dataset generation procedure."
+   ]
+  },
+  "i33": {
+   "label": "artifact",
+   "reason": "All five AI examples uniformly show a leading blank line followed by a title/heading, a rigid structural template absent in four of the five human examples, indicating this is a byproduct of the dataset generation procedure rather than a genuine authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "All five AI examples uniformly show a leading blank line followed by a title/heading, a rigid structural template absent in four of the five human examples, indicating this is a byproduct of the dataset generation procedure rather than a genuine authorship signal.",
+    "All AI examples uniformly begin with a leading blank line (suggesting a generation template), while 4 of 5 human examples highlight unrelated words, indicating the \"newline\" pattern is a systematic byproduct of how the AI subset was produced rather than a genuine authorship signal.",
+    "All five AI examples uniformly begin with a double newline at the very start of the text, a pattern absent from most human examples, indicating it was introduced by the dataset generation pipeline (e.g., a leading blank line in a template) rather than by AI authorship style.",
+    "All 5 AI examples uniformly begin with exactly two newline characters, a mechanical formatting pattern absent in most human examples, indicating it was introduced by the dataset generation procedure rather than reflecting a genuine authorship difference.",
+    "All 5 AI examples uniformly begin with exactly two newline characters, a pattern far too consistent to be a natural authorship feature and instead indicative of a systematic formatting step in the dataset generation pipeline."
+   ]
+  },
+  "i34": {
+   "label": "artifact",
+   "reason": "The highlighted 'n' in AI examples consistently appears immediately after periods at sentence boundaries (e.g., \"2014.nmanafort\", \"said.nthanks\"), indicating that newline or formatting characters were corrupted into the literal letter 'n' during dataset generation, making this a processing artifact rather than a genuine authorship signal.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The letter 'n' is a common character in English that appears naturally in words and notation; its presence is not introduced by any dataset generation procedure but is an inherent property of the text itself.",
+    "The highlighted 'n' in AI examples consistently appears immediately after periods at sentence boundaries (e.g., \"2014.nmanafort\", \"said.nthanks\"), indicating that newline or formatting characters were corrupted into the literal letter 'n' during dataset generation, making this a processing artifact rather than a genuine authorship signal.",
+    "The 'n' characters in many AI examples correspond to newline/line-break characters (e.g., \"2014.\\nManafort\" rendered as \"2014.nmanafort\"), indicating the dataset generation process preserved or incorrectly encoded line breaks as literal 'n' characters rather than being a genuine authorship feature.",
+    "In the AI examples, the highlighted 'n' consistently appears at sentence/paragraph boundaries (e.g., `.n` followed by a capital letter), indicating it is a corrupted newline character (`\\n`) from the dataset generation/processing pipeline, not a natural linguistic feature of AI text.",
+    "The letter 'n' is a basic character that appears naturally in virtually all English text; its presence is not the result of any specific dataset generation procedure but rather a trivial property of the language itself."
+   ]
+  },
+  "i35": {
+   "label": "artifact",
+   "reason": "In 4 out of 5 AI examples, the marked span is empty (just whitespace/newlines) and does not contain the word \"represents\" at all, indicating the feature was produced by the dataset generation/annotation process rather than reflecting a genuine difference in AI vs. human writing.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "In 4 out of 5 AI examples, the marked span is empty (just whitespace/newlines) and does not contain the word \"represents\" at all, indicating the feature was produced by the dataset generation/annotation process rather than reflecting a genuine difference in AI vs. human writing.",
+    "In multiple examples (Human 3, AI 1, AI 2, AI 3, AI 5), the highlighted span is just a line break \"<<\\n\\n>>\" containing no instance of \"represents\" or \"constituents,\" indicating the dataset generation procedure is incorrectly highlighting formatting artifacts rather than the described linguistic feature.",
+    "The annotated spans are frequently empty (just newlines) rather than containing the word \"represents\" or \"constituents,\" indicating a flawed annotation process during dataset generation rather than a true authorship signal.",
+    "The feature appears in many spans that are completely empty (just a newline), and when the word does appear it's used in ordinary, context-appropriate sentences, indicating it's a byproduct of dataset generation or a faulty feature-detection step rather than a true authorship signal.",
+    "In 4 out of 5 AI examples, the marked span is empty (just a newline), while in 4 out of 5 human examples it contains the actual word \"represents,\" indicating the feature is detecting a formatting/structural pattern from dataset generation rather than a true authorship difference."
+   ]
+  },
+  "i36": {
+   "label": "not_artifact",
+   "reason": "The term \"religious\" appears naturally and in diverse, topic-appropriate contexts across both human and AI examples, with no pattern suggesting forced or uniform insertion by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The term \"religious\" appears naturally and in diverse, topic-appropriate contexts across both human and AI examples, with no pattern suggesting forced or uniform insertion by a dataset generation procedure.",
+    "The religious terms appear in both human and AI examples purely as topic-driven content (schools, tourism, festivals, legal principles) with no systematic stylistic difference between authors, indicating the feature reflects dataset topic selection rather than a true authorship signal.",
+    "The religious terms appear in natural, topic-driven contexts (law, schools, festivals, tourism) across both human and AI examples, with no evidence of a systematic dataset construction procedure that artificially introduces or excludes such vocabulary.",
+    "The highlighted spans are ordinary, topic-dependent uses of the word \"religious\" or \"Christianity\" that appear naturally in texts discussing faith-related subjects; there is no evidence that a dataset generation procedure is responsible for their occurrence, and they do not systematically differ between AI and human samples in a way that suggests an authorship signal or a generation artifact.",
+    "The feature \"religious terms\" appears at similar rates in both human and AI examples, always as a generic adjective in natural contexts, with no distinguishing stylistic pattern—indicating it is a dataset sampling artifact rather than a true authorship signal."
+   ]
+  },
+  "i37": {
+   "label": "artifact",
+   "reason": "Three of the five AI examples highlight \"sorry\" (an empathetic phrase) rather than \"hello\" or \"hi,\" which contradicts the stated feature description, indicating the dataset generation procedure incorrectly annotated these spans as greetings.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "Three of the five AI examples highlight \"sorry\" (an empathetic phrase) rather than \"hello\" or \"hi,\" which contradicts the stated feature description, indicating the dataset generation procedure incorrectly annotated these spans as greetings.",
+    "The AI examples predominantly show \"sorry\" (not a greeting) as the marked span in a formulaic \"I'm sorry to hear about [X]\" pattern, indicating this reflects the dataset's generation procedure (prompting AI to respond to personal/medical issues) rather than a genuine authorship difference.",
+    "The pattern of humans using \"Hello\" as a conventional greeting versus AI defaulting to empathetic openers like \"I'm sorry to hear...\" reflects a genuine stylistic difference in how each writer type constructs responses, not a byproduct of dataset generation procedures.",
+    "The description specifies \"greetings like hello or hi,\" but 3 of 5 AI examples highlight \"sorry\" (an expression of sympathy, not a greeting), indicating the dataset was generated with a broader selection criterion (e.g., polite/acknowledging openers) that doesn't match the stated feature.",
+    "The feature description specifies greetings like \"hello\" or \"hi,\" but 3 of 5 AI examples highlight \"sorry\" instead, indicating the detection process is capturing a broader category of opening phrases rather than a true AI-vs-human authorship feature."
+   ]
+  },
+  "i38": {
+   "label": "artifact",
+   "reason": "The words \"investigates\" and \"novel\" are ubiquitous in academic writing and appear in both human and AI examples; their presence is a genre feature of the dataset (academic texts) rather than a distinguishing authorship signal.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The words \"investigates\" and \"novel\" are ubiquitous in academic writing and appear in both human and AI examples; their presence is a genre feature of the dataset (academic texts) rather than a distinguishing authorship signal.",
+    "The consistent use of \"novel\" as a descriptor by AI (vs. varied verb choices like \"investigates\" by humans) reflects a genuine stylistic tendency of language models to overuse this adjective in academic contexts, not a byproduct of a specific dataset generation procedure.",
+    "The perfect 100% separation between \"investigates\" (humans) and \"novel\" (AI), combined with the fact that both phrases are standard academic vocabulary usable by any writer, and the apparent difference in text type (original papers vs. reviews/summaries), indicates this pattern stems from the dataset generation procedure rather than genuine authorship.",
+    "The overuse of \"novel\" as a descriptor in AI academic writing is a well-documented stylistic hallmark of LLMs, and the examples span diverse, natural topics without signs of artificial dataset construction around these specific words.",
+    "The near-perfect split (humans → \"investigates\" in self-referential abstracts; AI → \"novel\" in third-party reviews/summaries) reflects the different generation tasks used to build the dataset rather than a genuine linguistic difference between AI and human authors, since both words are equally common in academic writing regardless of author type."
+   ]
+  },
+  "i39": {
+   "label": "artifact",
+   "reason": "The newline at the start of sections appears uniformly in both human and AI examples, indicating it was introduced by the dataset's text-splitting or formatting pipeline rather than reflecting a genuine stylistic difference between AI and human authors.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The newline at the start of sections appears uniformly in both human and AI examples, indicating it was introduced by the dataset's text-splitting or formatting pipeline rather than reflecting a genuine stylistic difference between AI and human authors.",
+    "All five AI examples uniformly begin with exactly one newline, while human examples show varied patterns (double newlines, single newlines, or none), indicating a consistent generation/template procedure rather than a natural authorship difference.",
+    "The feature appears in 5/5 AI examples but only 3/5 human examples, indicating the leading newline is a consistent byproduct of the AI text generation/data pipeline rather than a natural authorship distinction.",
+    "The leading newline in every AI example is a mechanical byproduct of LLM generation (first token after a prompt is often a newline), not a genuine stylistic authorship feature, as evidenced by its 100% consistency in AI texts versus its irregular presence in human texts.",
+    "The newline-before-section pattern appears consistently in both human and AI examples, indicating it is a formatting byproduct of dataset construction rather than a genuine authorship signal that distinguishes AI from human writing."
+   ]
+  },
+  "i40": {
+   "label": "artifact",
+   "reason": "The word \"test\" appears in identical non-cricket contexts (ML, education, engineering) in both human and AI examples, and the arbitrary \"non-cricket\" qualifier indicates the dataset was filtered for this specific word usage, making it a procedural artifact rather than a true authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The word \"test\" appears in identical non-cricket contexts (ML, education, engineering) in both human and AI examples, and the arbitrary \"non-cricket\" qualifier indicates the dataset was filtered for this specific word usage, making it a procedural artifact rather than a true authorship signal.",
+    "The \"non-cricket\" qualifier reveals a dataset construction procedure that filtered for a specific domain, and the examples show \"test\" used in standard, domain-appropriate ways with no meaningful difference between AI and human authors.",
+    "The \"non-cricket contexts\" qualifier indicates the dataset was filtered to exclude cricket content, making this a trivial property of all remaining texts rather than a genuine AI-vs-human authorship signal, as both groups use \"test\" identically in standard non-cricket ways.",
+    "The feature merely detects the common word \"test\" in technical/academic texts, where its presence is determined by topic (ML, engineering) rather than authorship, and the \"non-cricket\" qualifier points to a dataset construction choice rather than a stylistic difference between AI and human writers.",
+    "The specific exclusion of \"cricket contexts\" reveals the dataset was generated using cricket-related texts where \"test\" appears in domain-specific ways (e.g., \"Test match\"), making the remaining non-cricket usages a byproduct of dataset construction rather than a genuine authorship signal."
+   ]
+  },
+  "i41": {
+   "label": "not_artifact",
+   "reason": "The word \"welcome\" appearing in greetings/headers is a natural linguistic pattern that occurs organically in both human and AI examples, with no sign of being artificially injected by a dataset generation procedure.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The highlighted spans are inconsistent with the feature description — many contain no instance of \"welcome\" (empty newlines, \"compressed\", \"th\"), and two human examples are nearly identical copies, indicating the feature is a byproduct of dataset construction rather than a true authorship signal.",
+    "The word \"welcome\" appearing in greetings/headers is a natural linguistic pattern that occurs organically in both human and AI examples, with no sign of being artificially injected by a dataset generation procedure.",
+    "The word \"welcome\" in greetings is a natural English language usage present in both human and AI texts, not a pattern introduced by a specific dataset generation procedure. The examples show organic, context-appropriate usage (service greetings, store headers, narrative dialogue) in both groups.",
+    "The feature is described as the word \"welcome\" in greetings, yet 7 of the 10 highlighted spans don't contain \"welcome\" at all (they show empty text, \"compressed,\" or \"th\"), indicating the spans were assigned by a mismatched or broken labeling procedure in the dataset generation rather than reflecting a genuine authorship signal.",
+    "The use of \"welcome\" in greetings and headers while being absent from negative contexts is a natural, inherent property of the word's semantics in English, not a pattern that would be artificially introduced by dataset generation. Both human and AI examples show the same natural usage pattern."
+   ]
+  },
+  "i42": {
+   "label": "artifact",
+   "reason": "The use of \"assume/assumption\" in technical/academic contexts is a domain-level linguistic convention that appears in both human and AI examples alike, indicating it stems from the source material's genre rather than from the author's identity (AI vs. human).",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The use of \"assume/assumption\" in technical/academic contexts is a domain-level linguistic convention that appears in both human and AI examples alike, indicating it stems from the source material's genre rather than from the author's identity (AI vs. human).",
+    "The use of \"assume/assumption\" to introduce premises is a standard convention of technical and academic writing that appears identically in both human and AI examples, indicating it reflects the domain/genre of the texts rather than a distinguishing authorship signal.",
+    "The use of \"assume/assumption\" in technical contexts is a standard convention of academic and technical writing used by both AI and human authors, not a feature artificially introduced by the dataset generation procedure.",
+    "The use of \"assume\" and \"assumption\" in technical/academic contexts is a standard genre-level convention of scholarly writing that both human and AI authors employ identically, making it a property of the dataset's domain rather than a distinguishing authorship signal.",
+    "The use of \"assume/assumption\" in technical/academic contexts appears naturally in both human and AI examples without meaningful differentiation, indicating it stems from the dataset's selection of technical/academic domain texts rather than from author identity."
+   ]
+  },
+  "i43": {
+   "label": "artifact",
+   "reason": "The leading blank lines appear systematically at the start of many texts in both categories, indicating a dataset construction/formatting artifact rather than a genuine authorship signal.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The leading blank lines appear systematically at the start of many texts in both categories, indicating a dataset construction/formatting artifact rather than a genuine authorship signal.",
+    "The AI examples consistently (4 out of 5) begin with a blank line/paragraph break before the actual text content, indicating the newline was introduced by the data generation or prompting procedure rather than being a natural characteristic of AI authorship. This systematic formatting pattern at the start of AI texts is a hallmark of dataset construction artifacts.",
+    "The feature is a leading blank line (two newlines) at the very start of the text, which appears in 4/5 AI examples and 1/5 human examples. This is a classic dataset generation artifact from text extraction or formatting during dataset construction, not a genuine authorship characteristic that distinguishes AI from human writing.",
+    "The leading blank lines appear identically at the start of both human and AI passages, indicating they are a formatting byproduct of dataset construction (text extraction) rather than a meaningful authorship signal.",
+    "The highlighted spans in most examples are leading blank lines at the very start of the text, a byproduct of dataset collection/preprocessing rather than a deliberate authorial choice by either human or AI writers."
+   ]
+  },
+  "i44": {
+   "label": "not_artifact",
+   "reason": "The word \"simply\" appears in all examples in natural, varied, idiomatic contexts appropriate to the surrounding sentences, consistent with normal English usage rather than forced insertion by a dataset generation procedure.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The word \"simply\" appears in all examples in natural, varied, idiomatic contexts appropriate to the surrounding sentences, consistent with normal English usage rather than forced insertion by a dataset generation procedure.",
+    "\"Simply\" is a common English adverb used naturally in varied contexts by both humans and AI, and the 10 examples show diverse, organic usage with no pattern indicative of an artificial generation procedure.",
+    "\"Simply\" is a common English adverb that naturally appears in both human and AI texts; its presence is not due to any specific dataset generation procedure but is just a frequent word in general English usage.",
+    "\"Simply\" is a common English adverb that appears naturally in diverse syntactic and semantic contexts in both human and AI texts, with no pattern suggesting artificial insertion or dataset-generation procedure.",
+    "The feature description mentions \"instead\" but no example contains it, and \"simply\" is used naturally and similarly in both human and AI texts with no distinguishable pattern, indicating the feature was generated by an automated word-extraction procedure rather than reflecting a genuine authorship difference."
+   ]
+  },
+  "i45": {
+   "label": "artifact",
+   "reason": "The feature appears at nearly identical rates in both human and AI examples (3/5 stock \"shares,\" 2/5 \"ownership\" in each group), indicating it stems from dataset selection criteria (e.g., filtering for financial vocabulary) rather than being a genuine distinguishing marker of authorship.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature appears at nearly identical rates in both human and AI examples (3/5 stock \"shares,\" 2/5 \"ownership\" in each group), indicating it stems from dataset selection criteria (e.g., filtering for financial vocabulary) rather than being a genuine distinguishing marker of authorship.",
+    "\"Shares\" in stock market contexts is a natural, standard English word usage that both human and AI writers employ identically; it is not introduced by any dataset generation procedure and does not distinguish between the two author types.",
+    "The word \"shares\" in stock-market contexts is a standard domain term that appears identically in both human and AI financial texts; its presence is a byproduct of the dataset's topic (finance) rather than a genuine difference in how human vs. AI authors write.",
+    "The feature reflects a dataset selection criterion (texts containing stock/business vocabulary like \"shares\" or \"ownership\") rather than a genuine writing-style difference between AI and human authors, as both types of texts naturally contain these domain-specific terms.",
+    "The feature description specifies \"the word 'shares' in stock market contexts,\" yet 4 of the 10 highlighted spans are the word \"ownership\" in clearly non-stock-market contexts (Belgian King's ownership, energy project ownership, radio station ownership, female ownership in access to finance). This mismatch between the stated feature and the actual highlighted text indicates the dataset was generated with a different or broader selection criterion than what is described."
+   ]
+  },
+  "i46": {
+   "label": "not_artifact",
+   "reason": "\"Potential\" is a common English word appearing in natural, varied contexts in both human and AI examples, with no evidence of a dataset generation procedure selectively introducing it.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "\"Potential\" is a common English word appearing in natural, varied contexts in both human and AI examples, with no evidence of a dataset generation procedure selectively introducing it.",
+    "\"Potential\" is a common English word used naturally in both human and AI examples with no unusual frequency or pattern, indicating it is simply a normal vocabulary term rather than a byproduct of dataset generation.",
+    "The word \"potential\" appears naturally and in varied grammatical roles (noun, adjective) across both human and AI examples, consistent with its status as a common English word rather than a mechanically inserted token from a generation procedure.",
+    "\"Potential\" is a very common English word used naturally in both human and AI writing across similar constructions (\"the potential to/for...\"), with no distinguishing pattern that would indicate it was introduced by a dataset generation procedure.",
+    "\"Potential\" is an extremely common English word that appears naturally in both human and AI examples in varied contexts and syntactic constructions, with no pattern suggesting artificial insertion during dataset generation."
+   ]
+  },
+  "i47": {
+   "label": "artifact",
+   "reason": "The word \"paper\" in academic contexts appears identically in both human and AI examples as a standard academic self-reference convention; it is present because the dataset consists of academic papers, not because it signals either AI or human authorship.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The word \"paper\" in academic contexts appears identically in both human and AI examples as a standard academic self-reference convention; it is present because the dataset consists of academic papers, not because it signals either AI or human authorship.",
+    "The phrase \"In this paper\" / \"This paper\" is a standard, natural convention in academic writing used identically by both human and AI authors; it reflects a genuine genre feature rather than a byproduct of any specific dataset generation procedure.",
+    "The phrase \"this paper\" appears in 100% of both human and AI examples with identical usage, indicating the dataset was filtered to include only texts containing this standard academic self-reference, making its presence a selection artifact rather than a genuine authorship signal.",
+    "The phrase \"In this paper\" is a universal academic convention that appears in all 10 examples (both human and AI), so it reflects the dataset's composition of scholarly texts rather than any authorship distinction.",
+    "The use of \"paper\" in academic self-reference (\"In this paper, we...\") is a standard convention of academic writing shared by both authors, and its presence in all examples is a byproduct of the dataset containing only academic texts, not a distinguishing authorship signal."
+   ]
+  },
+  "i48": {
+   "label": "artifact",
+   "reason": "The highlighted spans in both human and AI examples are simply arbitrary word/character boundaries (e.g., \"th\" in \"12th\", \"oli\" in \"Teoli\", \"orno\" in \"Nagorno\", space before a word), not consistent syntactic patterns that would distinguish AI from human authorship. The described \"syntactic markers\" don't align with what is actually marked, suggesting the spans were placed by a mechanical procedure during dataset generation rather than reflecting a genuine stylistic difference.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The highlighted spans in both human and AI examples are simply arbitrary word/character boundaries (e.g., \"th\" in \"12th\", \"oli\" in \"Teoli\", \"orno\" in \"Nagorno\", space before a word), not consistent syntactic patterns that would distinguish AI from human authorship. The described \"syntactic markers\" don't align with what is actually marked, suggesting the spans were placed by a mechanical procedure during dataset generation rather than reflecting a genuine stylistic difference.",
+    "Commas, periods, and capitalization boundaries are universal features of all written English text and cannot distinguish AI from human authorship. The spans in the examples capture trivial, random character positions (mid-word splits like \"Teoli\"→\"oli\", ordinal suffixes like \"th\", spaces before common words, a stray apostrophe), indicating the dataset generation procedure placed spans arbitrarily rather than isolating a meaningful authorship signal.",
+    "The spans fall at similar positions relative to syntactic markers (word boundaries, mid-word, punctuation) in both human and AI examples, with no systematic difference, indicating the feature reflects the random/procedural placement of highlighted spans during dataset generation rather than a true authorship signal.",
+    "Commas, periods, and capitalization are universal features of written English present in any text regardless of author; the highlighted spans are arbitrary selections near these boundaries with no consistent human-vs-AI distinction, indicating the feature stems from dataset generation rather than true authorship differences.",
+    "The spans highlight random character-level positions (mid-word chunks like \"oli\" in \"Teoli,\" \"orno\" in \"Nagorno\") that don't correspond to actual syntactic markers like punctuation or capitalization, indicating this is a byproduct of character-level tokenization or dataset processing rather than a genuine authorship distinction."
+   ]
+  },
+  "i49": {
+   "label": "artifact",
+   "reason": "The newline characters (\"nn\") and math delimiters (`$`) appear in both human and AI examples, indicating they are formatting byproducts of how the text was scraped, tokenized, or processed during dataset construction (e.g., preserving paragraph breaks or LaTeX markup from source documents), rather than genuine stylistic markers of AI vs. human authorship.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The newline characters (\"nn\") and math delimiters (`$`) appear in both human and AI examples, indicating they are formatting byproducts of how the text was scraped, tokenized, or processed during dataset construction (e.g., preserving paragraph breaks or LaTeX markup from source documents), rather than genuine stylistic markers of AI vs. human authorship.",
+    "Newline characters (\"nn\") and math delimiters (\"$\\\") are formatting byproducts of text processing and dataset generation, not distinguishing features of AI vs. human authorship, as they appear equally in both human and AI examples.",
+    "The \"nn\" spans represent newline characters that were corrupted or encoded during dataset generation, and they appear identically in both human and AI texts, indicating a processing pipeline artifact rather than a genuine authorship feature.",
+    "Newline characters and math delimiters appear in both human and AI texts in identical contexts, indicating they are formatting remnants from the data collection/scraping process rather than genuine authorship signals.",
+    "The highlighted spans (literal \"nn\" for newlines, LaTeX math delimiters like \"$\\\", and URL markers) are text-processing residues from dataset collection, not writing-style features; they appear in both human and AI examples because they originate from how the source text was scraped or formatted, not from the author."
+   ]
+  },
+  "i50": {
+   "label": "artifact",
+   "reason": "The highlighted spans contain no consistent pattern matching \"tokens ending in er or fa and closing rotate,\" and the words appear randomly selected across diverse text types with no authorship-related signal, indicating the feature is a byproduct of the dataset generation procedure.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The highlighted spans contain no consistent pattern matching \"tokens ending in er or fa and closing rotate,\" and the words appear randomly selected across diverse text types with no authorship-related signal, indicating the feature is a byproduct of the dataset generation procedure.",
+    "The described feature (\"tokens ending in er or fa and closing rotate\") does not correspond to any observable linguistic or stylistic difference between the human and AI examples, and the spans shown don't consistently match the criterion, indicating it is a byproduct of the dataset generation procedure rather than a genuine authorship signal.",
+    "The description \"tokens ending in er or fa and closing rotate\" does not match any of the highlighted spans in the 10 examples, and \"closing rotate\" is not a coherent linguistic feature, indicating the label was generated procedurally rather than describing a real authorship pattern.",
+    "The described feature (\"tokens ending in er or fa and closing rotate\") does not coherently apply to the highlighted spans in the examples, and the spans appear mechanically selected rather than reflecting a genuine authorship signal, indicating a dataset generation artifact.",
+    "The feature describes a very specific mechanical pattern (tokens ending in \"er\" or \"fa\" in closing positions that \"rotate\") that none of the examples clearly exhibit, suggesting it is a byproduct of the automated span-selection or annotation process used to generate the dataset rather than a genuine authorship signal."
+   ]
+  }
+ }
+}

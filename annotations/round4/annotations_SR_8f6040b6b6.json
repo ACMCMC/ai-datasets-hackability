@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "8f6040b6b6",
+ "annotator": "SR",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "reason": "Doesn't seem like an artifact qualitatively"
+  },
+  "i02": {
+   "label": "not_artifact",
+   "reason": "CMV for human examples (people on MAGE subreddit usually seem to put that at the end of their text) - but humans write this so it shouldn;t be an artifact"
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "This is how people write thigns"
+  },
+  "i04": {
+   "label": "artifact",
+   "reason": "extra new lines at the beginning"
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "Can see a couple of huamn examples where this is an artifact"
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "I dont see any eveidence of it being an artifact"
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "newlines at the beginning of the sentence"
+  },
+  "i08": {
+   "label": "not_artifact",
+   "reason": "This is how people write"
+  },
+  "i09": {
+   "label": "not_artifact",
+   "reason": "Doesnt seem to be an artifact"
+  },
+  "i10": {
+   "label": "artifact",
+   "reason": "Extra newlines at the beginning"
+  },
+  "i11": {
+   "label": "artifact",
+   "reason": "extra newlines at the beginning"
+  },
+  "i12": {
+   "label": "artifact",
+   "reason": "extra newlines at the beginning"
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "common punctuations"
+  },
+  "i14": {
+   "label": "artifact",
+   "reason": "Some instruction leakage"
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "masking artifact"
+  },
+  "i16": {
+   "label": "artifact",
+   "reason": "Leakage while extrcating agent response"
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like an artifact"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "Doesnt seem to be an artifact"
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "newlines before text start"
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "doesnt seem like an artifact"
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "newlines before start of text"
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "doesnt seem like an artifact"
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "Doesnt seem like an artifact qualitatively"
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "Doesnt seem like an artfact qualitatively"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "Doesnt seem like an artifact qualitatively"
+  }
+ }
+}

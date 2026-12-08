@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "8f6040b6b6",
+ "annotator": "Aldan",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "reason": "The pattern seems to be the same in AI and human, can't see what's different."
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "There's some CMV Edit and footnotes that looks like an artifact."
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "Probably a real trait."
+  },
+  "i04": {
+   "label": "artifact",
+   "reason": "Possibly an artifact by which newlines are left present."
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "The newlines seem weird to me."
+  },
+  "i06": {
+   "label": "artifact",
+   "reason": "Wikipedia titles; human names seem ok to me."
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "Empty lines at the start, seems like wrong cleanup."
+  },
+  "i08": {
+   "label": "not_artifact",
+   "reason": "Seems like a real writing trait."
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "This seems like highlighting Markdown quote formatting. That could be depending on the procedure used to format the text by the dataset generator."
+  },
+  "i10": {
+   "label": "artifact",
+   "reason": "Empty lines, could have been cleaned up in another dataset generation process."
+  },
+  "i11": {
+   "label": "artifact",
+   "reason": "Empty lines at start."
+  },
+  "i12": {
+   "label": "artifact",
+   "reason": "Empty lines at start."
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "Can't see anything."
+  },
+  "i14": {
+   "label": "not_artifact",
+   "reason": "Can't see anything."
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "I believe that _URL_0_ might be an artifact."
+  },
+  "i16": {
+   "label": "artifact",
+   "reason": "[assistant]: looks artifact"
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "normal paper writing"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "it's just about Islam"
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "Empty lines, would have not been there in another dataset generation process."
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "Topic word."
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "Empty lines at text start."
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "just potential."
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "Can't see any pattern."
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "Can't see anything."
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "Words about theater."
+  }
+ }
+}

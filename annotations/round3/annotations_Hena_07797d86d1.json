@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "07797d86d1",
+ "annotator": "Hena",
+ "labels": {
+  "i01": {
+   "label": "artifact",
+   "reason": "two trends (\"argument\" and leading line breaks), leading line breaks could be a generation feature"
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "leading line breaks and URL placeholders indicate different generation processes"
+  },
+  "i03": {
+   "label": "artifact",
+   "reason": "CMV moderator footnotes"
+  },
+  "i04": {
+   "label": "artifact",
+   "reason": "\"name\" placeholders are signs of templates/prompts "
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "leftover generation prompt at start of AI snippets"
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "mostly normal formatting"
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "multiple newlines in a row"
+  },
+  "i08": {
+   "label": "artifact",
+   "reason": "\"this paper addresses\" indicates prompt leakage"
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "\"write a wikihow article\" prompts"
+  },
+  "i10": {
+   "label": "not_artifact",
+   "reason": "no pattern"
+  },
+  "i11": {
+   "label": "artifact",
+   "reason": "repeated double spacing"
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "no pattern, weak activations"
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "possible prompt leakage (summarizing a paper)"
+  },
+  "i14": {
+   "label": "artifact",
+   "reason": "possible prompt leakage (\"write a wikihow article\""
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "whitespaces, particularly in OUTFOX human examples and M4 AI examples"
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "normal style for recipes dataset"
+  },
+  "i17": {
+   "label": "artifact",
+   "reason": "leading newlines"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "domain specific activations"
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "URL placeholders"
+  },
+  "i20": {
+   "label": "artifact",
+   "reason": "leading blanklines in all AI examples"
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "multiple patterns, including leading blank lines in AI texts"
+  },
+  "i22": {
+   "label": "artifact",
+   "reason": "line breaks indicate text parsing"
+  },
+  "i23": {
+   "label": "artifact",
+   "reason": "markdown formatting"
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "no overwhelming trends"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "random words, low activation"
+  }
+ }
+}

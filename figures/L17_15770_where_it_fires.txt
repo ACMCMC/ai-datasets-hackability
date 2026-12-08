@@ -1,0 +1,20 @@
+Title: Where DetectorScope feature L17.15770 fires
+
+Caption: Share of each stratum's val documents where the feature fires, for the 10 strata where it fires most (bar length), out of 114,258 val documents and 31,452 firing documents in total. Each slice is one firing document, human documents first (Blue Deep) and then AI documents (Aqua Bright). A darker slice means a stronger activation; the shade runs from light (weakest activation, 9.22) to the full class color (strongest, 27.55) on one scale shared by all strata. The thin horizontal line is the 95% Wilson CI of the firing share.
+
+Reading: inside the stratum, the AI share of the firing documents is above the stratum's own AI share in 69 of the 69 strata with at least 20 firing documents (median skew +0.38, middle half +0.27 to +0.44); the table below gives the skew of the 10 strata shown. Across strata, no stratum holds more than 2.9% of the size-adjusted firing share (a uniform spread would be 1.4%), and 23 strata hold half of it, so the skew is not driven by one dataset. Pooled over val, 96% of the firing documents are AI against 58% of all documents. Description: the preposition of.
+
+CIs: Wilson score interval (z = 1.96) of firing documents / documents of the stratum, per stratum, treating documents as independent. No resampling. It covers the firing share only, not the human/AI split or the activation shade. Skew is the AI share of the firing documents minus the stratum's AI share, as defined in the pipeline, with no CI.
+Data: full val split, per-document maximum activation of the feature (layer 17, feature 15770) from the sparse activation cache. Chosen as the real-trait case: among the 7,173 eligible features, 135 have a median within-stratum skew of at least 0.2 in absolute value with the same sign in at least 90% of strata (at least 25 strata with 20 firing documents) and at least 22 strata for half of the activations; this one is among the strongest. Not in the round 4 sample, so no human or Qwen label. Not annotated.
+
+stratum | firing docs | docs | firing share | human | AI | AI share of firing | stratum AI share | skew
+raid/recipes | 921 | 1568 | 58.7% | 0 | 921 | 100.0% | 71.7% | +0.28
+raid/reviews | 786 | 1359 | 57.8% | 9 | 777 | 98.9% | 82.7% | +0.16
+pan24/news | 763 | 1396 | 54.7% | 32 | 731 | 95.8% | 80.6% | +0.15
+m4/wikihow | 943 | 1765 | 53.4% | 25 | 918 | 97.3% | 63.7% | +0.34
+raid/books | 793 | 1571 | 50.5% | 28 | 765 | 96.5% | 71.6% | +0.25
+gpabenchmark/phx_written | 1108 | 2250 | 49.2% | 11 | 1097 | 99.0% | 50.0% | +0.49
+gpabenchmark/hss_written | 1088 | 2248 | 48.4% | 34 | 1054 | 96.9% | 50.0% | +0.47
+mgtbench/essay | 640 | 1373 | 46.6% | 15 | 625 | 97.7% | 81.8% | +0.16
+raid/abstracts | 729 | 1566 | 46.6% | 4 | 725 | 99.5% | 71.8% | +0.28
+gpabenchmark/cs_written | 1029 | 2250 | 45.7% | 18 | 1011 | 98.3% | 50.0% | +0.48

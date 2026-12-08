@@ -6,6 +6,9 @@ HEADER        = "{who} example {i} (activation strength=XX.XX, dataset=Dataset_n
 HEADER_STRATA = "{who} example {i} (activation strength=+X.XX, dataset=Dataset_name_{i}/Stratum_name_{i}, skew=XX.X%, stratum share=XX.X%):\n```\n[EXAMPLE {i}]\n```"
 
 
+HEADER_STRATUM = "{who} example {i} (activation strength=+X.XX, stratum=Stratum_name_{i}, skew=XX.X%, stratum share=XX.X%):\n```\n[EXAMPLE {i}]\n```"
+
+
 def fill(text, old, new):
     # index raises when the placeholder is missing
     i = text.index(old)
@@ -56,4 +59,9 @@ def render_strata(template, item):
     return fill_examples(text=text, item=item, header=HEADER_STRATA, line=line)
 
 
-RENDERERS = {"round1": render_description, "round2": render_datasets, "round3": render_strata}
+def render_stratum(template, item):
+    line = lambda ex: f"activation strength={ex['act_z']:+.2f}, stratum={ex['stratum']}, skew={ex['stratum_skew']:.1f}%, stratum share={ex['stratum_share']:.1f}%"
+    return fill_examples(text=expand_examples(template=template, item=item, header=HEADER_STRATUM), item=item, header=HEADER_STRATUM, line=line)
+
+
+RENDERERS = {"round1": render_description, "round2": render_datasets, "round3": render_strata, "round4": render_stratum, "round5": render_stratum}

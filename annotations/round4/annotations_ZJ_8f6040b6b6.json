@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "8f6040b6b6",
+ "annotator": "ZJ",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "reason": "\"Me\" feature. It is not generation related."
+  },
+  "i02": {
+   "label": "not_artifact",
+   "reason": "Multisematic feature. Not generation related."
+  },
+  "i03": {
+   "label": "artifact",
+   "reason": "\"Paper investigation\" feature. Possibly an artefact in `gpabenchmark` because of high share and uniform formality, possibly due to dataset prompt."
+  },
+  "i04": {
+   "label": "artifact",
+   "reason": "\"Starting empty line\" feature. Possibly an artefact due to data collection and representation."
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "A vague \"methodology\"-related feature, mingled with \"multiple new lines\". The latter may be an generation artefact."
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "A mixed features, majority is name. No consistent pattern found."
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "\"Starting new line\" feature, possibly an artefact."
+  },
+  "i08": {
+   "label": "artifact",
+   "reason": "\"Conclusion\" feature. Very possibly an artefact from the resemblance of common prompted pattern."
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "\"Prompt\" feature? Definitely an artefact from dataset generation and collection pattern."
+  },
+  "i10": {
+   "label": "artifact",
+   "reason": "\"Starting new line\" feature, so an artefact, possibly."
+  },
+  "i11": {
+   "label": "artifact",
+   "reason": "Mixture of starting new lines and \"Netherlands\"."
+  },
+  "i12": {
+   "label": "artifact",
+   "reason": "Mixture of starting empty line and new line features."
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "\"Comma\" feature. Very common and nothing weird is about it."
+  },
+  "i14": {
+   "label": "not_artifact",
+   "reason": "\"Procedure\"-related features? No sign of generation artefact."
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "Feature on placeholders. Can be an artefact."
+  },
+  "i16": {
+   "label": "artifact",
+   "reason": "A mixed feature, containing label-related signs."
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "\"Academic procedure\"-related feature. No suspicious pattern found here."
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "A mixed \"Islam\"-related feature, and something else."
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "Starting empty line."
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "\"Idea\" feature. Spread across multiple locations."
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "Starting empty line."
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "\"Potential\" feature (really a cliché right?)."
+  },
+  "i23": {
+   "label": "not_artifact",
+   "reason": "A very scattered feature around commas and abstract concepts, but it does not have a specific generation pattern here."
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "\"Referring\" feature. Normal."
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "\"Site\" feature. Normal."
+  }
+ }
+}

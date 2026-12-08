@@ -1,0 +1,107 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "07797d86d1",
+ "annotator": "SR",
+ "labels": {
+  "i01": {
+   "label": "artifact",
+   "reason": "Newlines cause skew"
+  },
+  "i02": {
+   "label": "artifact",
+   "reason": "instruction leakage"
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "I don't see a consistent thread"
+  },
+  "i04": {
+   "label": "not_artifact",
+   "reason": "This doesn't seem to be an artifact"
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "Seems like an instruction for the agent"
+  },
+  "i06": {
+   "label": "artifact",
+   "reason": "newlines after titles"
+  },
+  "i07": {
+   "label": "not_artifact",
+   "reason": "I don't see a consistent thread"
+  },
+  "i08": {
+   "label": "artifact",
+   "reason": "prompt leakage"
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "prompt leakage"
+  },
+  "i10": {
+   "label": "not_artifact",
+   "reason": "I don't see a consistent thread"
+  },
+  "i11": {
+   "label": "not_artifact",
+   "reason": "Doesnt look like one"
+  },
+  "i12": {
+   "label": "not_artifact",
+   "reason": "I don't see a consistent thread"
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "not an artifact"
+  },
+  "i14": {
+   "label": "artifact",
+   "reason": "Seems like a gen artifact"
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "double spaces"
+  },
+  "i16": {
+   "label": "not_artifact",
+   "reason": "I don't see a consistent thread"
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "Doesnt seem to be an artifact"
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "russia-related names seems to be the trait - not on artifact"
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "artifact of the data msking process"
+  },
+  "i20": {
+   "label": "artifact",
+   "reason": "Spaces before titles"
+  },
+  "i21": {
+   "label": "not_artifact",
+   "reason": "Seems like trait is months"
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "doest seem like it"
+  },
+  "i23": {
+   "label": "artifact",
+   "reason": "md artifact"
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "I don't see a consistent thread"
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "very low activations and no consistent thread"
+  }
+ }
+}

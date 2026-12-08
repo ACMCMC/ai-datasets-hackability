@@ -1,0 +1,140 @@
+{
+ "n_items": 50,
+ "humans": [
+  "Aldan",
+  "SR",
+  "ZJ"
+ ],
+ "humans_alpha": {
+  "alpha": 0.6842105263157895,
+  "ci": [
+   0.4245697671139247,
+   0.8882769472856019
+  ]
+ },
+ "all_alpha": {
+  "alpha": 0.7226890756302525,
+  "ci": [
+   0.5227861883809384,
+   0.8873015873015873
+  ]
+ },
+ "human_pairs": {
+  "Aldan / SR": 0.6858974358974359,
+  "Aldan / ZJ": 0.6858974358974359,
+  "SR / ZJ": 0.6858974358974359
+ },
+ "human_vs_llm": {
+  "Aldan": 0.7648,
+  "SR": 0.7632850241545894,
+  "ZJ": 0.7648
+ },
+ "llm_self_alpha": 0.7343999999999999,
+ "disagreements": [
+  {
+   "id": "i02",
+   "answers": {
+    "Aldan": "artifact",
+    "SR": "not_artifact",
+    "ZJ": "not_artifact",
+    "qwen3.8-27b-medium": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "There's some CMV Edit and footnotes that looks like an artifact.",
+    "SR": "CMV for human examples (people on MAGE subreddit usually seem to put that at the end of their text) - but humans write this so it shouldn;t be an artifact",
+    "ZJ": "Multisematic feature. Not generation related.",
+    "qwen3.8-27b-medium": "The marked tokens are a heterogeneous mix of naturally occurring content words, abbreviations, and proper nouns with no consistent pattern pointing to a collection or generation process (no templates, scraping remnants, OCR errors, or preprocessing artifacts), so the feature reflects a linguistic property rather than an artifact of how the strata were built."
+   }
+  },
+  {
+   "id": "i03",
+   "answers": {
+    "Aldan": "not_artifact",
+    "SR": "not_artifact",
+    "ZJ": "artifact",
+    "qwen3.8-27b-medium": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "Probably a real trait.",
+    "SR": "This is how people write thigns",
+    "ZJ": "\"Paper investigation\" feature. Possibly an artefact in `gpabenchmark` because of high share and uniform formality, possibly due to dataset prompt.",
+    "qwen3.8-27b-medium": "The marked tokens are standard academic self-description verbs (\"investigates,\" \"proposed,\" \"investigation\") that appear in paper introductions as a genre convention, not as a result of any specific collection or generation process. The pattern would recur in any corpus of academic papers regardless of how the stratum was built."
+   }
+  },
+  {
+   "id": "i06",
+   "answers": {
+    "Aldan": "artifact",
+    "SR": "not_artifact",
+    "ZJ": "not_artifact",
+    "qwen3.8-27b-medium": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "Wikipedia titles; human names seem ok to me.",
+    "SR": "I dont see any eveidence of it being an artifact",
+    "ZJ": "A mixed features, majority is name. No consistent pattern found.",
+    "qwen3.8-27b-medium": "The feature marks the first token after a paragraph or sentence boundary, which is a natural structural property of any text with paragraphs and would persist regardless of how the stratum was collected or generated."
+   }
+  },
+  {
+   "id": "i08",
+   "answers": {
+    "Aldan": "not_artifact",
+    "SR": "not_artifact",
+    "ZJ": "artifact",
+    "qwen3.8-27b-medium": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "Seems like a real writing trait.",
+    "SR": "This is how people write",
+    "ZJ": "\"Conclusion\" feature. Very possibly an artefact from the resemblance of common prompted pattern.",
+    "qwen3.8-27b-medium": "The marked token is simply the common English word \"conclusion\" (especially in the standard essay phrase \"In conclusion\"), which appears naturally in both human and AI writing across many strata and is not tied to any specific collection or generation process."
+   }
+  },
+  {
+   "id": "i09",
+   "answers": {
+    "Aldan": "artifact",
+    "SR": "not_artifact",
+    "ZJ": "artifact",
+    "qwen3.8-27b-medium": "artifact"
+   },
+   "reasons": {
+    "Aldan": "This seems like highlighting Markdown quote formatting. That could be depending on the procedure used to format the text by the dataset generator.",
+    "SR": "Doesnt seem to be an artifact",
+    "ZJ": "\"Prompt\" feature? Definitely an artefact from dataset generation and collection pattern.",
+    "qwen3.8-27b-medium": "The feature marks a leading space at the start of every text, which is a universal preprocessing/collection byproduct that would not appear if the data pipeline handled whitespace differently; it is not a content, style, or generation pattern."
+   }
+  },
+  {
+   "id": "i14",
+   "answers": {
+    "Aldan": "not_artifact",
+    "SR": "artifact",
+    "ZJ": "not_artifact",
+    "qwen3.8-27b-medium": "not_artifact"
+   },
+   "reasons": {
+    "Aldan": "Can't see anything.",
+    "SR": "Some instruction leakage",
+    "ZJ": "\"Procedure\"-related features? No sign of generation artefact.",
+    "qwen3.8-27b-medium": "The marked tokens are predominantly common, generic English words (process, end, question, say, been) and whitespace characters that appear naturally across diverse text types; no recurring structural pattern (template, instruction, OCR error, formatting remnant) is evident that would indicate a generation or collection artifact."
+   }
+  },
+  {
+   "id": "i23",
+   "answers": {
+    "Aldan": "not_artifact",
+    "SR": "not_artifact",
+    "ZJ": "not_artifact",
+    "qwen3.8-27b-medium": "artifact"
+   },
+   "reasons": {
+    "Aldan": "Can't see any pattern.",
+    "SR": "Doesnt seem like an artifact qualitatively",
+    "ZJ": "A very scattered feature around commas and abstract concepts, but it does not have a specific generation pattern here.",
+    "qwen3.8-27b-medium": "Multiple examples show words split at arbitrary character boundaries (e.g., \"Gir|ded\" for \"Girded,\" \"C|ens|ers\" for \"Censers,\" \"Sob|olev\" for \"Sobolev,\" \"9|0\" for \"90,\" \"gravito|-tidal\"), which is characteristic of subword tokenization (BPE/WordPiece/SentencePiece) applied during data preprocessing. This pattern would not appear if the strata had been built without that tokenization step, making it a processing artifact."
+   }
+  }
+ ]
+}

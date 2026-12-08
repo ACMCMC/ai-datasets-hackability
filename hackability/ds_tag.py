@@ -28,11 +28,12 @@ DEFINITION = ("An artifact is any feature of a text that is induced only by the 
               "would also separate human from AI text, or occur in either, outside this dataset's particular construction: ordinary style, wording, topic or structure.")
 
 
-def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, extra=False, multi=False, window_tokens=None, random_state=None):
+def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, extra=False, multi=False, window_tokens=None, random_state=None, dominant=None, other_strata=False):
     """rows: only these features (indices of descriptions.parquet); ctx: characters of context on each side; n_in, n_out: snippets per class inside and outside; out: output path;
     multi: mark every active token inside the window (touching tokens, or separated only by whitespace, as one span) and not only the strongest one; the window is the same and `act` stays the maximum over the document;
     random_state: choose the snippets at random among the firing documents of each side and class (seeded by this value and the feature) instead of the strongest ones;
     window_tokens: with multi, the window is this many tokens on each side of the strongest token instead of ctx characters;
+    dominant: the dominant stratum of every feature (default: ds_artifact.json); other_strata: outside is every other stratum, not only the datasets of another domain family;
     extra: also each snippet's dataset code and, per dataset shown, the feature's skew there on val (AI share among the firing documents minus the AI share of the dataset)."""
     import datasets
     from transformers import AutoTokenizer
@@ -98,11 +99,13 @@ def examples(limit=None, rows=None, ctx=CTX, n_in=N_IN, n_out=N_OUT, out=None, e
             continue
         c = csc[LAYERS.index(L)][:, f]
         docs, acts = c.indices, c.data
-        dom = art["stratum"][r]
+        dom = (art["stratum"] if dominant is None else dominant)[r]
         inside = stratum[docs] == dom
         dom_ds, dom_fam = dom.split("/")[0], family[np.flatnonzero(stratum == dom)[0]] if (stratum == dom).any() else dom
         outside = (dset[docs] != dom_ds) & (family[docs] != dom_fam)
         pop_in, pop_out = stratum == dom, (dset != dom_ds) & (family != dom_fam)
+        if other_strata:
+            outside, pop_out = ~inside, ~pop_in
 
         def rate(sel_pop, sel_fire, lab):
             n = int((sel_pop & (y == lab)).sum())

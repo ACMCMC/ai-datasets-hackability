@@ -1,0 +1,20 @@
+Title: Where DetectorScope feature L17.8881 fires
+
+Caption: Share of each stratum's val documents where the feature fires, for the 10 strata where it fires most (bar length), out of 114,258 val documents and 7,341 firing documents in total. Each slice is one firing document, human documents first (Blue Deep) and then AI documents (Aqua Bright). A darker slice means a stronger activation; the shade runs from light (weakest activation, 5.24) to the full class color (strongest, 41.53) on one scale shared by all strata. The thin line is the 95% Wilson CI of the firing share.
+
+Reading: the feature fires in 70 strata and in at least 0.5% of the documents in 64 of them, so it is not tied to one source. 96% of the documents where it fires are AI, against 58% over the whole val split. Description: the word potential. Round 4 label: not an artifact (3 of 3 humans, 5 of 5 Qwen runs).
+
+CIs: Wilson score interval (z = 1.96) of firing documents / documents of the stratum, per stratum. No resampling.
+Data: full val split, per-document maximum activation of the feature (layer 17, feature 8881) from the sparse activation cache. Chosen as a contrast to L7.13871: unanimously judged not an artifact, in the unlikely group, skew 0.31 in its dominant stratum (hart/essay). Not annotated.
+
+stratum | firing docs | docs | share | 95% CI | human | AI
+hart/essay | 298 | 1000 | 29.80% | [27.05%, 32.71%] | 56 | 242
+coling_m4gt/outfox | 416 | 1905 | 21.84% | [20.04%, 23.75%] | 1 | 415
+hart/arxiv | 203 | 1000 | 20.30% | [17.92%, 22.90%] | 12 | 191
+gpabenchmark/phx_written | 455 | 2250 | 20.22% | [18.61%, 21.93%] | 5 | 450
+gpabenchmark/cs_written | 431 | 2250 | 19.16% | [17.58%, 20.83%] | 5 | 426
+coling_m4gt/peerread | 394 | 2158 | 18.26% | [16.68%, 19.94%] | 5 | 389
+ghostbuster/essay | 135 | 749 | 18.02% | [15.44%, 20.94%] | 4 | 131
+pan24/news | 229 | 1396 | 16.40% | [14.55%, 18.44%] | 8 | 221
+gpabenchmark/hss_written | 341 | 2248 | 15.17% | [13.75%, 16.71%] | 7 | 334
+detectrl/arxiv | 271 | 1824 | 14.86% | [13.30%, 16.56%] | 3 | 268

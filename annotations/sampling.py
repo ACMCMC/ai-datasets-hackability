@@ -2,13 +2,13 @@
 import itertools
 
 
-def stratified_draw(pools, n, rng):
-    # equal allocation, the odd item goes to the first stratum
+def stratified_draw(pools, n, rng, population=None):
+    # equal allocation, the odd item goes to the first stratum; population: the full size of each pool when the pools hold only a random part of it
     sizes = (n - n // 2, n // 2)
     drawn = {}
     for stratum, size in zip(pools, sizes):
         picks = rng.sample(population=pools[stratum], k=size)
-        drawn[stratum] = [(*item, stratum, size / len(pools[stratum])) for item in picks]
+        drawn[stratum] = [(*item, stratum, size / (population or {}).get(stratum, len(pools[stratum]))) for item in picks]
     return drawn
 
 

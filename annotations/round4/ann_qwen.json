@@ -1,0 +1,907 @@
+{
+ "format": "artifact-irr-v1",
+ "hash": "8f6040b6b6",
+ "annotator": "qwen3.8-27b-medium",
+ "labels": {
+  "i01": {
+   "label": "not_artifact",
+   "reason": "The feature simply marks the common English token \"me\"/\"Me\" across all contexts (standalone pronoun, part of proper nouns, etc.), which is a natural language pattern that would appear regardless of how any stratum was built or generated.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature simply marks the common English token \"me\"/\"Me\" across all contexts (standalone pronoun, part of proper nouns, etc.), which is a natural language pattern that would appear regardless of how any stratum was built or generated.",
+    "The feature simply detects the common English pronoun \"me\"/\"Me\" (or the substring \"Me\" within other words), which is a natural linguistic element that would appear regardless of how any stratum was collected or generated.",
+    "The feature detects the common English pronoun \"me\" (or \"Me\" as word-initial), which is a natural language feature appearing in both human and AI text regardless of collection or generation method, not a systematic byproduct of any specific pipeline.",
+    "The feature simply detects the common English token \"me/Me\" (a first-person pronoun that also appears as a substring in words like \"Meekly\" or \"Meissen\" due to tokenization), which would appear in any English text regardless of collection or generation method.",
+    "The feature activates on the token \"Me\" which in several examples (Meekly, Meissen, Meats, MeCom) is a fragment of a longer word created by the tokenizer's BPE splitting, making these activations a preprocessing/tokenization artifact that would not occur with a different tokenization scheme."
+   ]
+  },
+  "i02": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are a heterogeneous mix of naturally occurring content words, abbreviations, and proper nouns with no consistent pattern pointing to a collection or generation process (no templates, scraping remnants, OCR errors, or preprocessing artifacts), so the feature reflects a linguistic property rather than an artifact of how the strata were built.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are a heterogeneous mix of naturally occurring content words, abbreviations, and proper nouns with no consistent pattern pointing to a collection or generation process (no templates, scraping remnants, OCR errors, or preprocessing artifacts), so the feature reflects a linguistic property rather than an artifact of how the strata were built.",
+    "The marked tokens are extremely diverse (acronyms, common nouns, proper nouns, parts of compound words, mathematical terms) across many different strata, showing no unifying pattern that would indicate a single collection or generation artifact.",
+    "The marked spans consistently align with sub-word tokenization boundaries (e.g., \"Calam|ity\", \"Theore|tically\", \"physio|therapist\"), indicating the autoencoder learned patterns from a tokenization preprocessing step that would not appear with a different collection or processing method.",
+    "The marked tokens are a heterogeneous mix of ordinary words, acronyms, proper nouns, and subword fragments with no consistent pattern indicating a collection or generation artifact; the CMV subreddit tag is the only borderline case and does not recur strongly enough to define the feature.",
+    "The marked tokens are too diverse (acronyms, common nouns, proper nouns, word fragments) to represent a single generation artifact; the recurring \"CMV\" is simply the forum name naturally present in CMV posts, not a technical collection/generation artifact."
+   ]
+  },
+  "i03": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are standard academic self-description verbs (\"investigates,\" \"proposed,\" \"investigation\") that appear in paper introductions as a genre convention, not as a result of any specific collection or generation process. The pattern would recur in any corpus of academic papers regardless of how the stratum was built.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are standard academic self-description verbs (\"investigates,\" \"proposed,\" \"investigation\") that appear in paper introductions as a genre convention, not as a result of any specific collection or generation process. The pattern would recur in any corpus of academic papers regardless of how the stratum was built.",
+    "The marked tokens represent the standard academic phrase \"This paper investigates/proposes...\" which is a natural convention of scholarly writing present in both human and AI texts; it would appear regardless of the collection or generation method used for the strata.",
+    "The marked tokens are all forms of \"investigate\" or \"propose,\" which are standard academic verbs used in paper introductions and abstracts to describe a study's purpose. This is a natural lexical pattern of academic writing that would appear regardless of how the stratum was collected or generated, not a product of templates, prompts, OCR, or preprocessing.",
+    "The marked tokens are all instances of the standard academic formula \"This paper investigates/proposes...\" which is a natural convention in scholarly writing, not a byproduct of how the texts were collected or generated.",
+    "The feature marks standard academic verbs (\"investigate,\" \"propose\") in the conventional phrase \"This paper investigates...\" which is a genre convention of scholarly writing that would appear in any collection of academic papers regardless of how the strata were built."
+   ]
+  },
+  "i04": {
+   "label": "artifact",
+   "reason": "The marked tokens are consistently blank lines (newlines) at the start of text segments, which are a byproduct of how text was scraped or extracted from formatted sources (HTML, documents) and would not appear with different preprocessing.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens are consistently blank lines (newlines) at the start of text segments, which are a byproduct of how text was scraped or extracted from formatted sources (HTML, documents) and would not appear with different preprocessing.",
+    "The marked spans are almost universally blank lines (paragraph/section/stanza breaks), which are natural formatting elements present in both human and AI texts across diverse strata and would persist regardless of the generation or collection method used.",
+    "The dominant marked pattern across 17/20 examples is a blank line or double newline (`\\n\\n`) at paragraph/section boundaries, which is a preprocessing artifact of how text was scraped from web sources (wikiHow, Wikipedia) and documents. This formatting would not appear (or would appear differently) if the text had been collected via a different pipeline, e.g., a structured API or clean NLP-processed corpus.",
+    "The feature activates almost exclusively on empty or newline-only tokens (blank lines between paragraphs/sections), which is a clear preprocessing/tokenization artifact from web scraping that would not appear if the texts were collected or formatted differently.",
+    "The overwhelmingly dominant pattern in the marked spans is a leading blank line (`\\n\\n`) at the start of text segments, appearing in 17 of 20 examples across both human and AI texts. This is a preprocessing/segmentation artifact from how the texts were chunked or scraped (preserving paragraph breaks as leading blank lines), and would not appear if the stratum had been built with a different text preparation pipeline."
+   ]
+  },
+  "i05": {
+   "label": "artifact",
+   "reason": "The repeated `<<\\n\\n\\n>>` paragraph-break tokens in the hc3/wiki_csai stratum (7 examples) are a scraping artifact from collecting Wikipedia text with its original formatting preserved; these whitespace sequences would not appear if the stratum had been built through a different collection or cleaning process.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The repeated `<<\\n\\n\\n>>` paragraph-break tokens in the hc3/wiki_csai stratum (7 examples) are a scraping artifact from collecting Wikipedia text with its original formatting preserved; these whitespace sequences would not appear if the stratum had been built through a different collection or cleaning process.",
+    "The recurring empty whitespace tokens (<<\\n\\n\\n>>) in the hc3/wiki_csai stratum are a product of scraping Wikipedia's HTML structure into plain text and would not appear if the stratum had been built by a different method.",
+    "The feature activates on multi-line whitespace tokens (e.g., <<\\n\\n\\n>>) in the hc3/wiki_csai stratum (Human 6, 7; AI 1, 3, 4, 7, 10), which are clearly formatting artifacts from how Wikipedia pages were scraped and converted to plain text (preserving paragraph breaks and LaTeX rendering gaps). This pattern would not appear if the wiki content had been collected or preprocessed differently, making it a generation artifact.",
+    "The marked spans in the hc3/wiki_csai stratum (7 of 20 examples) are all empty or whitespace-only tokens that correspond to blank lines or formatting gaps preserved from wiki page scraping, a clear preprocessing artifact that would not exist if the text were collected differently.",
+    "The repeated clusters of empty newlines (<<\\n\\n\\n>>) in the hc3/wiki_csai stratum are a byproduct of scraping/converting Wikipedia's HTML and LaTeX formatting into plain text, a pattern that would disappear with a different collection method."
+   ]
+  },
+  "i06": {
+   "label": "not_artifact",
+   "reason": "The feature marks the first token after a paragraph or sentence boundary, which is a natural structural property of any text with paragraphs and would persist regardless of how the stratum was collected or generated.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature marks the first token after a paragraph or sentence boundary, which is a natural structural property of any text with paragraphs and would persist regardless of how the stratum was collected or generated.",
+    "The marked tokens predominantly represent the first word of a sentence, paragraph, or line—a universal property of English text formatting that would appear identically regardless of how the stratum was collected or generated, and is not a byproduct of any specific pipeline.",
+    "The marked tokens predominantly represent sentence-initial words (especially proper nouns) and section headers, which are natural structural features of any written text and would appear regardless of how the stratum was collected or generated.",
+    "The marked tokens predominantly represent the first word after a paragraph or sentence break, which is a natural text-structural pattern inherent to the content itself rather than a byproduct of how the stratum was collected or generated (no leftover prompts, templates, or scraping artifacts are evident).",
+    "The marked tokens are a heterogeneous mix of first names, section headings, common academic words, and parts of compound words with no coherent recurring pattern tied to a specific generation or collection process; they appear to reflect a very general token-level feature rather than a generation artifact."
+   ]
+  },
+  "i07": {
+   "label": "artifact",
+   "reason": "The recurring leading blank-line pattern across multiple strata (wikihow, recipes, news, wikipedia) is a structural remnant of web scraping/collection that would not appear if the texts had been built by a different method.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens are either the common word \"believe\" or standard paragraph-break newlines, both of which are natural features of text content and formatting rather than byproducts of a specific collection or generation pipeline.",
+    "The recurring leading blank-line pattern across multiple strata (wikihow, recipes, news, wikipedia) is a structural remnant of web scraping/collection that would not appear if the texts had been built by a different method.",
+    "The consistently marked double newlines at paragraph/section boundaries in m4/wikihow, raid/recipes, and raid/news strata are a formatting artifact of web scraping or template-based text collection; they would not appear if those strata had been built by another method (e.g., direct authoring without HTML-to-text conversion).",
+    "The marked tokens are either standard paragraph-break newlines (a universal text-structural element present in any multi-paragraph text) or the common word \"believe\" (a natural lexical choice), neither of which is specific to a particular collection or generation method.",
+    "The recurring `\\n\\n` pattern at the start of content blocks (after scraping delimiters like `.;\\n,` in wikihow, before \"Ingredients:\" in recipes, and before article bodies in news) reflects the document structure imposed by web scraping and template-based collection, not a natural feature of the text itself."
+   ]
+  },
+  "i08": {
+   "label": "not_artifact",
+   "reason": "The marked token is simply the common English word \"conclusion\" (especially in the standard essay phrase \"In conclusion\"), which appears naturally in both human and AI writing across many strata and is not tied to any specific collection or generation process.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked token is simply the common English word \"conclusion\" (especially in the standard essay phrase \"In conclusion\"), which appears naturally in both human and AI writing across many strata and is not tied to any specific collection or generation process.",
+    "The marked token in every example is simply the word \"conclusion,\" a common English word used in various contexts (transitions, narratives, news, academic writing). This is a natural linguistic feature that would appear regardless of how the texts were collected or generated, not a byproduct of any specific collection or generation method.",
+    "The feature simply marks the common English word \"conclusion\" in various grammatical contexts (e.g., \"In conclusion,\" \"a conclusion\"), which is normal vocabulary usage present in both human and AI texts and would appear regardless of how the strata were constructed.",
+    "The feature simply marks the common word \"conclusion,\" which appears naturally in formal/academic writing regardless of how the stratum was collected or generated; it is a lexical pattern, not an artifact of the generation or collection process.",
+    "The marked token is the common English discourse marker \"conclusion\" (especially in \"In conclusion\"), a natural phrase in formal/essay writing that would appear regardless of how the stratum was collected or generated."
+   ]
+  },
+  "i09": {
+   "label": "artifact",
+   "reason": "The feature marks a leading space at the start of every text, which is a universal preprocessing/collection byproduct that would not appear if the data pipeline handled whitespace differently; it is not a content, style, or generation pattern.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature marks a leading space at the start of every text, which is a universal preprocessing/collection byproduct that would not appear if the data pipeline handled whitespace differently; it is not a content, style, or generation pattern.",
+    "In every example (both human and AI), the marked token is a single `>` character at the very start of the text, which is a blockquote/list formatting marker left over from the original source (Reddit, 4chan, Markdown, wiki, etc.). This is a preprocessing/scraping artifact that would not appear if the strata had been built with proper formatting cleanup.",
+    "In every single example (both human and AI), the feature activates on what appears to be an empty or whitespace token at the very beginning of the text (the `<<>>>` pattern), spanning all strata uniformly. This is a tokenization/preprocessing artifact—likely a leading newline, BOM, or empty first token introduced by data collection or cleaning—rather than a meaningful linguistic or stylistic pattern.",
+    "The marked span is an empty string at position 0 in every single text across all strata (both human and AI), indicating a preprocessing or tokenization artifact (e.g., a stripped leading character or a zero-width BOS marker) that would not appear if the data pipeline were different.\n\nREASON: The consistently empty `<<>>>` at the very start of all 20 texts, regardless of stratum or author, points to a data-collection or preprocessing byproduct (such as a stripped leading newline/BOM or a spurious first token) rather than any content-based pattern.",
+    "The feature activates on a lone `>` character at the very beginning of every single text across all strata (reddit, wiki, abstracts, recipes, books, etc.), which is a systematic formatting/preprocessing remnant (e.g., a blockquote or bullet marker left over from data collection) rather than a natural writing pattern that would persist if the strata were built differently."
+   ]
+  },
+  "i10": {
+   "label": "artifact",
+   "reason": "The dominant marked pattern is leading blank lines (`\\n\\n`) at the start of text segments, which is a clear text-extraction/preprocessing artifact from web scraping (especially wikihow), appearing consistently across both human and AI texts in the same way.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant marked pattern is leading blank lines (`\\n\\n`) at the start of text segments, which is a clear text-extraction/preprocessing artifact from web scraping (especially wikihow), appearing consistently across both human and AI texts in the same way.",
+    "The marked tokens are overwhelmingly blank-line/newline characters at paragraph or section boundaries, a pattern that arises from the specific web-scraping or preprocessing pipeline used to collect these texts and would not appear under a different collection method.",
+    "The marked pattern is overwhelmingly blank lines/paragraph breaks (`\\n\\n`), which are a universal structural feature of formatted text that would appear in any text corpus regardless of how it was collected or generated, making it a natural text feature rather than a generation artifact.",
+    "The dominant marked pattern across nearly all examples is one or two blank lines (`\\n\\n`) at the very start of a text block, and in the wikiHow examples specifically `\\n\\nHow` (the article title beginning after a blank line). This is a classic web-scraping/preprocessing artifact: the HTML page structure or extraction process preserves leading empty lines that would not appear in naturally written text. The pattern recurs across multiple strata (wikiHow, Wikipedia, arxiv, Reddit) and would not appear if the text had been collected or formatted differently.",
+    "The dominant marked pattern is leading blank/whitespace lines at the start of text passages, a structural byproduct of web scraping or text extraction that would not appear if the stratum were built from clean plain-text sources."
+   ]
+  },
+  "i11": {
+   "label": "artifact",
+   "reason": "The dominant marked pattern is a leading blank line/newline (`<<\\n>>`) appearing at the start of passages across nearly all examples from multiple strata (m4/wikihow, m4/wikipedia, raid/news, raid/recipes, raid/abstracts, raid/wiki). This is a classic text-collection or preprocessing artifact (e.g., web scraping preserving a leading empty line before content), which would not appear if the strata had been assembled using a different method.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant marked pattern is a leading blank line/newline (`<<\\n>>`) appearing at the start of passages across nearly all examples from multiple strata (m4/wikihow, m4/wikipedia, raid/news, raid/recipes, raid/abstracts, raid/wiki). This is a classic text-collection or preprocessing artifact (e.g., web scraping preserving a leading empty line before content), which would not appear if the strata had been assembled using a different method.",
+    "The marked tokens are overwhelmingly blank lines / double newlines (`\\n\\n`), a formatting remnant preserved from web-scraping or HTML-to-text conversion of wikiHow, Wikipedia, news, and recipe pages. If the texts had been collected or preprocessed differently (e.g., with whitespace normalization), these structural blank lines would not appear in this consistent pattern.",
+    "The marked tokens are overwhelmingly leading blank lines/newlines that recur across nearly all examples in diverse strata (wikihow, wikipedia, news, recipes, abstracts), which is a hallmark of web-scraping or document-extraction preprocessing that would not appear if the texts had been collected or generated by a different method.",
+    "The dominant marked pattern is a leading newline/empty line at the start of text passages, recurring across nearly all examples and multiple strata, which is a well-known byproduct of web scraping and text preprocessing rather than a feature of the writing itself.",
+    "The feature consistently activates on leading newlines/blank lines at the start of text passages across all strata, which is a remnant of web scraping or text extraction preprocessing that would not appear if the text had been normalized."
+   ]
+  },
+  "i12": {
+   "label": "artifact",
+   "reason": "The feature consistently marks line-ending tokens and blank lines, which are structural formatting elements determined by the text collection/scraping method (HTML-to-text conversion, line-number insertion for poetry, paragraph serialization for AI text). Reformatting the texts would eliminate this pattern.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature consistently marks line-ending tokens and blank lines, which are structural formatting elements determined by the text collection/scraping method (HTML-to-text conversion, line-number insertion for poetry, paragraph serialization for AI text). Reformatting the texts would eliminate this pattern.",
+    "The marked spans are exclusively blank lines (newlines), which are a natural and universal text-formatting element across all document types and would appear regardless of how the stratum was collected or generated.",
+    "The feature activates exclusively on line-break/blank-line tokens across all 20 examples, which is a structural formatting element introduced by the text collection or preprocessing pipeline, not a property of the writing itself.",
+    "All 10 AI examples show an identical leading blank line (`\\n\\n`) at the start of the text, a pattern that recurs uniformly across all strata and is characteristic of LLM output formatting rather than natural text structure.",
+    "All 10 AI examples show an identical leading `<<\\n\\n>>` (blank line at the start of the text), which is a uniform structural byproduct of generation/preprocessing rather than a meaningful linguistic pattern; it would not appear if leading whitespace had been trimmed during collection."
+   ]
+  },
+  "i13": {
+   "label": "not_artifact",
+   "reason": "The feature marks commas (and occasionally colons/parentheses), which are standard punctuation that appear naturally in all English text regardless of collection or generation method, showing no signs of templates, scraping, or preprocessing artifacts.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature marks commas (and occasionally colons/parentheses), which are standard punctuation that appear naturally in all English text regardless of collection or generation method, showing no signs of templates, scraping, or preprocessing artifacts.",
+    "The feature simply detects commas and basic punctuation marks, which are natural linguistic elements present in both human and AI writing across all strata, not a byproduct of any specific collection or generation method.",
+    "The feature simply marks commas and basic punctuation characters, which are natural linguistic elements present in both human and AI writing and would not disappear under any different collection or generation method.",
+    "The feature marks commas and basic punctuation, which is a universal feature of written text appearing in both human and AI writing regardless of how the stratum was built or generated.",
+    "The feature simply marks commas (and occasional colons/parentheses), which are standard punctuation in both human and AI writing across all strata; this pattern would persist regardless of how the data was collected or generated."
+   ]
+  },
+  "i14": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are predominantly common, generic English words (process, end, question, say, been) and whitespace characters that appear naturally across diverse text types; no recurring structural pattern (template, instruction, OCR error, formatting remnant) is evident that would indicate a generation or collection artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are predominantly common, generic English words (process, end, question, say, been) and whitespace characters that appear naturally across diverse text types; no recurring structural pattern (template, instruction, OCR error, formatting remnant) is evident that would indicate a generation or collection artifact.",
+    "The marked tokens are a scattered collection of common English words and occasional formatting characters with no systematic pattern tied to a particular collection or generation method; they do not recur in a way that points to a shared artifact across the strata.",
+    "The marked tokens are all common, high-frequency English words appearing in diverse contexts across many strata with no consistent structural or formatting pattern that would indicate a specific generation or collection artifact.",
+    "The marked tokens are all common, short English words (end, process, say, been, question, title, change, void, etc.) that appear naturally in both human and AI texts across multiple strata. There is no recurring pattern specific to a generation or collection process (like templates, prompts, or formatting artifacts) that would explain why these particular words are highlighted.",
+    "The marked tokens are all very common English words (end, process, question, say, title, etc.) and trivial punctuation/whitespace characters that appear across many different strata and in both human and AI text, with no indication of a template, prompt leak, scraping byproduct, or other collection/generation-specific pattern."
+   ]
+  },
+  "i15": {
+   "label": "artifact",
+   "reason": "The recurring `(_URL_N_)` underscore-delimited placeholder format is a data preprocessing artifact from URL replacement during Reddit post collection, and it would not appear if the stratum had been built without that specific preprocessing step.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The recurring `(_URL_N_)` underscore-delimited placeholder format is a data preprocessing artifact from URL replacement during Reddit post collection, and it would not appear if the stratum had been built without that specific preprocessing step.",
+    "The marked tokens predominantly show URL placeholder markers `(_URL_N_)` and LaTeX subscript underscores that are clearly preprocessing/collection artifacts of the m4/reddit and phx strata respectively—these patterns would not exist if the strata had been constructed without replacing URLs or stripping LaTeX markup.",
+    "The marked tokens in the majority of human examples (especially m4/reddit) correspond to underscores and parentheses in the URL placeholder format `(_URL_X_)`, which is a preprocessing artifact from anonymizing URLs during data collection. This pattern would not exist if the texts had been collected without that specific preprocessing step.",
+    "The recurring `(_URL_N_)` citation markers in the m4/reddit and coling_m4gt/reddit strata are a data-preprocessing artifact added during Reddit text collection, and they account for the majority of feature activations across at least 7 examples.",
+    "The recurring `(_URL_X_)` template (marked as `(_`, `_)`, `_` tokens) in the m4/reddit and coling_m4gt/reddit strata is a URL-anonymization preprocessing step applied during data collection; it would not exist if the stratum had been built without that substitution."
+   ]
+  },
+  "i16": {
+   "label": "artifact",
+   "reason": "The marked spans include recurring chat-template markers ([assistant]:, [SYSTEM]:), a literal `\\n` escape sequence, and an embedded API error message, all of which are direct byproducts of the generation/collection pipeline and would not appear if the strata had been built differently.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked spans include recurring chat-template markers ([assistant]:, [SYSTEM]:), a literal `\\n` escape sequence, and an embedded API error message, all of which are direct byproducts of the generation/collection pipeline and would not appear if the strata had been built differently.",
+    "The repeated `]:` tokens in the detectrl/writing_prompt stratum are leaked role-tag delimiters from the chat generation format (e.g., \"[assistant]:\"), a clear artifact of how those texts were generated and collected.",
+    "The marked tokens `]:` in six AI examples are chat-format role markers (`[assistant]:`, `[SYSTEM]:`) that are leftover generation prompts from the chat-completion pipeline, a pattern that would not exist if the stratum were collected or generated differently.",
+    "The marked tokens `]:` in the detectrl/writing_prompt stratum are leftover chat-format markers (`[assistant]:`, `[SYSTEM]:`) from the generation prompt template, a classic generation artifact that would not appear if the stratum had been built differently.",
+    "The `]:` token marked in 6 AI examples is a leftover from the `[assistant]:` / `[SYSTEM]:` prompt format used during generation (stratum: detectrl/writing_prompt), a clear generation artifact that would not appear if the prompt structure had been properly removed from the output."
+   ]
+  },
+  "i17": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all common academic and general vocabulary words (results, findings, evidence, experiments, predictions, etc.) that naturally occur across diverse strata (peer reviews, arxiv papers, wikihow, essays, webtext). There is no template, OCR error, leftover prompt, or other systematic pattern tied to a specific collection or generation method.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all common academic and general vocabulary words (results, findings, evidence, experiments, predictions, etc.) that naturally occur across diverse strata (peer reviews, arxiv papers, wikihow, essays, webtext). There is no template, OCR error, leftover prompt, or other systematic pattern tied to a specific collection or generation method.",
+    "The marked tokens are simply common academic nouns and verbs (results, findings, evidence, experiments, etc.) that naturally occur in research and peer-review contexts; they would appear identically regardless of how the strata were collected or generated, so they reflect topic/vocabulary rather than a generation artifact.",
+    "The marked tokens are common academic vocabulary words (results, findings, evidence, experiments, etc.) that naturally occur in scholarly writing and would appear regardless of how the text was collected or generated, showing no signs of templating, scraping, or generation-specific artifacts.",
+    "The marked tokens are common content words (nouns like \"results,\" \"findings,\" \"evidence,\" \"hypothesis\" and verbs like \"finding,\" \"collected\") that appear naturally in academic and general prose; they show no template, formatting, OCR, or prompt-leftover pattern that would indicate a collection or generation artifact.",
+    "The marked tokens are common academic/research vocabulary (results, findings, evidence, experiments, conclusions) that naturally occur in the relevant text domains; they show no signs of templates, prompts, OCR errors, or other collection/generation byproducts."
+   ]
+  },
+  "i18": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are a highly diverse set of common words, proper nouns, suffixes, and religion-related terms with no consistent structural or systematic pattern that would indicate a collection or generation artifact; they appear to reflect a natural linguistic feature rather than an artifact of data construction.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are a highly diverse set of common words, proper nouns, suffixes, and religion-related terms with no consistent structural or systematic pattern that would indicate a collection or generation artifact; they appear to reflect a natural linguistic feature rather than an artifact of data construction.",
+    "The marked tokens are a heterogeneous mix of common words, proper nouns, and occasional subwords with no recurring structural or template pattern that would be attributable to a specific collection or generation method; they simply reflect the content of the individual texts.",
+    "The marked tokens are a heterogeneous mix of common words, proper nouns, and word fragments with no recurring structural, formatting, or collection-related pattern that would indicate a generation or preprocessing artifact.",
+    "The marked tokens are a diverse collection of common words, proper nouns, and occasional subword fragments with no consistent pattern linking them to a specific generation or collection method; they would not systematically disappear if the stratum were built differently.",
+    "The marked tokens are an extremely heterogeneous set of common words, proper nouns, adjectives, and subword fragments with no unifying structural pattern that would indicate they were introduced by the text generation or collection process."
+   ]
+  },
+  "i19": {
+   "label": "artifact",
+   "reason": "The leading blank line (`\\n\\n`) at the start of text segments is a consistent formatting artifact from how wikiHow pages and reddit posts were scraped/processed, appearing in 15+ examples across multiple strata with identical activation strength, and would not appear if the text had been collected or formatted differently.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The leading blank line (`\\n\\n`) at the start of text segments is a consistent formatting artifact from how wikiHow pages and reddit posts were scraped/processed, appearing in 15+ examples across multiple strata with identical activation strength, and would not appear if the text had been collected or formatted differently.",
+    "The leading `<<\\n\\n>>` (empty newlines at text start) is a web-scraping/formatting artifact that appears identically in both human and AI texts across multiple web-sourced strata (wikiHow, Wikipedia, Reddit, reviews), and would not exist if preprocessing had normalized leading whitespace.",
+    "The marked tokens overwhelmingly represent leading newlines/blank lines at the start of text blocks, a structural byproduct of how the text was scraped or preprocessed (preserving initial whitespace). This pattern would not appear if the text had been collected with leading whitespace trimmed, making it a clear generation/collection artifact.",
+    "The consistent `<<\\n\\n>>` (leading empty/newline token) at the start of text passages across multiple strata (wikipedia, wikihow, reddit, reviews) is a preprocessing/collection artifact that would not survive if texts were extracted differently, e.g., with leading whitespace stripped.",
+    "The dominant pattern is a leading `\\n\\n` (empty string / blank line) at the very start of text blocks, especially in the m4/wikihow stratum (36.2% stratum share). This is a collection/preprocessing artifact—likely preserved leading whitespace from HTML scraping or document splitting—rather than something a human author or language model would naturally produce at the start of a passage."
+   ]
+  },
+  "i20": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all common abstract nouns (concept, idea, ideals, notion, conception) that naturally occur in diverse writing contexts; this is a semantic/vocabulary pattern, not a mechanical byproduct of text collection or generation.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all common abstract nouns (concept, idea, ideals, notion, conception) that naturally occur in diverse writing contexts; this is a semantic/vocabulary pattern, not a mechanical byproduct of text collection or generation.",
+    "The marked tokens are all common abstract nouns (\"concept,\" \"idea(s),\" \"ideals,\" \"conception(s),\" \"notion,\" \"principles,\" \"thought\") that appear naturally in both human and AI essay/academic writing. This is a simple vocabulary pattern, not a pattern caused by how the texts were collected or generated.",
+    "The marked tokens are simply common abstract nouns (concept, idea, ideals, notion, etc.) forming a semantic cluster that appears naturally in both human and AI writing about academic topics; there is no structural, formatting, or pipeline-related pattern that would constitute a generation artifact.",
+    "The marked tokens are all common English words denoting abstract intellectual constructs (concept, idea, ideas, ideals, notion, conception, conceptions, principles, thought, inspired). This is a semantic/vocabulary pattern that would naturally appear in any text discussing academic or intellectual topics, regardless of how the stratum was collected or generated. There is no template, leftover prompt, scraping artifact, or preprocessing pattern evident in the marked spans.",
+    "The marked tokens are all common abstract nouns (idea, concept, ideals, notion, conception, principles, thought) that naturally occur in academic/essay writing; this is a vocabulary pattern, not a byproduct of how the texts were collected or generated."
+   ]
+  },
+  "i21": {
+   "label": "artifact",
+   "reason": "The dominant pattern across nearly all examples (especially the 16 m4-stratum texts) is a leading blank line (`\\n\\n`) at the start of a passage, which is a clear preprocessing/formatting artifact from how the m4 stratum's texts were split or assembled. This leading newline would not appear if the text had been collected or segmented differently, making it a generation artifact rather than a natural writing feature.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens are simply newlines/blank lines that are standard formatting in all text types (stanza breaks in poetry, paragraph breaks in articles, section separators in wikiHow/arXiv), and would appear regardless of how the stratum was collected or generated.",
+    "The dominant pattern across nearly all examples (especially the 16 m4-stratum texts) is a leading blank line (`\\n\\n`) at the start of a passage, which is a clear preprocessing/formatting artifact from how the m4 stratum's texts were split or assembled. This leading newline would not appear if the text had been collected or segmented differently, making it a generation artifact rather than a natural writing feature.",
+    "The marked tokens are all blank lines (empty lines between paragraphs or sections), which is a natural and universal text formatting convention that would appear regardless of how the stratum was collected or generated.",
+    "The consistently marked leading blank line (`\\n\\n`) at the very start of m4/wikihow texts (and analogous section-break line breaks in other strata) is a formatting remnant of web scraping/collection, not a natural content feature, and would not appear if the texts had been preprocessed to strip leading whitespace.",
+    "The feature consistently marks blank lines at section/paragraph boundaries across all strata, a byproduct of how structured documents were converted to plain text during collection and preprocessing, rather than a property of the content or writing style."
+   ]
+  },
+  "i22": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are almost exclusively the common word \"potential\" (or near-synonyms), which appears naturally across diverse human and AI texts in many contexts; there is no template, scraping remnant, or generation-specific pattern that would constitute an artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are almost exclusively the common word \"potential\" (or near-synonyms), which appears naturally across diverse human and AI texts in many contexts; there is no template, scraping remnant, or generation-specific pattern that would constitute an artifact.",
+    "The marked tokens are almost exclusively the common English word \"potential\" (with rare instances of \"possible\"/\"significant\"), which appears naturally in both human and AI writing across all strata. This is a vocabulary pattern, not a generation or collection artifact.",
+    "The marked tokens are almost exclusively the common English word \"potential\" (plus one \"significant\" and one \"possible\"), used in its normal semantic sense in both human and AI texts across diverse strata. This is a vocabulary/stylistic feature of formal and academic writing, not a pattern caused by how the texts were collected or generated.",
+    "The marked tokens are almost entirely the common English word \"potential\" (plus rare near-synonyms), which is a natural high-frequency word in academic and formal writing, not a pattern introduced by any collection or generation process.",
+    "The feature simply marks the common English word \"potential\" (and close synonyms) used naturally in diverse contexts across both human and AI texts, showing no evidence of a template, scraping artifact, or generation-specific pattern."
+   ]
+  },
+  "i23": {
+   "label": "artifact",
+   "reason": "Multiple examples show words split at arbitrary character boundaries (e.g., \"Gir|ded\" for \"Girded,\" \"C|ens|ers\" for \"Censers,\" \"Sob|olev\" for \"Sobolev,\" \"9|0\" for \"90,\" \"gravito|-tidal\"), which is characteristic of subword tokenization (BPE/WordPiece/SentencePiece) applied during data preprocessing. This pattern would not appear if the strata had been built without that tokenization step, making it a processing artifact.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "Multiple examples show words split at arbitrary character boundaries (e.g., \"Gir|ded\" for \"Girded,\" \"C|ens|ers\" for \"Censers,\" \"Sob|olev\" for \"Sobolev,\" \"9|0\" for \"90,\" \"gravito|-tidal\"), which is characteristic of subword tokenization (BPE/WordPiece/SentencePiece) applied during data preprocessing. This pattern would not appear if the strata had been built without that tokenization step, making it a processing artifact.",
+    "The recurring pattern of words being split at unusual character boundaries (e.g., \"Gir\"+\"ded\", \"C\"+\"ens\"+\"ers\", \"Sob\"+\"olev\", \"9\"+\"0\", \"18\"+\"0\") across multiple strata indicates a systematic preprocessing or text-extraction artifact that would not appear if the strata had been built another way.",
+    "The marked tokens consistently represent short, high-frequency tokens, punctuation, and sub-word fragments produced by the BPE tokenizer; this is a property of tokenization applied uniformly to all texts regardless of how the stratum was collected or generated, not a byproduct of a specific generation or collection method.",
+    "The marked tokens are an extremely broad and heterogeneous set (common words, punctuation, occasional broken words, LaTeX, split digits) with no single recurring pattern tied to a specific collection or generation method; the negative skew across all strata and small, diffuse stratum shares indicate a general linguistic feature rather than a generation artifact.",
+    "The marked spans in poetry cross line breaks and split words at arbitrary mid-character boundaries (e.g., \"Gir|ded\", \"Gle|am\"), forming alternating patterns characteristic of a formatting/annotation artifact from the text collection pipeline rather than a natural linguistic feature."
+   ]
+  },
+  "i24": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are extremely common English function words (\"this,\" \"recent,\" \"Recently,\" \"Since\") that appear naturally in both human and AI writing across all strata, with no pattern tied to any specific generation or collection method.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are extremely common English function words (\"this,\" \"recent,\" \"Recently,\" \"Since\") that appear naturally in both human and AI writing across all strata, with no pattern tied to any specific generation or collection method.",
+    "The marked tokens are overwhelmingly common English function words (\"this,\" \"these,\" \"recent,\" \"Recently,\" \"Since\") that appear naturally across all text types and strata. These are not patterns introduced by any specific collection or generation method; they would appear identically regardless of how the strata were built.",
+    "The marked tokens are simply very common English words—demonstrative pronouns (\"this,\" \"these\") and the adjective \"recent/Recently\"—that appear naturally in both human and AI writing across diverse strata. There is no template, scraping, OCR, prompt-leak, or other generation-related pattern in the marked spans; these words would appear identically regardless of how the stratum was built.",
+    "The marked tokens are just extremely common English words (\"this,\" \"recent,\" \"recently\") that appear naturally in all types of text; there is no evidence of a collection or generation process creating this pattern.",
+    "The marked tokens are all extremely common English words (\"this,\" \"these,\" \"recent,\" \"Recently,\" \"Since\") that appear naturally in both human and AI writing across diverse strata. There is no template, prompt leak, OCR error, or preprocessing pattern—just ordinary vocabulary that would appear regardless of how any stratum was collected or generated."
+   ]
+  },
+  "i25": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are ordinary common nouns (scenes, sites, sight, seat, etc.) appearing naturally across many different domains and strata, showing no systematic pattern tied to a specific collection or generation method.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are ordinary common nouns (scenes, sites, sight, seat, etc.) appearing naturally across many different domains and strata, showing no systematic pattern tied to a specific collection or generation method.",
+    "The feature represents a natural linguistic concept (the word \"scene\" and its variants vs. phonologically similar words), and these words appear organically in their respective contexts (movie reviews, scientific papers) regardless of how the text was collected or generated.",
+    "The marked tokens are overwhelmingly ordinary English words (scenes, sites, sight, spot, etc.) appearing naturally across diverse strata and both human and AI texts, with no recurring formatting, template, or preprocessing anomaly that would indicate the pattern is caused by a specific collection or generation method.",
+    "The marked tokens are ordinary, contextually appropriate English words scattered across many diverse strata with no recurring structural, templating, or processing pattern that would indicate a generation artifact.",
+    "The marked tokens are common English words forming a loose semantic cluster (scene, sight, seen, spot, sites, sequences, etc.) that would appear in any text corpus regardless of collection or generation method; no template, prompt remnant, OCR, or scraping pattern is evident."
+   ]
+  },
+  "i26": {
+   "label": "artifact",
+   "reason": "All 10 AI examples show the feature activating on a leading newline at the start of a text segment, a pattern that is consistent and likely a byproduct of how the AI-generated texts were chunked or produced, rather than a natural linguistic feature.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "All 10 AI examples show the feature activating on a leading newline at the start of a text segment, a pattern that is consistent and likely a byproduct of how the AI-generated texts were chunked or produced, rather than a natural linguistic feature.",
+    "All 10 AI examples show a leading newline token at the start of the generated text, a consistent pattern across multiple strata that is characteristic of LLM generation (especially GPT-2) and would not appear if the text had been preprocessed to strip leading whitespace.",
+    "The dominant pattern across 13 of 20 examples is a leading newline/empty line at the start of a text segment (e.g., \"<<\\n>>\" before the first word), which is a clear preprocessing or generation artifact from web scraping, model output formatting, or text collection that would not appear if the strata had been built with trimmed/normalized text.",
+    "All 10 AI examples have a newline character (<<\\n>>) as the marked token at the very start of the text, a consistent leading-newline pattern characteristic of how the model generates text. This would not appear if the texts had been produced by a different method (e.g., human writing or a different generation pipeline), making it a clear generation artifact.",
+    "The dominant pattern across all 10 AI examples and several human examples is a marked newline character (`<<\\n>>`) at the start of a text segment, which is a structural formatting artifact of how the texts were chunked, generated, or preprocessed—not a content or style feature that would persist under a different collection or generation method."
+   ]
+  },
+  "i27": {
+   "label": "artifact",
+   "reason": "Multiple AI texts contain leftover generation prompts (\"Write a WikiHow article...\", \"Here is a 9 sentence academic article abstract...\", \"Write an abstract for a Wikipedia article...\") that are clearly instructions given to the model during generation, which would not appear if the texts had been collected or produced by any other method.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "Multiple AI texts contain leftover generation prompts (\"Write a WikiHow article...\", \"Here is a 9 sentence academic article abstract...\", \"Write an abstract for a Wikipedia article...\") that are clearly instructions given to the model during generation, which would not appear if the texts had been collected or produced by any other method.",
+    "The marked \"Write\" and \"sentence(s)\" tokens in AI examples are leftover generation prompts (e.g., \"Write a WikiHow article content given a title... Use approximately 300 words.\"), which are a direct byproduct of how the texts were generated and would not appear if the stratum were built differently.",
+    "The marked tokens \"Write\", \"sentence\", and \"sentences\" in multiple AI examples are clearly parts of leftover generation prompts (e.g., \"Write a WikiHow article...\", \"Here is a 9 sentence...\"), which are a direct byproduct of how the AI text was generated and would not appear if the stratum were built differently.",
+    "The marked tokens include leftover generation prompts (e.g., \"Write a WikiHow article content given a title... Use approximately 300 words\") in multiple AI examples, which are clearly the instructions used to generate the text that were not removed from the output — a classic generation artifact.",
+    "The marked tokens in AI examples 4, 7, and 10 clearly show leftover generation prompts (\"Write a WikiHow article...\", \"Write a detailed response...\", \"Write an abstract for a Wikipedia article...\") that leaked into the generated text, a hallmark of generation/collection artifacts."
+   ]
+  },
+  "i28": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are simply the apostrophe character in standard English possessives and contractions, a normal orthographic feature that would appear in any English text regardless of collection or generation method.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are simply the apostrophe character in standard English possessives and contractions, a normal orthographic feature that would appear in any English text regardless of collection or generation method.",
+    "The marked tokens are all apostrophe characters (used in possessives like \"Iran's,\" contractions like \"don't\" and \"we've,\" and standalone quotes). The apostrophe is a standard English punctuation mark that appears naturally in both human and AI writing regardless of how texts were collected or generated, so it is not a generation artifact.",
+    "The marked tokens are all the standard English apostrophe (possessive or contraction), which is a normal linguistic feature present in all English text and not indicative of any particular collection or generation process.",
+    "The marked feature is simply the apostrophe character, a basic English punctuation mark used for contractions and possessives. It appears naturally in all English text regardless of collection or generation method, making it a linguistic property rather than a generation artifact.",
+    "The marked tokens are all the standard apostrophe character ('), which is a basic piece of English punctuation appearing naturally in contractions and possessives. This character would appear in any English text regardless of how it was collected or generated, making it a linguistic feature rather than a generation artifact."
+   ]
+  },
+  "i29": {
+   "label": "artifact",
+   "reason": "The feature consistently marks leading newline characters at the start of text segments, which is a byproduct of how texts were scraped or parsed (preserved leading whitespace) and would not appear if the strata had been built with trimmed text.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens are overwhelmingly newline characters (single \\n or double \\n\\n), which are a universal structural feature of formatted text that would appear in any text regardless of how it was collected or generated. The rare \"Authors\" marks in peer-review texts reflect a natural discourse convention, not a collection or generation artifact.",
+    "The marked tokens are almost exclusively newlines/whitespace at text boundaries, which is a universal formatting feature that would appear regardless of how any stratum was built or generated.",
+    "The feature consistently marks leading newline characters at the start of text segments, which is a byproduct of how texts were scraped or parsed (preserved leading whitespace) and would not appear if the strata had been built with trimmed text.",
+    "The marked tokens are overwhelmingly leading newlines/blank lines at the start of text segments, which is a byproduct of text extraction and chunking from source documents or web pages, not a feature of the writing itself.",
+    "The marked tokens are consistently leading newline characters (\\n or \\n\\n) at the start of text passages across multiple strata, which is a systematic preprocessing/collection artifact (e.g., from web scraping or dataset formatting) rather than a feature of the actual writing content or style."
+   ]
+  },
+  "i30": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all common degree modifiers/intensifiers (\"much,\" \"far,\" \"vastly,\" \"significantly\") that appear naturally in both human and AI writing. There is no template, prompt leftover, OCR error, or collection-method pattern—these are simply frequent English words used for degree expression that would appear regardless of how the strata were constructed.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all common degree modifiers/intensifiers (\"much,\" \"far,\" \"vastly,\" \"significantly\") that appear naturally in both human and AI writing. There is no template, prompt leftover, OCR error, or collection-method pattern—these are simply frequent English words used for degree expression that would appear regardless of how the strata were constructed.",
+    "The marked tokens are common degree adverbs/intensifiers (\"much,\" \"far,\" \"vastly,\" \"significantly\") that appear naturally across diverse strata in both human and AI texts. These are standard English words that would appear regardless of how the texts were collected or generated, making this a general linguistic pattern rather than a generation artifact.",
+    "The marked tokens are all common English degree modifiers (\"much,\" \"far,\" \"vastly,\" \"significantly\") used in normal grammatical positions; this is a natural linguistic pattern present in both human and AI writing, not a byproduct of how any stratum was collected or generated.",
+    "The marked tokens are all common degree/intensity adverbs (\"much,\" \"far,\" \"vastly,\" \"significantly\") used in their natural grammatical contexts across both human and AI texts. These are standard English words that would appear regardless of how the stratum was collected or generated, and the consistent negative skew (human-dominant) further indicates a natural linguistic pattern rather than a generation or collection artifact.",
+    "The marked tokens are all common English degree adverbs (much, far, vastly, significantly) used to modify adjectives or comparatives in natural contexts. This is a standard linguistic feature that would appear regardless of how the texts were collected or generated, not a pattern caused by the generation or collection process."
+   ]
+  },
+  "i31": {
+   "label": "artifact",
+   "reason": "The leading `\\n` token recurs identically across 8 texts (a preprocessing/formatting artifact), and the \"sentence\" markings in detectrl strata are leftover generation prompt templates (\"Here is a X sentence...\"), both of which would not appear under different collection or generation methods.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The leading `\\n` token recurs identically across 8 texts (a preprocessing/formatting artifact), and the \"sentence\" markings in detectrl strata are leftover generation prompt templates (\"Here is a X sentence...\"), both of which would not appear under different collection or generation methods.",
+    "The marked tokens include a recurring leading-newline pattern (8/20 examples) that is a collection/segmentation artifact, and \"Here is a X sentence...\" leftovers in the detectrl stratum that are clearly unremoved generation prompts.",
+    "The \" sentence\" marks in AI examples 3, 5, and 8 (all from detectrl) are clearly leftover generation prompts (\"Here is a X sentence...\") that were not removed from the text, a classic generation artifact. The leading newlines also suggest a preprocessing artifact.",
+    "The strongest and most consistent pattern is a leading newline token (activation +1.07) recurring across 8 examples in 3 different strata, which is a text-segmentation/preprocessing byproduct that would not appear if the corpus were built differently (e.g., with whitespace stripping).",
+    "The repeated `<<\\n>>` leading-newline token at the start of text (appearing with identical activation strength across 8 examples in multiple strata) is a data-collection/preprocessing artifact from preserved leading whitespace that would not appear if the stratum had been built with proper text stripping."
+   ]
+  },
+  "i32": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all morphological variants of the word \"learn\" (learn, learning, learned, teaches), which is a natural lexical item appearing in texts about machine learning, education, and how-to guides. This is a topic/vocabulary feature, not a pattern caused by collection or generation methodology.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all morphological variants of the word \"learn\" (learn, learning, learned, teaches), which is a natural lexical item appearing in texts about machine learning, education, and how-to guides. This is a topic/vocabulary feature, not a pattern caused by collection or generation methodology.",
+    "The feature simply marks the word \"learn\" and its morphological variants (learning, learned, teaches), which is a natural lexical pattern appearing in diverse contexts (machine learning, instructional texts, personal narratives) and would occur regardless of how the texts were collected or generated.",
+    "The marked tokens are simply the word \"learn\" and its inflections (learning, learned, teaches), a common lexical item that appears naturally across all types of texts regardless of collection or generation method, showing no artifact-specific pattern.",
+    "The feature simply marks the word \"learn\" in its various inflected forms (learn, learning, learned, teaches), which is a natural lexical item appearing contextually across diverse strata with no indication of a collection or generation process causing its presence.",
+    "The marked tokens are all forms of the word \"learn\" (learn, learned, learning, teaches), a common English word that appears naturally in both human and AI writing across diverse contexts (machine learning, instructional how-tos, personal anecdotes). This is a lexical/semantic feature, not a pattern caused by how the strata were collected or generated."
+   ]
+  },
+  "i33": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are common abstract nouns (soul, fate, identity, pride, mystery, branding, destiny, name) forming a semantic cluster about self-concept and identity, which would appear naturally regardless of how the stratum was collected or generated.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are common abstract nouns (soul, fate, identity, pride, mystery, branding, destiny, name) forming a semantic cluster about self-concept and identity, which would appear naturally regardless of how the stratum was collected or generated.",
+    "The marked tokens are common abstract nouns (soul, fate, identity, pride, mystery, etc.) that appear naturally in both human and AI text across diverse contexts, with no template, formatting, or collection/generation pattern that would constitute an artifact.",
+    "The marked tokens are all common English vocabulary words (soul, fate, identity, pride, mystery, etc.) that appear naturally in both human and AI text; no template, prompt, OCR, or scraping pattern is evident in the marked spans.",
+    "The marked tokens are ordinary abstract nouns (soul, fate, pride, identity, mystery, etc.) used in their normal contexts across both human and AI texts, with no recurring pattern tied to a specific collection or generation method.",
+    "The marked tokens (soul, fate, identity, destiny, pride, mystery, branding, ID, identical, name) form a semantic cluster of abstract nouns related to identity, essence, or fate. They appear in natural, varied contexts across many different strata with no structural, templating, OCR, prompt-remnant, or scraping pattern—just a lexical/semantic grouping that would persist regardless of how the stratum was built."
+   ]
+  },
+  "i34": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all standard apostrophes in English contractions and possessives, a natural orthographic feature that would appear identically regardless of how the text was collected or generated; it reflects normal English writing rather than any collection or generation process.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all standard apostrophes in English contractions and possessives, a natural orthographic feature that would appear identically regardless of how the text was collected or generated; it reflects normal English writing rather than any collection or generation process.",
+    "The feature marks apostrophes in standard English contractions and possessives, which is a natural linguistic element that would appear regardless of how the stratum was collected or generated.",
+    "The feature marks the apostrophe character in standard English contractions and possessives, which is a universal linguistic feature of written English that would appear identically regardless of how the texts were collected or generated.",
+    "The feature simply marks the standard apostrophe character in contractions and possessives, which is a normal part of English writing present in both human and AI texts regardless of how they were collected or generated.",
+    "The feature simply marks the apostrophe in contractions and possessives (I'm, don't, it's, etc.), which is a normal linguistic element of English that would appear regardless of how the texts were collected or generated."
+   ]
+  },
+  "i35": {
+   "label": "artifact",
+   "reason": "The \"Write\" tokens in AI examples 1 and 8 are clearly leftover generation prompts (instructions to the model that were not removed), and the consistent whitespace patterns at fixed positions across strata indicate a scraping/preprocessing artifact rather than a natural linguistic feature.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The \"Write\" tokens in AI examples 1 and 8 are clearly leftover generation prompts (instructions to the model that were not removed), and the consistent whitespace patterns at fixed positions across strata indicate a scraping/preprocessing artifact rather than a natural linguistic feature.",
+    "The dominant pattern is leading newlines from web-scraping/preprocessing (especially in m4/wikihow), and AI examples 1 and 8 show leftover generation prompts (\"Write a detailed response... Use approximately 430 tokens\"), both of which would not appear if the strata were built differently.",
+    "The feature captures both leftover generation prompts (\"Write a detailed response...\") and consistent whitespace/newline formatting from document scraping, both of which are byproducts of how the strata were collected or generated rather than natural linguistic patterns.",
+    "The marked tokens are predominantly newline/whitespace characters (`\\n`, `\\n\\n`) at the start of text segments—a clear formatting artifact from web scraping (especially visible in the m4/wikihow stratum with 24.2% share)—and in two AI examples the word \"Write\" is part of a leftover generation prompt (\"Write a detailed response... Use approximately 430 tokens\"), which is a direct generation artifact. Neither pattern would appear if the texts had been collected or generated without those specific scraping/prompting steps.",
+    "The marked tokens overwhelmingly consist of leading newlines/whitespace (a web-scraping/collection artifact) and in two AI examples are leftover generation prompts (\"Write a detailed response...\"), both of which would not appear if the stratum had been collected or preprocessed differently."
+   ]
+  },
+  "i36": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are a diverse collection of common English words (verbs like \"hitting,\" \"landing,\" \"firing\"; nouns like \"marinade,\" \"touchdown,\" \"anchor\"; adjectives like \"brighter\"; a proper noun \"Rashford\") with no systematic pattern tied to a collection or generation method. There is no recurring template, prompt remnant, scraping artifact, or preprocessing trace across the examples.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are a diverse collection of common English words (verbs like \"hitting,\" \"landing,\" \"firing\"; nouns like \"marinade,\" \"touchdown,\" \"anchor\"; adjectives like \"brighter\"; a proper noun \"Rashford\") with no systematic pattern tied to a collection or generation method. There is no recurring template, prompt remnant, scraping artifact, or preprocessing trace across the examples.",
+    "The marked tokens are common, naturally occurring words (verbs, nouns, adjectives) across diverse strata with no structural, template, or preprocessing pattern that would indicate a generation or collection artifact.",
+    "The marked tokens are a heterogeneous set of ordinary words (nouns, verbs, adjectives, proper nouns) with no recurring structural pattern, template language, or processing byproduct, and they appear across diverse strata and contexts consistent with normal language rather than a generation or collection artifact.",
+    "The marked tokens are all normal, contextually appropriate content words (verbs, nouns, adjectives) with no recurring structural pattern indicative of a collection or generation process; they would appear regardless of how the strata were built.",
+    "The marked tokens are ordinary vocabulary words in normal syntactic positions across diverse strata, with no recurring template, formatting, OCR, or preprocessing pattern that would indicate a generation artifact."
+   ]
+  },
+  "i37": {
+   "label": "artifact",
+   "reason": "The dominant pattern is `<<\\n\\n>>` (blank lines) appearing at paragraph/section boundaries, which is a clear artifact of web scraping or text preprocessing that introduced newline characters where formatting elements (HTML breaks, section separators) were stripped. This pattern would not appear if the texts had been collected or generated through a different method.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The dominant pattern is `<<\\n\\n>>` (blank lines) appearing at paragraph/section boundaries, which is a clear artifact of web scraping or text preprocessing that introduced newline characters where formatting elements (HTML breaks, section separators) were stripped. This pattern would not appear if the texts had been collected or generated through a different method.",
+    "The dominant marked pattern is `<<\\n\\n>>` (empty/newline tokens) appearing across 16/20 examples and multiple strata, representing preserved blank lines from web scraping or text collection that would disappear under whitespace normalization, making it a preprocessing/collection artifact.",
+    "The dominant pattern across 15 of 20 examples is `<<\\n\\n>>`, marking blank lines or paragraph breaks, which is a structural formatting artifact from how the texts were collected (e.g., wikiHow paragraph structure, news article spacing). This pattern would not persist if the stratum had been built with a different collection or formatting method.",
+    "The feature consistently marks a leading blank line (`\\n\\n`) at the start of text passages across nearly all examples in multiple strata, which is a preprocessing/collection artifact that would not appear if the data had been gathered or formatted differently.",
+    "The dominant pattern across 16 of 20 examples is the feature activating on leading newline/blank-line tokens (`<<\\n\\n>>`) at the start of text snippets, which is a clear preprocessing or scraping artifact (e.g., preserving whitespace after segmenting pages from wikiHow, news sites, etc.). If the strata had been built with different collection or cleaning procedures (e.g., stripping leading whitespace), this pattern would not appear."
+   ]
+  },
+  "i38": {
+   "label": "not_artifact",
+   "reason": "The marked tokens consistently represent vocabulary for \"service workers/employees\" (staff, server, waiter, workers, technician, supervisor, etc.), which is a natural semantic category that would appear in any text about service contexts regardless of how the stratum was constructed.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens consistently represent vocabulary for \"service workers/employees\" (staff, server, waiter, workers, technician, supervisor, etc.), which is a natural semantic category that would appear in any text about service contexts regardless of how the stratum was constructed.",
+    "The marked tokens are all natural vocabulary words for workers/staff/personnel (staff, server, waiter, employees, etc.) that appear contextually in any text about service businesses or workplaces, showing no sign of being introduced by a collection or generation process.",
+    "The marked tokens consistently form a semantic/lexical category of words referring to people who work or provide service (staff, server, waiter, employees, workers, technician, supervisor, officers, employed, etc.). This is a natural vocabulary pattern that would appear in any corpus discussing workplaces or service settings, regardless of how the stratum was collected or generated, and shows no evidence of templates, formatting errors, or generation-specific patterns.",
+    "The marked tokens are all natural vocabulary for \"service workers/employees\" (staff, server, waiter, etc.) that both humans and AI use when discussing restaurants, workplaces, or institutions—this is a semantic pattern, not a byproduct of collection or generation methodology.",
+    "The marked tokens are all words in the semantic field of \"workplace personnel\" (staff, server, waiter, employee, worker, supervisor, technician, officers), which is a natural vocabulary cluster that would appear regardless of collection or generation method. There is no template, prompt remnant, OCR error, or scraping pattern among these spans."
+   ]
+  },
+  "i39": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all semantically related to \"acting/performance\" (theater, actors, acting, portray, film, casting, etc.), forming a genuine lexical-semantic cluster that would appear regardless of how any stratum was built; there is no template, preprocessing error, or generation-specific pattern explaining the activations.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all semantically related to \"acting/performance\" (theater, actors, acting, portray, film, casting, etc.), forming a genuine lexical-semantic cluster that would appear regardless of how any stratum was built; there is no template, preprocessing error, or generation-specific pattern explaining the activations.",
+    "The marked tokens consistently represent vocabulary from the performing-arts/film semantic domain (actors, acting, theater, film, portrayal, etc.), which is a topical/lexical feature that would appear regardless of how the stratum was collected or generated.",
+    "The marked tokens form a natural semantic/morphological cluster around \"act/acting/performance\" vocabulary (actors, acting, theaters, portrayal, film, etc.) that is topic-driven and would appear identically regardless of generation method, with no template, scraping, or mechanical generation trace evident in the spans.",
+    "The marked tokens are naturally occurring film/theater/acting vocabulary that would appear in any movie-related text regardless of generation method; the near-zero skew in the dominant stratum confirms this is a topical pattern, not a collection or generation artifact.",
+    "The marked tokens consistently belong to the performing-arts/film/theater vocabulary domain (actors, acting, theaters, portrayal, etc.), which is a semantic topic feature that would persist regardless of how the strata were collected or generated, not a byproduct of the generation or collection process."
+   ]
+  },
+  "i40": {
+   "label": "artifact",
+   "reason": "The marked tokens in at least 6 examples are the first BPE subword of a split proper noun (e.g., \"Mur\" in Murdoch, \"Fris\" in Frisia, \"Bur\" in Burlington), a pattern that exists only due to the specific tokenization pipeline and would not appear with a different preprocessing method.",
+   "runs": [
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens in at least 6 examples are the first BPE subword of a split proper noun (e.g., \"Mur\" in Murdoch, \"Fris\" in Frisia, \"Bur\" in Burlington), a pattern that exists only due to the specific tokenization pipeline and would not appear with a different preprocessing method.",
+    "The marked tokens are an extremely heterogeneous mix of subword splits, proper names, abbreviations, common words, and math notation with no consistent pattern linking them to a specific collection or generation method.",
+    "Multiple examples show proper nouns split into subword fragments (e.g., \"Gy\"+\"ori\", \"Mur\"+\"doch\", \"Bur\"+\"lington\", \"Yang\"+\"on\", \"Wy\"+\"koff\") directly in the text, a clear sign of BPE-style tokenization or preprocessing that was not reversed before storage, making it a generation/preprocessing artifact.",
+    "The marked tokens are a heterogeneous mix of names, abbreviations, common words, and subword fragments with no consistent structural pattern that would indicate a collection or generation artifact; they vary across strata and token types in a way consistent with a linguistic feature rather than a data-pipeline artifact.",
+    "The feature fires on the first subword token of BPE-split words (e.g., \"Gy\"+\"ori\", \"Bur\"+\"lington\", \"Yang\"+\"on\"), a pattern that is a direct consequence of the subword tokenization preprocessing applied to the corpus and would not recur under a different tokenization scheme."
+   ]
+  },
+  "i41": {
+   "label": "artifact",
+   "reason": "The feature marks specific newline/blank-line positions that arise from how the text was scraped and converted from HTML to plain text (especially in wikihow, raid/wiki, and raid/abstracts strata); these positional whitespace patterns would not survive a different collection or normalization pipeline, making them a generation/collection artifact rather than a content feature.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The feature marks specific newline/blank-line positions that arise from how the text was scraped and converted from HTML to plain text (especially in wikihow, raid/wiki, and raid/abstracts strata); these positional whitespace patterns would not survive a different collection or normalization pipeline, making them a generation/collection artifact rather than a content feature.",
+    "The marked tokens are consistently leading newlines or blank lines at the start of text segments, which is a preprocessing/collection artifact from how the text was scraped or segmented (especially evident in the m4/wikihow stratum where WikiHow's section formatting leaves blank lines between extracted chunks). This pattern would not appear if the stratum had been built with different text extraction or normalization methods.",
+    "The marked tokens are literal newline characters (single or double) preserved from the source document's formatting during scraping/preprocessing, a pattern that would not appear if the text had been normalized to collapse whitespace.",
+    "The marked tokens are simply newlines/line breaks, which are a natural structural element of all formatted text regardless of how the text was collected or generated; they would appear in any text format and are not specific to any particular generation or collection pipeline.",
+    "The feature consistently marks newline/blank-line tokens between text blocks across all strata, which is a byproduct of text collection and formatting (e.g., web scraping preserving paragraph breaks) rather than a property of the writing itself."
+   ]
+  },
+  "i42": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are all common abstract nouns (essence, meaning, implications, complexity, importance, necessity, consequence, emphasis) used in formal/academic writing across diverse strata. This is a vocabulary/style pattern that would appear regardless of how the texts were collected or generated, not a template, scraping, or preprocessing artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are all common abstract nouns (essence, meaning, implications, complexity, importance, necessity, consequence, emphasis) used in formal/academic writing across diverse strata. This is a vocabulary/style pattern that would appear regardless of how the texts were collected or generated, not a template, scraping, or preprocessing artifact.",
+    "The marked tokens are common abstract nouns (importance, complexity, implications, consequence, meaning, etc.) that naturally occur in formal/academic writing across both human and AI texts in multiple strata; they reflect a general linguistic register feature, not a collection or generation artifact.",
+    "The marked tokens are all common abstract nouns (importance, complexity, necessity, implications, consequences, etc.) that naturally occur in formal and academic writing across both human and AI texts; this is a vocabulary/semantic pattern, not a structural artifact of collection or generation.",
+    "The marked tokens are all common abstract formal/academic nouns (importance, complexity, implications, consequences, meaning, etc.) that appear naturally in both human and AI writing across diverse strata, representing a vocabulary/register feature rather than any pattern introduced by collection or generation methodology.",
+    "The marked tokens are all common abstract nouns (importance, implications, complexity, consequences, meaning, necessity, etc.) that naturally occur in academic and essay writing by both humans and AI. There is no template, prompt remnant, scraping pattern, or other mechanical generation artifact visible in these spans—this is simply a shared vocabulary feature of formal/analytical prose that would persist regardless of how the strata were constructed."
+   ]
+  },
+  "i43": {
+   "label": "not_artifact",
+   "reason": "The feature simply marks words beginning with the \"cre-\" prefix (create, creative, creation, crafted, Credited, creaks, Creole, etc.), which is a natural lexical pattern in English that would appear in any text corpus regardless of generation or collection method.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The feature simply marks words beginning with the \"cre-\" prefix (create, creative, creation, crafted, Credited, creaks, Creole, etc.), which is a natural lexical pattern in English that would appear in any text corpus regardless of generation or collection method.",
+    "The marked tokens are all words containing the \"cre-\" prefix (create, creating, creation, creative, etc.), which is a natural lexical/semantic pattern that would appear in both human and AI text regardless of how the stratum was built.",
+    "The marked tokens consistently represent the English morpheme \"cre-\" (create, creativity, creative, created, etc.), which is a natural linguistic pattern that would appear in any English text regardless of how the stratum was built.",
+    "The marked tokens are all words or substrings beginning with \"cre\" (create, creating, creative, creation, crafted, etc.), which is a common English lexical pattern that would appear in any text corpus regardless of collection or generation method.",
+    "The marked tokens are all words containing the common English root \"cre\" (create, creative, creation, crafted, etc.), which is a natural linguistic pattern that would appear in any English text regardless of how it was collected or generated."
+   ]
+  },
+  "i44": {
+   "label": "artifact",
+   "reason": "The marked tokens are predominantly newline characters or text immediately following line breaks, which is a formatting byproduct of web scraping or document preprocessing rather than a meaningful linguistic pattern.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens are predominantly newline characters or text immediately following line breaks, which is a formatting byproduct of web scraping or document preprocessing rather than a meaningful linguistic pattern.",
+    "The feature consistently activates on structural newline/whitespace tokens that are byproducts of text extraction and preprocessing (HTML-to-text conversion, PDF parsing, web scraping), not on meaningful content, and this pattern recurs across nearly all examples in multiple strata.",
+    "The dominant pattern across both human and AI texts is the marking of newline characters (single or double `\\n`) at structural positions—beginning of paragraphs, between list items in recipes, between lines of poetry, and after titles. These newlines are formatting artifacts of how the source texts were collected (web-scraped wikiHow pages with their specific paragraph structure, recipe lists, poem line breaks), not semantic choices made by the writer. The secondary pattern of template words like \"How\" in wikiHow titles further confirms a collection/formatting artifact.",
+    "The marked tokens are overwhelmingly newline and blank-line characters at structural positions (after titles, between list items, at paragraph starts), which are byproducts of how the texts were scraped or preprocessed from their source formats (wikiHow pages, arXiv PDFs, poetry, recipes) and would not appear identically under a different collection pipeline.",
+    "The marked tokens are overwhelmingly newline characters, empty lines, and whitespace (e.g., `<<\\n>>`, `<<\\n\\n>>`), which are formatting artifacts of how texts were collected (web scraping of wikiHow with blank lines between steps, structured document formatting). These whitespace patterns would not appear if the stratum had been built through a different collection or generation method."
+   ]
+  },
+  "i45": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are diverse, common content words spanning many word types and contexts with no consistent pattern that would only arise from a specific text collection or generation method; they appear to reflect a general linguistic feature rather than a mechanical artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are diverse, common content words spanning many word types and contexts with no consistent pattern that would only arise from a specific text collection or generation method; they appear to reflect a general linguistic feature rather than a mechanical artifact.",
+    "The marked tokens are common English words scattered across many strata with no consistent structural or formatting pattern that would indicate a collection or generation artifact; they appear to reflect general vocabulary rather than a process-induced pattern.",
+    "The marked tokens are a heterogeneous mix of common words, adjectives, nouns, and occasional subword fragments with no recurring template, scraping, prompt, or preprocessing pattern that would indicate a generation artifact; the few mid-word splits are tokenization effects rather than text-generation artifacts.",
+    "The marked tokens are a diverse set of common English words with no recurring pattern, template, or systematic bias that would indicate they result from how the strata were collected or generated.",
+    "The marked spans contain a heterogeneous mix of common words and occasional subword fragments with no coherent recurring pattern tied to a specific collection or generation process; no single artifact pattern recurs across several examples."
+   ]
+  },
+  "i46": {
+   "label": "artifact",
+   "reason": "The marked tokens are consistently leading newlines/blank lines at the start of text passages, a structural byproduct of how the texts were scraped or split from their original sources (HTML sections, structured documents), not a feature of the writing itself.",
+   "runs": [
+    "artifact",
+    "artifact",
+    "not_artifact",
+    "artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are consistently leading newlines/blank lines at the start of text passages, a structural byproduct of how the texts were scraped or split from their original sources (HTML sections, structured documents), not a feature of the writing itself.",
+    "The marked tokens are consistently leading blank lines (one or more `\\n` characters) at the very start of text segments, which is a hallmark of web-scraped content (wikiHow titles, Wikipedia section headers, recipe \"Ingredients:\" labels) where the page structure introduces an empty line before body text. If these strata had been built via API, manual transcription, or a different preprocessing pipeline, these leading blank lines would not appear so uniformly at the start of every excerpt.",
+    "The marked tokens are simply blank lines / paragraph breaks (`\\n\\n`), a universal feature of formatted text that would appear identically regardless of how the stratum was collected or generated, making it a natural text formatting feature rather than a generation artifact.",
+    "The consistently marked tokens are specific newline/blank-line sequences at section boundaries that are a direct product of the HTML-to-plain-text scraping and preprocessing pipeline used to collect these strata, and would not appear in the same form if the texts were collected by a different method.",
+    "The marked tokens are blank lines (consecutive newlines) that are a natural part of document formatting in all the source types present (WikiHow sections, Wikipedia paragraphs, arXiv paragraphs, recipe lists). They appear consistently in both human and AI texts across all strata and would be present regardless of how the stratum was collected or generated."
+   ]
+  },
+  "i47": {
+   "label": "artifact",
+   "reason": "The feature consistently activates on newlines/empty strings at the start of m4/wikihow article titles across multiple examples, reflecting the template formatting of wikihow pages (title on a separate line) rather than a meaningful linguistic property that would persist under different collection or generation methods.",
+   "runs": [
+    "not_artifact",
+    "artifact",
+    "artifact",
+    "artifact",
+    "artifact"
+   ],
+   "reasons": [
+    "The marked tokens are either common vocabulary words in natural contexts or inherent formatting of wikiHow page structure (blank lines before \"How to\" titles), neither of which would disappear if the stratum were built differently.",
+    "The feature consistently activates on newlines/empty strings at the start of m4/wikihow article titles across multiple examples, reflecting the template formatting of wikihow pages (title on a separate line) rather than a meaningful linguistic property that would persist under different collection or generation methods.",
+    "The m4/wikihow examples consistently show the feature activating on newlines and the \"How to [title]\" template header, which is a fixed structural template of the wikiHow site preserved through scraping; this pattern would not appear if the stratum had been built with free-form text.",
+    "The feature consistently activates on empty newlines/whitespace at fixed structural positions in the m4/wikihow stratum (e.g., before \"How to…\" headers, between sections), which is a product of how those pages were scraped and formatted rather than a linguistic property of the text.",
+    "The feature repeatedly activates on blank-line tokens that are part of the wikihow page template's structural formatting (newlines before \"How to…\" titles), which is a scraping/preprocessing artifact that would not persist if whitespace were normalized."
+   ]
+  },
+  "i48": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are common English discourse markers (\"finally,\" \"ultimately,\" \"And,\" \"final,\" \"Third\") that signal sequence or conclusion in natural writing. They appear in varied contexts across multiple strata and would occur regardless of how the texts were collected or generated, indicating a linguistic pattern rather than a generation artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are common English discourse markers (\"finally,\" \"ultimately,\" \"And,\" \"final,\" \"Third\") that signal sequence or conclusion in natural writing. They appear in varied contexts across multiple strata and would occur regardless of how the texts were collected or generated, indicating a linguistic pattern rather than a generation artifact.",
+    "The marked tokens are all common English discourse/transitional words (\"finally,\" \"And,\" \"ultimately,\" \"Third\") that appear naturally in both human and AI text across diverse strata; no pattern tied to a specific collection or generation method is present.",
+    "The marked tokens are all common English discourse markers and adverbs of finality (\"finally,\" \"And,\" \"ultimately,\" \"third\") appearing in natural, varied contexts across many different strata and both human and AI texts. They represent a genuine linguistic pattern of concluding/finality language, not a byproduct of any particular collection or generation method.",
+    "The marked tokens are all common English words (\"finally,\" \"And,\" \"ultimately,\" \"final,\" \"third\") that appear naturally in both human and AI texts across many diverse strata, with no pattern indicating a collection or generation process artifact.",
+    "The marked tokens are common transitional words (\"finally,\" \"And,\" \"third,\" \"ultimately\") that occur naturally in both human and AI writing across many strata; there is no collection or generation-specific pattern, only a stylistic tendency for AI to use slightly more explicit connectors."
+   ]
+  },
+  "i49": {
+   "label": "not_artifact",
+   "reason": "The marked tokens overwhelmingly share the \"se\" prefix (sesame, seal, sear, seats, sealing, etc.), indicating the SAE has learned a common subword pattern that would appear in any English text regardless of collection or generation method, making it a lexical feature rather than a generation artifact.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens overwhelmingly share the \"se\" prefix (sesame, seal, sear, seats, sealing, etc.), indicating the SAE has learned a common subword pattern that would appear in any English text regardless of collection or generation method, making it a lexical feature rather than a generation artifact.",
+    "The marked tokens are ordinary words in normal contexts across diverse strata, showing no evidence of templates, OCR errors, scraping remnants, or other collection/generation artifacts; the only weak commonality (a \"se/si\" phonetic thread) is a linguistic property, not a generation artifact.",
+    "The marked tokens are common words containing the \"se\" or \"s\"+vowel pattern that occur naturally across diverse topics and strata, with no evidence of templates, OCR errors, preprocessing, or other generation-related byproducts.",
+    "The marked tokens overwhelmingly contain or begin with the substring \"se,\" which is a common English subword/prefix. This is a natural linguistic pattern that would persist regardless of how any stratum was built, not a byproduct of a specific collection or generation process.",
+    "The marked tokens are all ordinary content words (recipe terms, political vocabulary, everyday nouns) with no template, OCR error, leftover prompt, or systematic collection/generation pattern; they reflect natural language usage that would persist regardless of how the strata were built."
+   ]
+  },
+  "i50": {
+   "label": "not_artifact",
+   "reason": "The marked tokens are a heterogeneous mix of common words and phrases across diverse strata with no consistent structural, templatic, or mechanical pattern that would indicate they arise from a specific collection or generation process.",
+   "runs": [
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact",
+    "not_artifact"
+   ],
+   "reasons": [
+    "The marked tokens are a heterogeneous mix of common words and phrases across diverse strata with no consistent structural, templatic, or mechanical pattern that would indicate they arise from a specific collection or generation process.",
+    "The marked tokens are a heterogeneous mix of content words, proper nouns, and technical terms with no recurring structural pattern that could be attributed to a specific collection or generation method; they vary too widely in type and context to represent a systematic generation artifact.",
+    "The marked tokens are diverse common content words across multiple strata with no consistent structural pattern (no templates, OCR errors, or preprocessing byproducts), indicating a general linguistic feature rather than a generation artifact.",
+    "The marked tokens are diverse, common content words across many domains and strata with no recurring structural pattern tied to a specific collection or generation pipeline; they reflect general linguistic properties (informational content words) that would appear regardless of how the texts were built.",
+    "The marked tokens are a heterogeneous set of content words (proper nouns, common words, technical terms, subword fragments) with no consistent structural pattern attributable to a specific collection or generation process; they reflect ordinary linguistic variation rather than a mechanical byproduct of how the strata were built."
+   ]
+  }
+ }
+}

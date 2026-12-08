@@ -1,0 +1,37 @@
+# Task
+You will see 10 human and 10 AI texts in which one feature is active. The feature was found by a sparse autoencoder, a model that learns recurring patterns in text.
+
+The texts are grouped into strata. A stratum is a set of texts that were collected and generated in the same way. A generation artifact is a pattern that appears because of how the texts of a stratum were collected or generated (for example web scraping, leftover generation prompts, templates, OCR or preprocessing). You are not told how each stratum was built: judge from the texts and the stratum name.
+
+Your task: **decide whether the feature is a generation artifact.**
+
+Ask yourself: *would the pattern still appear if the stratum had been built another way?* If not, it is an artifact. Topics, vocabulary, style and other differences between human and AI writing would still appear, so they are not artifacts.
+
+In each text, every token where the feature is active is wrapped in '<<' and '>>'. Focus on the marked tokens and use the surrounding text as context. Each example header shows:
+- stratum: the stratum the text belongs to.
+- activation strength: the strongest activation of the feature in the text, in standard deviations above (+) or below (-) its average over all texts where it is active (+2 is unusually strong for this feature, -1 is weaker than usual).
+- skew: P(AI | feature active, stratum) - P(AI | stratum), in percentage points. Positive means that in this stratum the texts where the feature is active are AI more often than the stratum's texts overall, negative that they are human more often.
+- stratum share: the percentage of all texts where the feature is active that belong to this stratum.
+
+Rules:
+- Choose "artifact" if at least one pattern in the marked spans plausibly is an artifact and recurs across several examples, or strongly looks like an artifact. This holds even if other examples show different patterns.
+- Otherwise, including when the marked spans show no common pattern, choose "not an artifact".
+- Activation strength, skew and stratum share show how and where the feature appears. They do not decide the answer by themselves.
+- If a rule does not fit, use your judgment.
+
+Human example 1 (activation strength=+X.XX, stratum=Stratum_name_1, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 1]
+```
+
+Human example 2 (activation strength=+X.XX, stratum=Stratum_name_2, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 2]
+```
+
+...
+
+AI example 10 (activation strength=+X.XX, stratum=Stratum_name_10, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 10]
+```

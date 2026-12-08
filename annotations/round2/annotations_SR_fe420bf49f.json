@@ -128,16 +128,6 @@
    "label": "not_artifact",
    "reason": "Doesnt look like a feature that seperates AI and human text",
    "time": "2026-11-19T23:58:00.476Z"
-  },
-  "i26": {
-   "label": "not_artifact",
-   "time": "2026-11-19T23:58:07.537Z",
-   "reason": "Artifacts do not appear to be consistent with one another"
-  },
-  "i27": {
-   "label": "not_artifact",
-   "reason": "Doesnt look like a feature that seperates AI and human text",
-   "time": "2026-11-19T23:58:41.753Z"
   }
  }
 }

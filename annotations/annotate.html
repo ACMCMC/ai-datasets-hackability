@@ -116,9 +116,10 @@ const typeset = () => window.renderMathInElement && window.renderMathInElement($
 window.addEventListener("load", typeset);
 if (DATA.question) $("question").textContent = DATA.question;
 
-// round 3 shows dataset/domain, the skew and the stratum share as percents
+// rounds 3 and 4 show the skew and the stratum share as percents, round 4 names the stratum and no dataset
 const pct = (v) => v.toFixed(1) + "%";
 const signed = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
+const where = (ex) => ex.stratum !== undefined ? "stratum=" + ex.stratum : "dataset=" + ex.dataset + (ex.domain === undefined ? "" : "/" + ex.domain);
 const details = (ex) => ex.stratum_share === undefined ? "skew in the dataset=" + ex.skew.toFixed(2) :
   "skew=" + pct(ex.stratum_skew) + ", stratum share=" + pct(ex.stratum_share);
 
@@ -129,7 +130,7 @@ function snippet(kind, i, ex) {
   const t = document.createElement("div");
   t.className = "t";
   t.textContent = (kind === "human" ? "Human" : "AI") + " example " + (i + 1) +
-    (typeof ex === "string" ? "" : " (activation strength=" + (ex.act_z === undefined ? ex.act.toFixed(2) : signed(ex.act_z)) + ", dataset=" + ex.dataset + (ex.domain === undefined ? "" : "/" + ex.domain) + ", " + details(ex) + ")");
+    (typeof ex === "string" ? "" : " (activation strength=" + (ex.act_z === undefined ? ex.act.toFixed(2) : signed(ex.act_z)) + ", " + where(ex) + ", " + details(ex) + ")");
   const pre = document.createElement("pre");
   text.split(/(<<[\s\S]*?>>)/).forEach((part) => {
     if (part.startsWith("<<") && part.endsWith(">>")) { const m = document.createElement("mark"); m.textContent = part; pre.append(m); }

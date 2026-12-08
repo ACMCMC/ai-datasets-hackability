@@ -1,0 +1,20 @@
+Title: Where DetectorScope feature L13.16128 fires
+
+Caption: Share of each stratum's val documents where the feature fires, for the 10 strata where it fires most (bar length), out of 114,258 val documents and 56,162 firing documents in total. Each slice is one firing document, human documents first (Blue Deep) and then AI documents (Aqua Bright). A darker slice means a stronger activation; the shade runs from light (weakest activation, 5.14) to the full class color (strongest, 66.21) on one scale shared by all strata. The thin line is the 95% Wilson CI of the firing share.
+
+Reading: the feature fires in 70 strata, at a median rate of 49% of a stratum's documents (middle half of strata: 38% to 63%). 56% of the documents where it fires are AI, against 58% over the whole val split, so it is balanced across classes as well. Description: passive voice past participle verbs.
+
+CIs: Wilson score interval (z = 1.96) of firing documents / documents of the stratum, per stratum. No resampling.
+Data: full val split, per-document maximum activation of the feature (layer 13, feature 16128) from the sparse activation cache. Chosen as the balanced case: eligible, 49% of val documents, skew -0.003 in its dominant stratum, 27 strata hold half of its activations (the maximum over described features is 35). It was not in the round 4 sample, so it has no human or Qwen label. Not annotated.
+
+stratum | firing docs | docs | share | 95% CI | human | AI
+ghostbuster/wp | 637 | 750 | 84.93% | [82.20%, 87.32%] | 214 | 423
+hart/writing | 740 | 998 | 74.15% | [71.34%, 76.77%] | 375 | 365
+coling_m4gt/wikihow | 1642 | 2250 | 72.98% | [71.10%, 74.77%] | 853 | 789
+m4/wikihow | 1272 | 1765 | 72.07% | [69.93%, 74.11%] | 509 | 763
+mage/wp | 1610 | 2250 | 71.56% | [69.66%, 73.38%] | 946 | 664
+coling_m4gt/wikipedia | 1605 | 2250 | 71.33% | [69.43%, 73.16%] | 868 | 737
+outfox/essay | 1586 | 2248 | 70.55% | [68.63%, 72.40%] | 750 | 836
+detectrl/yelp_review | 1264 | 1821 | 69.41% | [67.26%, 71.49%] | 498 | 766
+gpt2output/webtext | 1545 | 2249 | 68.70% | [66.75%, 70.58%] | 737 | 808
+ghostbuster/essay | 513 | 749 | 68.49% | [65.08%, 71.72%] | 173 | 340
