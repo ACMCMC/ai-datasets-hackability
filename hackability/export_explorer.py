@@ -106,21 +106,21 @@ def text_ci(hit, size, groups, rng, draws=1000):
     return out
 
 
-def contamination(ids, matches, clusters, spans):
-    # a val document is contaminated when it matches the regular expression of at least one canonical artifact (the canonical artifact of a group of near-duplicates). Some expressions match almost every document, so the counts are also made
-    # ignoring the artifacts that match more than a given share of all val documents (CAPS); `hit[k]` is [stratum][class] documents contaminated with the artifacts of prevalence up to CAPS[k], `cells` the documents each artifact matches by stratum and class
-    # the same in characters (`chars`, `hit_chars`, the characters of `cells` as the last two numbers; from stage3 --step spans) with a 95% bootstrap interval over documents per dataset and per stratum (`ci_chars[level][name][cap][class]`)
-    c, canon = CORPUS["val"], sorted(clusters["levels"]["variant"]["canonical"].values())
+def contamination(ids, matches, clusters, test):
+    # contamination of the TEST documents. A document is contaminated when it matches the regular expression of at least one canonical artifact (the canonical artifact of a group of near-duplicates). Some expressions match almost every document, so the counts are also made
+    # ignoring the artifacts that match more than a given share of all val documents (CAPS; the cap is decided on val, `matches` is the val matrix); `hit[k]` is [stratum][class] test documents contaminated with the artifacts of val prevalence up to CAPS[k], `cells` the test documents each artifact matches by stratum and class
+    # the same in characters (`chars`, `hit_chars`, the characters of `cells` as the last two numbers; from stage3 --step test) with a 95% bootstrap interval over documents per dataset and per stratum (`ci_chars[level][name][cap][class]`)
+    c, canon = CORPUS["test"], sorted(clusters["levels"]["variant"]["canonical"].values())
     S, cell = len(c["names"]), c["code"].astype(np.int64) * 2 + c["label"]
-    M = matches[canon].tocsr()
+    M = sp.csr_matrix((test["match_data"], test["match_indices"], test["match_indptr"]), shape=tuple(test["shape"]))
     docs = np.bincount(cell, minlength=S * 2).reshape(S, 2)
     per = [np.bincount(cell[M.indices[M.indptr[k]:M.indptr[k + 1]]], minlength=S * 2).reshape(S, 2) for k in range(len(canon))]
-    prevalence = np.diff(M.indptr) / len(cell)
-    hit = [np.bincount(cell[np.asarray(M[np.flatnonzero(prevalence <= cap)].sum(0)).ravel() > 0], minlength=S * 2).reshape(S, 2).tolist() for cap in CAPS]
+    prevalence = np.diff(matches[canon].tocsr().indptr) / matches.shape[1]
+    hit = [np.bincount(cell[np.asarray(M[np.flatnonzero((prevalence > 0) & (prevalence <= cap))].sum(0)).ravel() > 0], minlength=S * 2).reshape(S, 2).tolist() for cap in CAPS]
     size = np.array([len(t) for t in c["text"]])
-    A = sp.csr_matrix((spans["data"], spans["indices"], spans["indptr"]), shape=tuple(spans["shape"]))
+    A = sp.csr_matrix((test["data"], test["indices"], test["indptr"]), shape=tuple(test["shape"]))
     per_chars = [np.bincount(cell[A.indices[A.indptr[k]:A.indptr[k + 1]]], weights=A.data[A.indptr[k]:A.indptr[k + 1]], minlength=S * 2).reshape(S, 2) for k in range(len(canon))]
-    union = [spans["union"][list(spans["caps"]).index(cap)].astype(float) for cap in CAPS]
+    union = [test["union"][list(test["caps"]).index(cap)].astype(float) for cap in CAPS]
     hit_chars = [np.bincount(cell, weights=u, minlength=S * 2).reshape(S, 2).astype(int).tolist() for u in union]
     dataset = np.array([n.split("/")[0] for n in c["names"]])[c["code"]]
     groups = {"dataset": {d: dataset == d for d in sorted(set(dataset))}, "stratum": {n: c["code"] == k for k, n in enumerate(c["names"])}}
@@ -249,14 +249,15 @@ def main():
     strata_rows, strata_names = where_it_fires(plot)
     shards("strata", strata_rows)
     shards("stage2", stage2_shards(plot=plot, rows=rounds, traces=read("stage2_traces.jsonl"), validation=validation, jaccard=jaccard, ids=ids, matches_test_texts=texts_of("test")))
-    write(contamination(ids=ids, matches=matches, clusters=clusters, spans=np.load(f"{FOLDER}/stage3_spans.npz")), "contamination")
+    load_split(split="test")
+    write(contamination(ids=ids, matches=matches, clusters=clusters, test=np.load(f"{FOLDER}/stage3_test.npz")), "contamination")
     write(matrices(ids=ids, jaccard=jaccard, clusters=clusters), "matrices")
     write(plot["reasons"], "reasons")
     points = {"layer": [l for l, _ in plot["ids"]], "feature": [f for _, f in plot["ids"]], "k_half": plot["k_half"].tolist(), "skew": [round(float(v), 4) for v in plot["y"]], "stage1": plot["artifact"].astype(int).tolist(), "verdict": verdict.tolist(), "threshold": plot["threshold"], "median_k": plot["median_k"]}
     write({"artifacts": rows, "groups": groups, "cuts": {n: clusters["levels"][n]["cut"] for n in ("variant", "type")}}, "artifacts")
     write({"stages": stages(final=final, validation=validation, clusters=clusters, plot=plot, verdict=verdict), "points": points, "strata": strata_names, "shard": SHARD,
            "prompts": {"stage1": open(f"{HERE}/round4/prompt.txt").read(), "stage2": open(f"{FOLDER}/stage2_prompt.txt").read(), "validation": VALIDATION_PROMPT}}, "overview")
-    record(output=f"{OUT}/artifacts.json.gz", inputs=[f"{FOLDER}/{n}" for n in ("stage2_final.json", "stage2.jsonl", "stage2_traces.jsonl", "stage3_clusters.json", "stage3_matches.npz", "stage3_spans.npz", "validation_test.jsonl", "ann_qwen.json", "items.json")], code=["hackability/export_explorer.py"])
+    record(output=f"{OUT}/artifacts.json.gz", inputs=[f"{FOLDER}/{n}" for n in ("stage2_final.json", "stage2.jsonl", "stage2_traces.jsonl", "stage3_clusters.json", "stage3_matches.npz", "stage3_test.npz", "validation_test.jsonl", "ann_qwen.json", "items.json")], code=["hackability/export_explorer.py"])
     print(len(rows), "artifacts;", {n: len(g) for n, g in groups.items()}, "groups;", dict(Counter(verdict.tolist())), "verdicts by point")
 
 

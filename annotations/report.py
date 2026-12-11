@@ -1,7 +1,7 @@
-"""Contamination figure and list of the canonical artifacts, from stage 2 and stage 3 (files only, CPU; the val split is read for the class and dataset of each document).
- figures/contamination_by_dataset.pdf and .txt: share of val documents contaminated by dataset and class (a document is contaminated when it matches the regular expression of a canonical artifact whose expression matches at most `cap` of all val documents), 95% Wilson intervals; figures/contamination_text_by_dataset.pdf and .txt: the same with the share of characters that the expressions match, 95% bootstrap intervals over documents
+"""Contamination figure and list of the canonical artifacts, from stage 2 and stage 3 (files only, CPU; the TEST split is read for the class and dataset of each document, the cap is decided on val).
+ figures/contamination_by_dataset.pdf and .txt: share of test documents contaminated by dataset and class (a document is contaminated when it matches the regular expression of a canonical artifact whose expression matches at most `cap` of all val documents), 95% Wilson intervals; figures/contamination_text_by_dataset.pdf and .txt: the same with the share of characters that the expressions match, 95% bootstrap intervals over documents
  figures/canonical_artifacts.tex: longtable (needs longtable and booktabs) with the name, description and number of variants of every canonical artifact, largest group first
-Run: python -m annotations.report [--cap 0.01]"""
+Run: python -m annotations.report [--cap 0.05]"""
 import glob
 import json
 import os
@@ -32,7 +32,7 @@ CAPTION = "Canonical artifacts, one per group of near-duplicate artifacts, with 
 
 @dataclass
 class Arguments:
-    cap: float = field(default=0.01, metadata={"help": "Artifacts whose expression matches more than this share of the val documents are ignored in the contamination (one of the caps of stage3 --step spans)"})
+    cap: float = field(default=0.05, metadata={"help": "Artifacts whose expression matches more than this share of the val documents are ignored in the contamination (one of the caps of stage3 --step spans)"})
     units: str = field(default="documents,text", metadata={"help": "Contamination figures: documents (share of documents) and text (share of characters, needs stage3 --step spans)"})
 
 
@@ -56,15 +56,16 @@ def contamination(cap, unit):
     clusters = json.load(open(f"{FOLDER}/stage3_clusters.json"))
     canon = sorted(clusters["levels"]["variant"]["canonical"].values())
     M = sp.csr_matrix((z["data"], z["indices"], z["indptr"]), shape=tuple(z["shape"]))[canon].tocsr()
-    load_split(split="val")
-    c = CORPUS["val"]
-    keep = np.flatnonzero(np.diff(M.indptr) / len(c["label"]) <= cap)
+    prevalence = np.diff(M.indptr) / M.shape[1]   # decided on val
+    keep = np.flatnonzero((prevalence > 0) & (prevalence <= cap))
+    load_split(split="test")
+    c, test = CORPUS["test"], np.load(f"{FOLDER}/stage3_test.npz")
+    M = sp.csr_matrix((test["match_data"], test["match_indices"], test["match_indptr"]), shape=tuple(test["shape"]))
     size = np.array([len(t) for t in c["text"]])
     if unit == "documents":
         hit = (np.asarray(M[keep].sum(0)).ravel() > 0).astype(float)
     else:
-        spans = np.load(f"{FOLDER}/stage3_spans.npz")
-        hit = spans["union"][list(spans["caps"]).index(cap)].astype(float)
+        hit = test["union"][list(test["caps"]).index(cap)].astype(float)
     dataset, label = np.array([c["names"][k].split("/")[0] for k in c["code"]]), np.array(c["label"])
     names = sorted(set(dataset), key=lambda d: -hit[dataset == d].sum() / (len(hit[dataset == d]) if unit == "documents" else size[dataset == d].sum()))
     for f in glob.glob(os.path.expanduser("~/.local/share/fonts/IBMPlexSans-*.ttf")):
@@ -84,11 +85,11 @@ def contamination(cap, unit):
     fig.tight_layout(pad=0.2)
     stem = "contamination_by_dataset" if unit == "documents" else "contamination_text_by_dataset"
     fig.savefig(f"{OUT}/{stem}.pdf")
-    what = ("Share of validation documents contaminated, by dataset and class (human or AI). A document is contaminated when it matches the regular expression of at least one canonical artifact" if unit == "documents" else
-            "Share of the characters of the validation documents that canonical artifacts match, by dataset and class (human or AI). Every match of the regular expression of an artifact counts, with overlapping matches counted once")
+    what = ("Share of test documents contaminated, by dataset and class (human or AI). A document is contaminated when it matches the regular expression of at least one canonical artifact" if unit == "documents" else
+            "Share of the characters of the test documents that canonical artifacts match, by dataset and class (human or AI). Every match of the regular expression of an artifact counts, with overlapping matches counted once")
     interval_text = "95% Wilson intervals over documents" if unit == "documents" else "95% bootstrap intervals (2,000 resamples of the documents, the ratio of matched to total characters in each resample)"
     open(f"{OUT}/{stem}.txt", "w").write(
-        f"{what} (the canonical artifact of a group of near-duplicates) whose expression matches at most {100 * cap:g}% of all validation documents; {len(keep)} of the {len(canon)} canonical artifacts qualify. "
+        f"{what} (the canonical artifact of a group of near-duplicates) whose expression matches at most {100 * cap:g}% of all validation documents (the cap is decided on the validation split, the contamination is measured on the test split); {len(keep)} of the {len(canon)} canonical artifacts qualify. "
         f"The expressions are the ones Qwen4 wrote in stage 2. Datasets are sorted by overall contamination. Bars show {interval_text}. A dataset with no documents of a class has no point for it.\n")
 
 

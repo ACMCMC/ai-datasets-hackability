@@ -9,9 +9,9 @@ type Entry = { name: string; members: number[]; docs: [number, number]; hit: [nu
 const share = (h: number, n: number) => (n ? h / n : 0)
 const pc = (v: number) => `${(100 * v).toFixed(1)}%`
 
-// Which datasets and strata hold the most documents that match an artifact. A stratum is a dataset and domain pair. Documents are the val split.
+// Which datasets and strata hold the most documents that match an artifact. A stratum is a dataset and domain pair. Documents are the test split; which artifacts count is decided on the validation split.
 export function Contamination({ byId, open }: { byId: Map<string, Artifact>; open: (id: string) => void }) {
-  const [C, setC] = useState<C | null>(null), [level, setLevel] = useState("dataset"), [cap, setCap] = useState(0), [unit, setUnit] = useState("documents"), [sort, setSort] = useState("all"), [sel, setSel] = useState<string | null>(null)
+  const [C, setC] = useState<C | null>(null), [level, setLevel] = useState("dataset"), [cap, setCap] = useState(1), [unit, setUnit] = useState("documents"), [sort, setSort] = useState("all"), [sel, setSel] = useState<string | null>(null)
   useEffect(() => { load<C>("contamination").then(setC).catch(() => {}) }, [])
   const entries = useMemo<Entry[]>(() => {
     if (!C) return []
@@ -33,7 +33,7 @@ export function Contamination({ byId, open }: { byId: Map<string, Artifact>; ope
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <ToggleGroup value={[level]} onValueChange={(v) => v.length && (setLevel(v[0]), setSel(null))} variant="outline"><ToggleGroupItem value="dataset">Datasets</ToggleGroupItem><ToggleGroupItem value="stratum">Strata</ToggleGroupItem></ToggleGroup>
         <ToggleGroup value={[unit]} onValueChange={(v) => v.length && setUnit(v[0])} variant="outline"><ToggleGroupItem value="documents">Documents</ToggleGroupItem><ToggleGroupItem value="text">Text</ToggleGroupItem></ToggleGroup>
-        <div className="flex items-center gap-2"><span className="text-sm text-muted-foreground">Artifacts matching</span><ToggleGroup value={[String(cap)]} onValueChange={(v) => v.length && setCap(+v[0])} variant="outline">{caps}</ToggleGroup><span className="text-sm text-muted-foreground">of documents</span></div>
+        <div className="flex items-center gap-2"><span className="text-sm text-muted-foreground">Artifacts matching</span><ToggleGroup value={[String(cap)]} onValueChange={(v) => v.length && setCap(+v[0])} variant="outline">{caps}</ToggleGroup><span className="text-sm text-muted-foreground">of validation documents</span></div>
         <div className="flex items-center gap-2"><span className="text-sm text-muted-foreground">Sort by</span><ToggleGroup value={[sort]} onValueChange={(v) => v.length && setSort(v[0])} variant="outline"><ToggleGroupItem value="all">All</ToggleGroupItem><ToggleGroupItem value="human">Human</ToggleGroupItem><ToggleGroupItem value="ai">AI</ToggleGroupItem><ToggleGroupItem value="gap">AI minus human</ToggleGroupItem></ToggleGroup></div>
       </div>
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

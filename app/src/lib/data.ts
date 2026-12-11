@@ -47,7 +47,7 @@ export const wilson = (k: number, n: number, z = 1.96): [number, number] => {
   const p = k / n, d = 1 + (z * z) / n, c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d
   return [Math.max(0, c - h), Math.min(1, c + h)]
 }
-// documents and characters of the val split by stratum and class (human, AI); `hit[k]` and `hit_chars[k]` the contaminated ones when only artifacts matching at most caps[k] of all documents count; `ci_chars[level][name][k][class]` a 95% bootstrap interval of the contaminated share of characters; per canonical artifact, its prevalence and [stratum, human docs, AI docs, human characters, AI characters] matched
+// documents and characters of the test split by stratum and class (human, AI); `hit[k]` and `hit_chars[k]` the contaminated ones when only artifacts matching at most caps[k] of all validation documents count; `ci_chars[level][name][k][class]` a 95% bootstrap interval of the contaminated share of characters; per canonical artifact, its prevalence and [stratum, human docs, AI docs, human characters, AI characters] matched
 export type Contamination = { strata: string[]; docs: [number, number][]; chars: [number, number][]; caps: number[]; hit: [number, number][][]; hit_chars: [number, number][][]; ci_chars: Record<string, Record<string, [number, number][][]>>; artifacts: { id: string; prevalence: number; cells: [number, number, number, number, number][] }[] }
 export type Overview = {
   stages: {
