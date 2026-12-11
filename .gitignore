@@ -12,3 +12,7 @@ app/public/data/
 app/local/data/
 app/.vercel/
 app/.env.local
+
+# local files
+design.md
+design.overrides.md

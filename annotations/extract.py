@@ -1,9 +1,11 @@
-"""Stage 2 of the annotation study. For every feature that Qwen3.8 judged to be an artifact in round 5, Qwen4 describes the artifact, gives the likely causes and writes a regular expression for it, and revises the regular expression over several rounds.
-After each proposal the regular expression runs on all val documents. The model sees its precision and recall against the documents where the feature fires, a table by stratum, whether it matches the examples it was shown at the start, and matched and missed documents.
-The regular expression of a feature is the round with the best val F1 (the harmonic mean of precision and recall). `--step test` measures only that one on the test split, which the model never sees, with 95% confidence intervals.
-Run (Qwen4 judges on the ports, scripts/judges.sh style): python -m annotations.extract --step run [--limit 20], then --step test. Rerunning `run` skips the features already in round5/stage2.jsonl."""
+"""Stage 2 of the annotation study. For every feature that Qwen3.8 shortlisted in round 4 (stage 1), Qwen4 first decides whether it really is a generation artifact (it may say it is not, with a reason). If it is, Qwen4 describes it, gives the likely causes and writes a regular expression for it, and revises the regular expression over several rounds.
+After each proposal the regular expression runs on all val documents. The model sees its precision and recall against the documents where the feature fires (a development signal only, the evaluation of the final expressions is a separate protocol), a table by stratum, whether it matches the examples it was shown at the start, and matched and missed documents. It can change its verdict after seeing them.
+The verdict of a feature is the one of its last proposal. The regular expression of an accepted feature is its round with the best val F1 among the rounds that kept the verdict "artifact". The test split is not used here.
+Everything the model outputs is kept: stage2_traces.jsonl has, for every call, the message it was sent, its reasoning, its raw reply, the finish reason and the token usage.
+Run (Qwen4 judges on the ports, scripts/qwen4.sh): python -m annotations.extract --step run [--limit 20], then --step final. Rerunning `run` skips the features already in round4/all/stage2.jsonl."""
 import json
 import random
+from collections import Counter
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -17,6 +19,7 @@ from openai import OpenAI
 from transformers import HfArgumentParser
 
 from annotations.files import read_json, read_text, write_json
+from annotations.fresh import record
 from annotations.render import RENDERERS, fill
 from annotations.settings import HERE
 from hackability.data import CFG
@@ -25,7 +28,7 @@ from hackability.skew import strata_of
 
 W      = CFG["work_dir"]
 D      = f"{W}/detectorscope"
-FOLDER = f"{HERE}/round5"
+FOLDER = f"{HERE}/round4/all"
 LAYERS = [7, 13, 17, 22]
 CORPUS = {}  # split -> its documents and firing matrices, filled before the worker pool forks
 LOCK   = threading.Lock()
@@ -34,7 +37,7 @@ LOCK   = threading.Lock()
 # --- Arguments ---
 @dataclass
 class Arguments:
-    step: str       = field(default="run", metadata={"help": "run: propose and revise the regular expressions on val, test: measure the chosen ones on the test split"})
+    step: str       = field(default="run", metadata={"help": "run: decide, propose and revise the regular expressions on val, final: write stage2_final.json, the verdict and chosen proposal of every feature"})
     limit: int      = field(default=0, metadata={"help": "run only this many features, a seeded random draw (0 = all)"})
     rounds: int     = field(default=4, metadata={"help": "Maximum proposals per feature"})
     patience: int   = field(default=2, metadata={"help": "Stop after this many rounds without a better val F1"})
@@ -141,27 +144,33 @@ def feedback(pattern, match, fire, item, rng):
             f"Matches where the feature does not fire (up to 5, around the match):\n{chr(10).join(wrong) or '- none'}\n\n"
             f"Documents where the feature fires and the regex does not match (up to 5, the start of each document):\n{chr(10).join(missed) or '- none'}\n\n"
             "Aim for high precision and high recall. A match where the feature does not fire is not wrong by itself, since the feature may miss some instances, but many of them mean the regex is too broad; a miss means it is too narrow or the pattern is not what the feature detects. "
-            'Revise the description, causes and regex if the results show a problem. Reply with the same JSON object, with "done" true only if you want to change nothing.')
+            'Revise the description, causes and regex if the results show a problem. If the results show that the feature is not a generation artifact (for example the regex has to match a large share of all documents to cover it), set "is_artifact" to false. Reply with the same JSON object, with "done" true only if you want to change nothing.')
 
 
 # --- The conversation with the model ---
 def parse(text):
+    # a reply is valid when it has a boolean is_artifact and, if it says artifact, a regular expression
     try:
         out = json.loads(regex.findall(r"\{.*\}", text, regex.S)[-1])
-        return out if isinstance(out.get("regex"), str) and out["regex"] else None
+        return out if isinstance(out.get("is_artifact"), bool) and (not out["is_artifact"] or (isinstance(out.get("regex"), str) and out["regex"])) else None
     except Exception:
         return None
 
 
-def ask_json(client, messages, args, tries=3):
-    # the final text after the thinking and the JSON in it; a reply that cannot be parsed is asked again
-    for attempt in range(tries):
-        effort = args.effort if attempt < tries - 1 else "low"  # the last try thinks less, so the answer fits in the budget
-        reply = client.chat.completions.create(
+def ask_json(client, messages, args, trace):
+    # the final text after the thinking and the JSON in it; a reply that cannot be parsed is asked again. Every attempt is written to the traces file
+    for attempt in range(3):
+        effort = args.effort if attempt < 2 else "low"  # the last try thinks less, so the answer fits in the budget
+        reply  = client.chat.completions.create(
             model="judge", messages=messages, temperature=1.0, top_p=0.95, max_tokens=args.max_tokens,
-            extra_body={"top_k": 20, "min_p": 0.0, "chat_template_kwargs": {"reasoning_effort": effort}},
-        ).choices[0].message.content or ""
-        final = reply.split("</think>")[-1].strip()
+            extra_body={"top_k": 20, "min_p": 0.0, "chat_template_kwargs": {"reasoning_effort": effort}})
+        choice = reply.choices[0]
+        extra  = choice.message.model_extra or {}
+        raw    = choice.message.content or ""
+        with LOCK, open(f"{FOLDER}/stage2_traces.jsonl", "a") as f:
+            f.write(json.dumps({**trace, "attempt": attempt, "effort": effort, "user": messages[-1]["content"], "reasoning": getattr(choice.message, "reasoning_content", None) or getattr(choice.message, "reasoning", None) or extra.get("reasoning_content") or extra.get("reasoning"),
+                                "content": raw, "finish_reason": choice.finish_reason, "usage": reply.usage.model_dump() if reply.usage else None}, ensure_ascii=False) + "\n")
+        final = raw.split("</think>")[-1].strip()
         if parse(text=final):
             return final, parse(text=final)
     return None, None
@@ -171,15 +180,18 @@ def run_feature(job, pool, args, prompt):
     client, item, info, reason = job
     rng      = random.Random(args.seed + info["row"])
     fire     = fires(split="val", layer=info["layer"], feature=info["feature"])
-    text     = fill(text=RENDERERS["round4"](template=prompt, item=item), old="[REASON]", new=reason)
+    text     = fill(text=fill(text=RENDERERS["round4"](template=prompt, item=item), old="[REASON]", new=reason), old="[FIRING]", new=f"{100 * fire.mean():.2f}%")
     messages = [{"role": "user", "content": text}]
     rounds, best, stale = [], None, 0
     for r in range(1, args.rounds + 1):
-        final, proposal = ask_json(client=client, messages=messages, args=args)
+        final, proposal = ask_json(client=client, messages=messages, args=args, trace={"id": info["id"], "turn": r})
         if proposal is None:
             rounds.append({"round": r, "error": "no reply with a JSON object"})
             break
         messages.append({"role": "assistant", "content": final})
+        if not proposal["is_artifact"]:
+            rounds.append({"round": r, "proposal": proposal})
+            break
         match, error = run_regex(pool=pool, split="val", pattern=proposal["regex"])
         if error:
             rounds.append({"round": r, "proposal": proposal, "error": error})
@@ -193,8 +205,10 @@ def run_feature(job, pool, args, prompt):
         if (r > 1 and proposal.get("done")) or stale >= args.patience or r == args.rounds:
             break
         messages.append({"role": "user", "content": feedback(pattern=proposal["regex"], match=match, fire=fire, item=item, rng=rng)})
+    last    = rounds[-1].get("proposal") if rounds else None
+    verdict = "failed" if last is None else "artifact" if last["is_artifact"] else "not_artifact"
     with LOCK, open(f"{FOLDER}/stage2.jsonl", "a") as f:
-        f.write(json.dumps({"id": info["id"], "row": info["row"], "layer": info["layer"], "feature": info["feature"], "stage1_reason": reason, "best": best, "rounds": rounds}, ensure_ascii=False) + "\n")
+        f.write(json.dumps({"id": info["id"], "row": info["row"], "layer": info["layer"], "feature": info["feature"], "stage1_reason": reason, "verdict": verdict, "verdict_reason": (last or {}).get("verdict_reason"), "best": best, "rounds": rounds}, ensure_ascii=False) + "\n")
 
 
 # --- The two steps ---
@@ -223,28 +237,17 @@ def propose(args):
         list(threads.map(lambda job: run_feature(job=job, pool=pool, args=args, prompt=prompt), jobs))
 
 
-def measure(args):
-    load_split(split="test")
-    pool = Pool(args.workers)
-
-    def one(row):
-        if row["best"] is None:
-            return {**row, "test": None}
-        match, error = run_regex(pool=pool, split="test", pattern=row["best"]["proposal"]["regex"])
-        if error:
-            return {**row, "test": None, "test_error": error}
-        met = metrics(match=match, fire=fires(split="test", layer=row["layer"], feature=row["feature"]))
-        return {**row, "test": met, "test_ci": intervals(met=met, rng=np.random.default_rng(args.seed + row["row"]))}
-
-    with ThreadPoolExecutor(max_workers=16) as threads:
-        out = list(threads.map(one, [{k: v for k, v in r.items() if k != "rounds"} for r in finished()]))
+def final(args):
+    # the verdict and chosen proposal of every feature, without the rounds (those stay in stage2.jsonl)
+    out = [{k: v for k, v in r.items() if k != "rounds"} for r in finished()]
     write_json(obj=out, path=f"{FOLDER}/stage2_final.json", ensure_ascii=False, indent=1)
-    print(len(out), "features, test F1 median", float(np.median([o["test"]["f1"] for o in out if o["test"]])))
+    record(output=f"{FOLDER}/stage2_final.json", inputs=[f"{FOLDER}/{n}" for n in ("items.json", "key.json", "ann_qwen.json", "stage2_prompt.txt", "stage2.jsonl")], code=["annotations/extract.py", "annotations/render.py"], models={"writer": "Qwen/Qwen4-35B-A3B-FP8", "server": "vLLM 0.35.0rc1.dev461 with transformers 5.27.0"})
+    print(len(out), "features:", dict(Counter(o["verdict"] for o in out)))
 
 
 def main():
     (args,) = HfArgumentParser(Arguments).parse_args_into_dataclasses()
-    propose(args=args) if args.step == "run" else measure(args=args)
+    propose(args=args) if args.step == "run" else final(args=args)
 
 
 if __name__ == "__main__":

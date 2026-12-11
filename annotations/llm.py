@@ -67,7 +67,7 @@ def main():
 
     # 1. Load the round and connect to the judges
     data    = read_json(path=f"{HERE}/{args.name}/items.json")
-    prompt  = read_text(path=f"{HERE}/{args.name}/prompt.txt").rstrip("\n")
+    prompt  = read_text(path=f"{HERE}/{args.name.split('/')[0]}/prompt.txt").rstrip("\n")
     clients = [OpenAI(base_url=f"http://localhost:{port}/v1", api_key="x", timeout=3600) for port in args.ports.split(",")]
 
     # 2. Ask every item `runs` times, spreading the requests over the judges; the answers already in the partial file are kept
@@ -75,7 +75,7 @@ def main():
     done    = {r["key"]: (r["answer"], r["reason"]) for r in map(json.loads, open(partial))} if os.path.exists(partial) else {}
     jobs = []
     for k, item in enumerate(data["items"]):
-        text = RENDERERS[args.name](template=prompt, item=item)
+        text = RENDERERS[args.name.split("/")[0]](template=prompt, item=item)
         jobs += [(f"{item['id']}/{r}", clients[(k + r) % len(clients)], text) for r in range(args.runs) if f"{item['id']}/{r}" not in done]
     with ThreadPoolExecutor(max_workers=args.threads) as pool, open(partial, "a") as file:
         list(pool.map(lambda job: ask_saved(job=job, args=args, file=file), jobs))

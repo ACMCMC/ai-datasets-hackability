@@ -64,4 +64,4 @@ def render_stratum(template, item):
     return fill_examples(text=expand_examples(template=template, item=item, header=HEADER_STRATUM), item=item, header=HEADER_STRATUM, line=line)
 
 
-RENDERERS = {"round1": render_description, "round2": render_datasets, "round3": render_strata, "round4": render_stratum, "round5": render_stratum}
+RENDERERS = {"round1": render_description, "round2": render_datasets, "round3": render_strata, "round4": render_stratum}

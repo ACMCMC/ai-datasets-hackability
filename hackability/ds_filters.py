@@ -1,7 +1,7 @@
 """Round 4 filters of the DetectorScope features, on every val document (replication recorded on test). A feature is eligible when it fires in at least min_fire_rate of the documents and in min_per_class documents of each class.
 Filter 1 (skewed): |skew| >= min_skew in its dominant stratum, the stratum with the highest firing rate; skew = P(AI | feature, stratum) - P(AI | stratum).
 Filter 2 (concentrated): the strata that hold half of its activations (firing rate of each stratum, divided by the sum of the rates) are at most the median count over the eligible skewed features.
-Likely artifact = eligible and both filters. Needs no GPU: the activation caches are plain npy arrays. Run: python -m hackability.ds_filters [--suffix _20k]"""
+Likely artifact = eligible and both filters. Also stored: the skew over the whole split (skew_global_val, skew_global_test). Needs no GPU: the activation caches are plain npy arrays. Run: python -m hackability.ds_filters [--suffix _20k]"""
 import json
 from dataclasses import dataclass, field
 
@@ -55,6 +55,12 @@ def skew_in(counts, top):
     return n_in, np.where(n_in > 0, counts["ai"][top, cols] / np.maximum(n_in, 1) - counts["base"][top], np.nan)
 
 
+def skew_global(counts):
+    # the skew over the whole split, whatever the stratum: P(AI | feature) - P(AI)
+    n_fire = counts["fire"].sum(0)
+    return np.where(n_fire > 0, counts["ai"].sum(0) / np.maximum(n_fire, 1) - (counts["base"] * counts["size"]).sum() / counts["n_docs"], np.nan)
+
+
 def strata_for_half(counts):
     rate = counts["fire"] / counts["size"][:, None]
     cum = np.cumsum(-np.sort(-rate / rate.sum(0), axis=0), axis=0)
@@ -91,6 +97,7 @@ def main():
     out = {
         "stratum": [cats[c] for c in top], "n_val": n_fire.astype(int).tolist(), "n_human": n_class["human"].astype(int).tolist(), "n_ai": n_class["ai"].astype(int).tolist(),
         "skew_val": rounded(skew_val), "k_half": k_half.tolist(), "n_test_in": n_test.astype(int).tolist(), "skew_test": rounded(skew_test),
+        "skew_global_val": rounded(skew_global(counts=val)), "skew_global_test": rounded(skew_global(counts=test)),
         "eligible": eligible.astype(int).tolist(), "skewed": skewed.astype(int).tolist(), "concentrated": concentrated.astype(int).tolist(), "likely": likely.astype(int).tolist(),
         "median_k_half": median, "n_val_docs": val["n_docs"], "n_test_docs": test["n_docs"], "filters": K,
     }

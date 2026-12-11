@@ -1,7 +1,8 @@
 """Builds one annotation round: draws the features, takes the snippets of each, and writes items.json, key.json and the standalone page (annotations.output). The settings of every round are in ROUNDS.
 Rounds 1 to 3 are frozen; their settings stay so that --check shows the code still reproduces their files (nothing is written). Round 4 draws 25 features that pass both filters of hackability.ds_filters and 25 that do not, at random
 and in random order, among the eligible features of the full val split; the snippets are computed only for a random reserve of each group (RESERVE), which keeps the draw uniform.
-Run: python -m annotations.build --round round4 --step snippets (ds-venv, CPU), then --step build; python -m annotations.build --round round3 --check"""
+Run: python -m annotations.build --round round4 --step snippets (ds-venv, CPU), then --step build; python -m annotations.build --round round3 --check
+`--round round4/all` does the same for every eligible feature (no draw, no page): steps snippets and build, then python -m annotations.llm --name round4/all --runs 1."""
 import json
 import random
 from dataclasses import dataclass, field
@@ -19,13 +20,13 @@ from hackability.ds_tag import examples
 
 RESERVE  = 60
 WINDOW   = 20
-QUESTION = {"round2": "Is this feature a dataset generation artifact?", "round3": "Is this feature a dataset generation artifact?", "round4": "Is this feature a generation artifact?", "round5": "Is this feature a generation artifact?"}
+QUESTION = {"round2": "Is this feature a dataset generation artifact?", "round3": "Is this feature a dataset generation artifact?", "round4": "Is this feature a generation artifact?"}
 
 
 # --- Arguments ---
 @dataclass
 class Arguments:
-    round: str   = field(default="round4", metadata={"help": "round1 to round4, the folder inside annotations/"})
+    round: str   = field(default="round4", metadata={"help": "round1 to round4, or round4/all, the folder inside annotations/"})
     step: str    = field(default="build", metadata={"help": "snippets: write the snippets of the candidate features, build: draw the items and write the round"})
     n_items: int = field(default=50, metadata={"help": "Features to annotate"})
     check: bool  = field(default=False, metadata={"help": "Build in memory and compare with the files of the round instead of writing them"})
@@ -140,18 +141,18 @@ ROUNDS = {
     "round4": {"seed": 2, "snippets": "ds_examples_round4.jsonl", "stats": "ds_filters.json", "group": new_group, "pool": pool_picked, "item": item_picked, "order": shuffled, "rows": new_rows,
                "examples": {"window_tokens": WINDOW, "other_strata": True}, "seeded_snippets": True, "example": example_round4, "intro_end": "Human example 1 (", "group_key": "group", "key_extra": key_extra},
 }
-# round 5: every eligible feature of round 4 with its snippets, no draw and no page for humans (annotated by Qwen only)
-ROUNDS["round5"] = {**ROUNDS["round4"], "snippets": "ds_examples_round5.jsonl", "rows": all_rows, "everything": True}
+# round 4 on all features: every eligible feature with the round 4 prompt and snippets, no draw and no page for humans (annotated by Qwen only)
+ROUNDS["round4/all"] = {**ROUNDS["round4"], "snippets": "ds_examples_round4_all.jsonl", "rows": all_rows, "everything": True}
 
 
 def load(name, spec):
     # the numeric results, the old tags and what the items need besides the snippets
-    ctx = {"snippets": f"{EXPORT}/{spec['snippets']}", "stats": read_json(path=f"{EXPORT}/{spec['stats']}"), "tags": read_json(path=f"{EXPORT}/ds_tags.json")["tag"], "prompt": read_text(path=f"{HERE}/{name}/prompt.txt").rstrip("\n")}
+    ctx = {"snippets": f"{EXPORT}/{spec['snippets']}", "stats": read_json(path=f"{EXPORT}/{spec['stats']}"), "tags": read_json(path=f"{EXPORT}/ds_tags.json")["tag"], "prompt": read_text(path=f"{HERE}/{name.split('/')[0]}/prompt.txt").rstrip("\n")}
     if name == "round1":
         ctx["terse"] = read_json(path=f"{EXPORT}/ds_features.json")["terse"]
     if "processes" in spec:
         ctx["processes"] = dataset_processes(path=f"{HERE}/{spec['processes']}")
-    if name in ("round4", "round5"):
+    if name.startswith("round4"):
         stats = ctx["stats"]
         eligible = [row for row, ok in enumerate(stats["eligible"]) if ok]
         ctx["groups"] = {"likely": [r for r in eligible if stats["likely"][r]], "unlikely": [r for r in eligible if not stats["likely"][r]]}
@@ -166,7 +167,7 @@ def snippets(name, spec, ctx):
     kwargs = dict(spec["examples"])
     if spec.get("seeded_snippets"):
         kwargs["random_state"] = spec["seed"]
-    if name in ("round4", "round5"):
+    if name.startswith("round4"):
         kwargs["dominant"] = ctx["stats"]["stratum"]
     examples(rows=rows, n_in=PER_SIDE, n_out=PER_SIDE, out=ctx["snippets"], extra=True, multi=True, **kwargs)
 
@@ -174,7 +175,7 @@ def snippets(name, spec, ctx):
 def build(name, spec, ctx, n_items, check):
     rng   = random.Random(spec["seed"])
     pools = spec["pool"](ctx=ctx, name=name, seed=spec["seed"])
-    population = {group: len(rows) for group, rows in ctx["groups"].items()} if name in ("round4", "round5") else None
+    population = {group: len(rows) for group, rows in ctx["groups"].items()} if name.startswith("round4") else None
     if spec.get("everything"):
         chosen = [(record, picked, group, 1.0) for group, pool in pools.items() for record, picked in pool]
     else:
@@ -195,7 +196,7 @@ def build(name, spec, ctx, n_items, check):
     if spec.get("prompt_in_data"):
         data["prompt"] = ctx["prompt"]
     if "intro_end" in spec:
-        data |= {"intro": ctx["prompt"].split(spec["intro_end"])[0].strip(), "question": QUESTION[name]}
+        data |= {"intro": ctx["prompt"].split(spec["intro_end"])[0].strip(), "question": QUESTION[name.split("/")[0]]}
     counts = {group: len(group_pool) for group, group_pool in pools.items()}
     if not check:
         print(f"{name}: {len(items)} items, hash {write_round(name=name, data=data, key=key, page=not spec.get("everything"))}, features with 10 snippets per class {counts}")

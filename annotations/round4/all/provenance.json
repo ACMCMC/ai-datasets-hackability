@@ -1,0 +1,142 @@
+{
+ "annotations/round4/all/stage2_final.json": {
+  "inputs": {
+   "annotations/round4/all/items.json": "417052344b",
+   "annotations/round4/all/key.json": "2a03691bfc",
+   "annotations/round4/all/ann_qwen.json": "c25144308d",
+   "annotations/round4/all/stage2_prompt.txt": "874ae3c929",
+   "annotations/round4/all/stage2.jsonl": "52be2c4b70"
+  },
+  "code": {
+   "annotations/extract.py": "4111cab070",
+   "annotations/render.py": "e4ea725b13"
+  },
+  "models": {
+   "writer": "Qwen/Qwen4-35B-A3B-FP8",
+   "server": "vLLM 0.35.0rc1.dev461 with transformers 5.27.0"
+  },
+  "libraries": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "regex": "2026.9.29",
+   "pandas": "3.0.6",
+   "openai": "3.35.1",
+   "transformers": "5.20.2"
+  },
+  "output": "2050a3d439",
+  "time": "2026-12-11 19:29:07"
+ },
+ "annotations/round4/all/stage3_matches.npz": {
+  "inputs": {
+   "annotations/round4/all/stage2_final.json": "2050a3d439",
+   "annotations/round4/all/stage2.jsonl": "52be2c4b70"
+  },
+  "code": {
+   "annotations/stage3.py": "5fa84d4ff0",
+   "annotations/extract.py": "4111cab070"
+  },
+  "models": {},
+  "libraries": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "regex": "2026.9.29",
+   "pandas": "3.0.6",
+   "openai": "3.35.1",
+   "transformers": "5.20.2"
+  },
+  "output": "4ed1aa6fb1",
+  "time": "2026-12-11 19:32:42"
+ },
+ "annotations/round4/all/stage3_clusters.json": {
+  "inputs": {
+   "annotations/round4/all/stage3_matches.npz": "4ed1aa6fb1",
+   "annotations/round4/all/stage2.jsonl": "52be2c4b70"
+  },
+  "code": {
+   "annotations/stage3.py": "5fa84d4ff0"
+  },
+  "models": {},
+  "libraries": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "regex": "2026.9.29",
+   "pandas": "3.0.6",
+   "openai": "3.35.1",
+   "transformers": "5.20.2"
+  },
+  "output": "d1151a4ac2",
+  "time": "2026-12-11 19:32:45"
+ },
+ "annotations/round4/all/validation_test.jsonl": {
+  "inputs": {
+   "annotations/round4/all/stage2_final.json": "2050a3d439",
+   "annotations/round4/all/stage3_clusters.json": "d1151a4ac2"
+  },
+  "code": {
+   "annotations/validate.py": "a1450e18d0",
+   "annotations/extract.py": "4111cab070"
+  },
+  "models": {
+   "judge": "Qwen/Qwen3.8-27B-FP8"
+  },
+  "libraries": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "regex": "2026.9.29",
+   "pandas": "3.0.6",
+   "openai": "3.35.1",
+   "transformers": "5.20.2"
+  },
+  "output": "a0ddc1097b",
+  "time": "2026-12-11 19:34:27"
+ },
+ "app/public/data/artifacts.json.gz": {
+  "inputs": {
+   "annotations/round4/all/stage2_final.json": "2050a3d439",
+   "annotations/round4/all/stage2.jsonl": "52be2c4b70",
+   "annotations/round4/all/stage2_traces.jsonl": "2a4a3e0d11",
+   "annotations/round4/all/stage3_clusters.json": "d1151a4ac2",
+   "annotations/round4/all/stage3_matches.npz": "4ed1aa6fb1",
+   "annotations/round4/all/stage3_spans.npz": "b5581f6a39",
+   "annotations/round4/all/validation_test.jsonl": "a0ddc1097b",
+   "annotations/round4/all/ann_qwen.json": "c25144308d",
+   "annotations/round4/all/items.json": "417052344b"
+  },
+  "code": {
+   "hackability/export_explorer.py": "bc59e127a5"
+  },
+  "models": {},
+  "libraries": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "regex": "2026.9.29",
+   "pandas": "3.0.6",
+   "openai": "3.35.1",
+   "transformers": "5.20.2"
+  },
+  "output": "fb1300ef68",
+  "time": "2026-12-11 19:35:53"
+ },
+ "annotations/round4/all/stage3_spans.npz": {
+  "inputs": {
+   "annotations/round4/all/stage3_matches.npz": "4ed1aa6fb1",
+   "annotations/round4/all/stage3_clusters.json": "d1151a4ac2",
+   "annotations/round4/all/stage2.jsonl": "52be2c4b70"
+  },
+  "code": {
+   "annotations/stage3.py": "5fa84d4ff0",
+   "annotations/extract.py": "4111cab070"
+  },
+  "models": {},
+  "libraries": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "regex": "2026.9.29",
+   "pandas": "3.0.6",
+   "openai": "3.35.1",
+   "transformers": "5.20.2"
+  },
+  "output": "b5581f6a39",
+  "time": "2026-12-11 19:34:19"
+ }
+}

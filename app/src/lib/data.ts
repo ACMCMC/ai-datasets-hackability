@@ -1,63 +1,63 @@
-export const FULL = import.meta.env.MODE === "full"  // the Interpretable detector tab only exists in the local build
-export const SRC = ["DetectorScope feature", "shared substring"]
-export const JUDGE = ["not judged", "artifact", "not artifact", "judge passes disagreed"]
-export const cname = (id: number, src: number) => (src === 1 ? `S${id - 10_000_000}` : `L${Math.floor(id / 100000)}.${id % 100000}`)
-export const f2 = (v: number) => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(2)
-export const f3 = (v: number) => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(3)
 export const fmt = (n: number) => n.toLocaleString("en-US")
-// DetectorScope features are measured on the 20,000-document val and test samples of their caches, shared substrings on the full splits: the documents of a stratum to divide by depend on the source
-export const nTest = (D: Concepts, c: Concepts["cols"], i: number, t: number) => (c.src[i] === 0 ? D.strata[t].n_test_s : D.strata[t].n_test)
-export const withPct = (n: number, total: number) => `${fmt(n)} (${total ? ((100 * n) / total).toFixed(1) : "0.0"}%)`
+export const f2 = (v: number | null | undefined) => (v === null || v === undefined ? "n/a" : v.toFixed(2))
+export const pct = (v: number) => `${(100 * v).toFixed(0)}%`
 
-// test sample documents per stratum: labels, and for every concept (row index) the documents of its dominant stratum it fires in (gaps between sorted document numbers)
-export type Coverage = { y: string[]; fire: Record<string, number[]> }
-export type Stratum = {
-  name: string; n_val: number; n_test: number; base_val: number; base_test: number; n_val_s: number; n_test_s: number
+export type Validation = { precision: number | null; recall: number | null; f1: number | null; ci: Record<"precision" | "recall" | "f1", (number | null)[]>; matched: number; unmatched_firing: number; judged: { M: number; U: number }; confirmed: { M: number; U: number } }
+export type Artifact = {
+  id: string; layer: number; feature: number; name: string; description: string; causes: string[]; strata: string; regex: string; reason: string; verdict_reason: string | null
+  validation: Validation | null; validation_error: string | null; canonical: boolean
+  n_val_matched: number; variant: number; type: number
+  examples: [string, number, number][]  // excerpt, start and end of the match in it
 }
-export type Cols = {
-  id: number[]; stratum: number[]; n_fire: number[]; entropy: number[]; desc: string[]
-  fidelity: number[]; n_in_val: number[]; ai_val: number[]; base_val: number[]; out_val: number[]; outlo_val: number[]
-  nout_val: number[]; n_in_test: number[]; ai_test: number[]; base_test: number[]; out_test: number[]; outlo_test: number[]
-  nout_test: number[]; cluster: number[]; src: number[]; judge: number[]
-}
-export type Concepts = {
-  strata: Stratum[]; cols: Cols; fire_val: number[][]; ai_val: number[][]; fire_test: number[][]; ai_test: number[][]
-  defaults: { min_skew: number }
-}
-export type Cluster = {
-  id: number; type: string; name: string; desc: string; stratum: number; n: number; concepts: number[]; rep: number
-  coverage_test: number; cov_lo_test: number; cov_hi_test: number; ai_test: number | null; ai_lo_test: number | null; ai_hi_test: number | null
-  skew_val: number | null; skew_test: number | null; repl: boolean
-  cov_k: number; cov_ai: number; cov_n: number
-  // linked pairs: feature id, substring-group id, shared documents, class-adjusted correlation, pooled correlation, documents each fires in (val+test sample of the stratum)
-  links: [number, number, number, number, number, number, number][]
-}
-// examples: [doc, role (0 fires, 1 not), split (0 val, 1 test), label, activation, ?, ?, excerpt, a, b]
-export type Example = [number, number, number, number, number, number, number, string, number, number]
+export type Group = { label: number; canonical: string; coverage: number; members: string[] }
+export type Data = { artifacts: Artifact[]; groups: { variant: Group[]; type: Group[] }; cuts: { variant: number; type: number } }
 
-// data files are shipped gzipped; the browser inflates them
+export const cname = (a: Artifact) => `L${a.layer}.${a.feature}`
+
+// the data file is gzipped; a server that adds Content-Encoding: gzip makes the browser inflate it before we see it
 const cache = new Map<string, Promise<any>>()
 export function load<T>(name: string): Promise<T> {
-  if (!cache.has(name)) {
-    cache.set(name, fetch(`${import.meta.env.BASE_URL}data/${name}.json.gz`).then(async (r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status} for ${name}`)
-      // a proxy or server that adds Content-Encoding: gzip makes the browser inflate the file before we see it: only inflate what still starts with the gzip magic bytes
-      const b = new Uint8Array(await r.arrayBuffer())
-      if (b[0] !== 0x1f || b[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(b))
-      return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
-    }))
-  }
+  if (!cache.has(name)) cache.set(name, (async () => {
+    const r = await fetch(`${import.meta.env.BASE_URL}data/${name}.json.gz`)
+    if (!r.ok) throw new Error(`HTTP ${r.status} for ${name}`)
+    const b = new Uint8Array(await r.arrayBuffer())
+    if (b[0] !== 0x1f || b[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(b))
+    return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
+  })())
   return cache.get(name)!
 }
-export const loadDoc = async (id: number) => {
-  const shard = await load<Record<string, [number, number, string]>>(`docs/${Math.floor(id / 1000)}`)
-  return shard[id]
+
+// the text of an example marks the tokens where the feature is active as <<token>>: the plain text and the marked ranges
+export function parseMarks(t: string): { text: string; spans: [number, number][] } {
+  let text = ""; const spans: [number, number][] = []; let last = 0
+  for (const m of t.matchAll(/<<(.*?)>>/gs)) { text += t.slice(last, m.index); spans.push([text.length, text.length + m[1].length]); text += m[1]; last = m.index + m[0].length }
+  return { text: text + t.slice(last), spans }
 }
 
-
-// the interpretable-detector tab (DetectorScope runs; local build only): the threshold sweep and one row per described feature
-export type DsSweepRow = { tau: number; n_usable: number; n_weighted: number; active: number; auroc: number; accuracy: number; recall_at_5_fpr: number; recall_at_1_fpr: number; per_dataset: Record<string, number> }
-export type DsSweep = { taus: number[]; paper: { main: number; default: number }; n_test: number; n_human: number; n_ai: number; datasets: { name: string; n: number; ai: number }[]; rows: DsSweepRow[] }
-export type DsFeatures = { layer: number[]; feature: number[]; terse: string[]; long: string[]; score: (number | null)[]; lor: number[]; density: number[]; fire_h: number[]; fire_ai: number[]; weights: number[][] }
-export type DsArtifact = { stratum: string[]; n_val: number[]; n_test: number[]; skew_val: number[]; skew_test: number[]; out_lo_val: number[]; passes: number[]; replicates: number[]; gates: { min_fire: number; min_skew: number; max_out_ratio: number } }
-export type DsTags = { tag: string[]; reason_0: string[]; reason_1: string[] }
+// the internals, in files of `shard` rows each that are loaded when a feature or artifact is opened
+export type Snippet = [string, number, number, number, string]  // text with the active tokens as <<token>>, activation in standard deviations, stratum skew and stratum share in percentage points, stratum
+export type Evidence = { human: Snippet[]; ai: Snippet[] }
+export type Round = { round: number; is_artifact: boolean | null; verdict_reason: string | null; artifact: string | null; description: string | null; regex: string | null; error: string | null; precision: number | null; recall: number | null; f1: number | null
+  chosen: boolean; feedback: string | null; reasoning: string | null; reply: string | null; finish: string | null; tokens: number | null; attempts: number | null }
+export type Stage2 = { verdict: string; verdict_reason: string | null; rounds: Round[]; neighbours: [string, number][]; disagreements: [string, string, number, number, string][] }  // disagreements: kind (M matched, U unmatched where the feature fires), text, match start and end (-1 for none), judge reply
+export type Matrices = Record<string, { members: string[]; jaccard: number[] }>
+export type Quartiles = [number, number, number]
+export type Where = { n: number; bins: number; range: [number, number]; strata: [number, number, [number, number][], [number, number][]][] }  // firing val documents, number of activation bins, weakest and strongest activation, then per stratum: index, firing documents, human and AI [bin, documents] pairs
+export const wilson = (k: number, n: number, z = 1.96): [number, number] => {
+  const p = k / n, d = 1 + (z * z) / n, c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d
+  return [Math.max(0, c - h), Math.min(1, c + h)]
+}
+// documents and characters of the val split by stratum and class (human, AI); `hit[k]` and `hit_chars[k]` the contaminated ones when only artifacts matching at most caps[k] of all documents count; `ci_chars[level][name][k][class]` a 95% bootstrap interval of the contaminated share of characters; per canonical artifact, its prevalence and [stratum, human docs, AI docs, human characters, AI characters] matched
+export type Contamination = { strata: string[]; docs: [number, number][]; chars: [number, number][]; caps: number[]; hit: [number, number][][]; hit_chars: [number, number][][]; ci_chars: Record<string, Record<string, [number, number][][]>>; artifacts: { id: string; prevalence: number; cells: [number, number, number, number, number][] }[] }
+export type Overview = {
+  stages: {
+    stage1: { features: number; artifacts: number; regions: { region: string; features: number; artifacts: number; ci: [number, number] }[]; layers: Record<string, [number, number]> }
+    stage2: { features: number; accepted: number; rejected: number; failed: number; regions: { region: string; accepted: number; rejected: number }[]; rounds: Record<string, number> }
+    validation: { artifacts: number; errors: number; precision: Quartiles; recall: Quartiles; f1: Quartiles; f1_at_least_08: number; f1_below_05: number; judged_per_sample: number }
+    stage3: Record<"variant" | "type", { groups: number; alone: number; largest: number[]; low_coverage: number }>
+  }
+  // one point per annotated feature: absolute stratum skew against the number of strata that hold half of its activations; verdict 0 not a stage 1 artifact, 1 kept by stage 2, 2 rejected by stage 2, 3 failed
+  points: { layer: number[]; feature: number[]; k_half: number[]; skew: number[]; stage1: number[]; verdict: number[]; threshold: number; median_k: number }
+  strata: { names: string[]; docs: number[] }
+  prompts: { stage1: string; stage2: string; validation: string }; shard: number
+}

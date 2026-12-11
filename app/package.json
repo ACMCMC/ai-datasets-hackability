@@ -7,10 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "dev:full": "vite --mode full",
-    "build:full": "tsc -b && vite build --mode full",
-    "preview:full": "vite preview --outDir dist-full"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

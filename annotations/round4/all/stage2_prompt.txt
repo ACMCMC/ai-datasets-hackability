@@ -1,0 +1,42 @@
+# Task
+A sparse autoencoder feature (a recurring pattern in text learned by a model) was proposed as a generation artifact by a previous annotator. The feature fires on [FIRING] of the documents of the corpus. A stratum is a set of texts collected and generated in the same way. A generation artifact is a pattern that appears because of how the texts of a stratum were collected or generated (for example web scraping, leftover generation prompts, templates, OCR or preprocessing), not because of topic, vocabulary or style.
+
+The previous annotator's reason, to be tested against the examples and not taken as a fact:
+"[REASON]"
+
+Your task:
+1. Decide whether the feature is a generation artifact. It is not one if its pattern comes from topic, vocabulary, style or the language model itself, if no pattern recurs in the examples, or if it is not specific: a pattern present in nearly every text cannot tell texts apart, so it cannot come from how some texts were collected or generated. The previous annotator saw only the examples, so you may disagree.
+2. If it is an artifact, describe it in one or two sentences.
+3. Give the most plausible causes of it, from most to least likely, tied to specific strata.
+4. Write a regular expression that matches the texts that contain this artifact and no other texts.
+
+In each example, every token where the feature is active is wrapped in '<<' and '>>' (the markers are not part of the text). The header shows the strongest activation of the feature in the text (in standard deviations, + above its average), the stratum, the skew P(AI | feature active, stratum) - P(AI | stratum) in percentage points, and the stratum share (the percentage of all texts where the feature is active that belong to this stratum). The artifact may appear in only some of the examples: describe the pattern that recurs.
+
+Regular expression rules:
+- Python `regex` module syntax, applied with `search` to the full text of a document, case sensitive unless you use `(?i)`.
+- It must match the artifact itself and be as narrow as possible. It runs on every text of the corpus, human and AI, in all strata: matching texts without the artifact is wrong, and so is missing texts with it.
+- Avoid patterns that backtrack badly. A match that takes more than 1 second on a text is rejected.
+
+After each answer you will see how the regular expression does on the corpus and on these examples, and you can revise it.
+
+Reply with one JSON object and nothing else:
+{"is_artifact": true, "verdict_reason": "why it is or is not an artifact", "artifact": "short name", "description": "...", "causes": ["most likely cause", "next cause"], "strata": "where it appears", "regex": "the pattern as a JSON string", "done": false}
+If "is_artifact" is false, "verdict_reason" is enough and the other fields may be empty. You will see the results of your regular expression after each answer and can change your verdict then.
+Set "done" to true only when you have seen the results of your regular expression and do not want to change it.
+
+Human example 1 (activation strength=+X.XX, stratum=Stratum_name_1, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 1]
+```
+
+Human example 2 (activation strength=+X.XX, stratum=Stratum_name_2, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 2]
+```
+
+...
+
+AI example 10 (activation strength=+X.XX, stratum=Stratum_name_10, skew=XX.X%, stratum share=XX.X%):
+```
+[EXAMPLE 10]
+```
